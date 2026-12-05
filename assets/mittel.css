@@ -1,55 +1,20 @@
 /* ==========================================================================
    Bausteine des neuen Mittelteils
-   - .bruch       sauberer animierter Uebergang zwischen zwei Bloecken
+   - .bruch       unsichtbarer Abstand zwischen zwei Bloecken
    - .logos       Stakeholder-Band, laeuft von rechts nach links
    - .toc         Inhaltsverzeichnis nach dem Problem
    - .step        Stepper links mit Nummernkreisen
    - .platz       Platzhalter fuer Modell und Lagebild
    ========================================================================== */
 
-/* ---- 1 · Animierter Uebergang ---------------------------------------------
-   Eine Haarlinie, die beim Scrollen von links nach rechts aufgeht, dazu ein
-   kurzes Einblenden des naechsten Blocks. Kein Slide, kein Zoom — nur eine
-   Kante, die sich setzt. */
-.bruch{
-  position:relative;height:clamp(56px,9vh,104px);
-  background:inherit;
-  overflow:hidden;
-}
-.bruch__linie{
-  position:absolute;left:var(--pad);right:var(--pad);top:50%;
-  height:1px;background:var(--line);
-  transform:scaleX(0);transform-origin:left center;
-  transition:transform 900ms cubic-bezier(.16,1,.3,1);
-}
-.bruch.is-in .bruch__linie{transform:scaleX(1)}
-.bruch__mark{
-  position:absolute;left:var(--pad);top:50%;
-  width:6px;height:6px;margin-top:-3px;
-  background:var(--cobalt);
-  opacity:0;transform:scale(.4);
-  transition:opacity 400ms 600ms ease,transform 500ms 600ms cubic-bezier(.2,.7,.3,1);
-}
-.bruch.is-in .bruch__mark{opacity:1;transform:scale(1)}
-
-/* Auf dunklem Grund andere Linienfarbe */
-.bruch--night .bruch__linie{background:#2b3035}
-.bruch--night{background:var(--night)}
-
-/* Wechsel von hellem zu dunklem Grund: der Bruch traegt den Farbwechsel
-   selbst, damit die Kante nicht zwischen zwei Bloecken springt. Die Linie
-   sitzt genau in der Mitte des Verlaufs. */
-.bruch--wechsel{
-  background:linear-gradient(to bottom,var(--paper) 0%,var(--paper) 50%,var(--night) 50%,var(--night) 100%);
-}
-.bruch--wechsel .bruch__linie{background:#c9c9c3}
-
-@media (prefers-reduced-motion:reduce){
-  .bruch__linie,.bruch__mark{transition:none}
-  .bruch__linie{transform:scaleX(1)}
-  .bruch__mark{opacity:1;transform:none}
-}
-
+/* ---- 1 · Abstand zwischen den Bloecken --------------------------------
+   Frueher stand hier ein animierter Trenner: eine Haarlinie, die beim
+   Scrollen aufging, mit einem blauen Quadrat am Anfang. Der ist entfallen -
+   die Abschnitte grenzen sich ueber ihren Grund und ihren eigenen Abstand ab.
+   Was bleibt, ist die Hoehe: sie haelt den Rhythmus zwischen zwei Bloecken,
+   ohne dass ein Element zu sehen ist. Weniger als 56 px wuerden die Bloecke
+   aneinanderkleben, weil die Sektionen selbst nur oben und unten polstern. */
+.bruch{position:relative;height:clamp(56px,9vh,104px)}
 /* ---- 2 · Stakeholder-Band -------------------------------------------------
    Zwei gleiche Reihen laufen nebeneinander; wenn die erste ganz durch ist,
    setzt sie wieder links an. Das ergibt eine lueckenlose Schleife. */
