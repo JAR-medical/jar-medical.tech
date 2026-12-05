@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Worttrommel im Hero — laeuft per CSS-Animation, kein JS noetig.
+   Drei Adjektive, je 3 s sichtbar, Zyklus 9 s. Aussen steht ein Fenster mit
+   fester Hoehe, innen ein Streifen, der hochgezogen wird.
+   ========================================================================== */
+.drum{
+  display:inline-block;
+  vertical-align:baseline;
+  /* Abstand zum Wort davor, ohne ein Leerzeichen im Markup zu brauchen */
+  margin-left:.26em;
+}
+.drum__window{
+  position:relative;display:inline-block;overflow:hidden;
+  /* Etwas mehr als eine Zeile: die Unterlaenge von g, p, y braucht Platz,
+     sonst sitzt die Begrenzungslinie am Buchstaben. */
+  height:1.16em;line-height:1.16em;
+  /* Breite: Platz fuer das laengste Wort, damit die Zeile nicht springt */
+  width:var(--drum-w,9.4em);
+  /* Die Kante unten ist die Trommel: eine feine Linie wie ein Papierstreifen,
+     mit Abstand unter den Buchstaben. */
+  border-bottom:1px solid rgba(244,244,238,.38);
+  /* Ein inline-block mit overflow:hidden hat keine Textgrundlinie mehr - der
+     Browser nimmt die Unterkante des Kastens. Dadurch sitzt das Wort rund
+     0,25 em zu hoch. Der Wert ist an der Schrift gemessen und skaliert mit
+     der Schriftgroesse. */
+  vertical-align:-0.254em;
+}
+.drum__strip{
+  display:flex;flex-direction:column;
+  /* 4 Eintraege: 3 Woerter + Wiederholung des ersten fuer den nahtlosen Sprung */
+  animation:drum 9s cubic-bezier(.65,0,.35,1) infinite;
+}
+.drum__strip span{
+  display:block;height:1.16em;line-height:1.16em;
+  white-space:nowrap;
+  /* Kein Abschneiden der Unterlaenge */
+  padding-bottom:.04em;
+}
+@keyframes drum{
+  0%,  26%   { transform:translateY(0) }
+  33%, 59%   { transform:translateY(-1.16em) }
+  66%, 92%   { transform:translateY(-2.32em) }
+  100%      { transform:translateY(-3.48em) }
+}
+
+/* Ohne Bewegungswunsch: nur das erste Wort, kein Streifen */
+@media (prefers-reduced-motion:reduce){
+  .drum__strip{animation:none}
+  .drum__strip span:not(:first-child){display:none}
+}

@@ -86,8 +86,12 @@ test('all main public pages include the shared campaign assets', () => {
     if (/^(info|pflege|corporate)\//.test(page)) return true;
     return !page.includes('/') && page !== '404.html' && !/http-equiv="refresh"/i.test(readText(page));
   });
-  assert.equal(pages.length, 18);
-  for (const page of pages) {
+  // Die neue Startseite ist am 05.12.2026 dazugekommen und traegt das
+  // Kampagnen-Banner nicht: die Abstimmung endete am 09.11.2026, der Banner
+  // ist auf index.html abgelaufen und wurde dort nicht uebernommen.
+  const mitBanner = pages.filter((page) => page !== 'index.html');
+  assert.equal(mitBanner.length, 17);
+  for (const page of mitBanner) {
     assert.match(readText(page), /assets\/vote-banner\.css\?v=1/, page);
     assert.match(readText(page), /assets\/vote-banner\.js\?v=1" defer/, page);
   }

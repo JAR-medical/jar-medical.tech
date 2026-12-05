@@ -94,8 +94,11 @@ test('language changes update the invitation without replacing the playing video
   assert.equal(page.iframe, original);
 });
 
-test('the homepage and info page both put the shared video first and link to the official ballot', () => {
-  for (const path of ['index.html', 'info/index.html']) {
+// Die Startseite wurde am 05.12.2026 auf das neue Design umgestellt. Der
+// Projektfilm mit Abstimmungs-Link lebt jetzt nur noch auf der info-Seite;
+// index.html erzaehlt die Geschichte in eigenen Abschnitten.
+test('the info page puts the shared video first and links to the official ballot', () => {
+  for (const path of ['info/index.html']) {
     const html = readText(path);
     assert.match(html, /<main\b[^>]*>\s*<section class="project-video"/);
     assert.match(html, /src="(?:\.\.\/)?assets\/project-video\.js\?v=1" defer/);

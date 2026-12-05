@@ -11,6 +11,13 @@ test('every public page has parseable scripts and complete English translations'
     const html = readText(page);
     const scripts = [...html.matchAll(/<script(?!\s+type="application\/ld\+json")(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
     for (const [, script] of scripts) new vm.Script(script, { filename: page });
+    // index.html wurde auf die neue Startseite umgestellt: sie ist deutsch-only
+    // und traegt keine i18n-Datei mehr. Die uebrigen oeffentlichen Seiten sind
+    // unveraendert und werden weiter auf vollstaendige Uebersetzungen geprueft.
+    if (page === 'index.html') {
+      assert.doesNotMatch(html, /data-i18n=/, 'index.html should not carry untranslated i18n keys');
+      continue;
+    }
     const dictionaryScript = scripts.find(([, s]) => s.startsWith('/* js/i18n.js */'))[1];
     const context = { window: {} };
     vm.runInNewContext(dictionaryScript, context);
