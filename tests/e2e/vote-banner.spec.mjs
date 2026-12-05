@@ -1,6 +1,8 @@
 import { test, expect } from './fixtures.mjs';
 
-for (const path of ['/', '/info/', '/pflege/', '/corporate/']) {
+// Die neue Startseite (seit 05.12.2026) traegt das Kampagnen-Banner nicht
+// mehr: die Abstimmung endete am 09.11.2026. Die uebrigen Seiten schon.
+for (const path of ['/info/', '/pflege/', '/corporate/']) {
   test(`the voting notice fits above mobile navigation on ${path}`, async ({ page, baseURL }) => {
     await page.clock.setFixedTime(new Date('2026-11-03T12:00:00+01:00'));
     await page.setViewportSize({ width: 390, height: 844 });

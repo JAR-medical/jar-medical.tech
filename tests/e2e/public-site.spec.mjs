@@ -22,9 +22,13 @@ test('preview redirects retain query parameters and anchors', async ({ page, bas
   await expect(page.locator('main h1').first()).toBeVisible();
 });
 
+// Die Startseite ist seit dem 05.12.2026 deutsch-only und hat einen eigenen
+// Kopfbereich; Sprachumschalter und Burger-Menue der alten Seite gibt es dort
+// nicht mehr. Geprueft wird das Verhalten jetzt auf einer Seite, die beides
+// noch traegt - dieselbe Mechanik, nur ohne die neue Startseite zu belasten.
 test('mobile navigation and the public language switch work', async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${baseURL}/`);
+  await page.goto(`${baseURL}/pflegedienst.html`);
   await expect(page.locator('main h1').first()).toBeVisible();
   await page.locator('.langswitch__btn').click();
   await page.locator('[data-lang="en"]').click();
