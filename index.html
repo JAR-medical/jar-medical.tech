@@ -323,9 +323,11 @@
 </section>
 
 <!-- ===================== 03 · ABLAUF ===================== -->
-<!-- Scroll-Erzaehlung im Vollbild mit echten Bildschirmen: Uebung vom
-     16.11.2026 und das aktuelle J.A.R. Lagezentrum (DLR-Demo).
-     Logik: assets/ablauf.js · Stil: assets/ablauf.css -->
+<!-- Scroll-Erzaehlung im Vollbild, in zwei Teilen: A bei der Einsatzkraft
+     (Sicht durch die AR-Brille, Uebung vom 16.11.2026), B in der
+     Einsatzleitung (Dashboard der Uebung, J.A.R. Lagezentrum). Jeder Schritt
+     zeigt eine kurze Aufnahme in der Totalen; Rahmen markieren, worauf es
+     ankommt. Logik: assets/ablauf.js · Stil: assets/ablauf.css -->
 <section class="ablauf" id="neu-ablauf" aria-labelledby="ablauf-h">
   <div class="ablauf__intro">
     <div class="wrap">
@@ -334,123 +336,177 @@
         <div class="sechead__body">
           <p class="label">Der Ablauf</p>
           <h2 id="ablauf-h">Vom gesprochenen Satz zum Befundvorschlag im Lagezentrum.</h2>
-          <p class="lead">Fünf Schritte an echten Bildschirmen: aus der Übung mit den
-            Johannitern am 16.11.2026 und aus dem aktuellen J.A.R. Lagezentrum.
+          <p class="lead">Zwei Orte, fünf Schritte, gezeigt an Aufnahmen aus der Übung mit
+            den Johannitern am 16.11.2026 und aus dem aktuellen J.A.R. Lagezentrum.
             Die Software schlägt vor, entschieden wird von Menschen.</p>
         </div>
       </header>
-      <ol class="ablauf__liste">
-        <li><b>01</b>Sprechen</li>
-        <li><b>02</b>Verschriften</li>
-        <li><b>03</b>Prüfen</li>
-        <li><b>04</b>Verorten</li>
-        <li><b>05</b>Nachvollziehen</li>
-      </ol>
+      <div class="ablauf__liste">
+        <div class="ablauf__teil">
+          <p class="ablauf__teil-kopf"><b>A</b>Bei der Einsatzkraft am Patienten</p>
+          <p class="ablauf__teil-ort">Sicht durch die AR-Brille · Helmkamera der Übung</p>
+          <ol>
+            <li><b>01</b>Sprechen</li>
+            <li><b>02</b>Verschriften</li>
+          </ol>
+        </div>
+        <div class="ablauf__teil">
+          <p class="ablauf__teil-kopf"><b>B</b>In der Einsatzleitung</p>
+          <p class="ablauf__teil-ort">Dashboard &amp; J.A.R. Lagezentrum</p>
+          <ol start="3">
+            <li><b>03</b>Prüfen</li>
+            <li><b>04</b>Verorten</li>
+            <li><b>05</b>Nachvollziehen</li>
+          </ol>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="ablauf__track" style="--n:5">
     <div class="ablauf__buehne">
+      <!-- Feste Perspektivleiste ueber dem Bild: trennt Einsatzkraft (A) und Einsatzleitung (B) klar voneinander -->
+      <div class="ablauf__kopf" role="group" aria-label="Perspektive wählen">
+        <button class="ablauf__ort is-on" type="button" data-teil="a" data-ziel="1" aria-current="true">
+          <b>A</b>
+          <span class="ablauf__ort-t"><span class="ablauf__ort-pre">Bei der </span>Einsatzkraft</span>
+          <i>AR-Brille · 01–02</i>
+        </button>
+        <span class="ablauf__pfeil" aria-hidden="true">→</span>
+        <button class="ablauf__ort" type="button" data-teil="b" data-ziel="3">
+          <b>B</b>
+          <span class="ablauf__ort-t"><span class="ablauf__ort-pre">In der </span>Einsatzleitung</span>
+          <i>Dashboard &amp; Lagezentrum · 03–05</i>
+        </button>
+      </div>
+
       <div class="ablauf__fenster">
-        <div class="ablauf__szene is-on" data-bild="1">
+        <div class="ablauf__szene is-on" data-bild="1" data-teil="a">
           <div class="ablauf__cam">
             <div class="ablauf__box">
-              <img class="ablauf__bild"
-                   src="assets/img/system/neuer-patient-1600.webp"
-                   srcset="assets/img/system/neuer-patient-800.webp 800w, assets/img/system/neuer-patient-1600.webp 1600w"
-                   sizes="(max-width:760px) 200vw, 100vw" width="1600" height="900" loading="lazy" decoding="async"
-                   alt="Sicht durch die AR-Brille: eine Einsatzkraft der Johanniter am Patienten, unten der mitgeschriebene Satz „Haben wir A-Problem? – Nee.“">
-              <span class="ablauf__mark" data-mark="1a" style="--x0:.40;--y0:.83;--x1:.70;--y1:.93"><span>Transkript</span></span>
+              <video class="ablauf__bild" width="1920" height="1080" loading="lazy" muted playsinline preload="none"
+                     poster="assets/video/ablauf/1-sprechen-1920.webp"
+                     data-hd="assets/video/ablauf/1-sprechen-1920.mp4"
+                     data-sd="assets/video/ablauf/1-sprechen-960.mp4"
+                     aria-label="Sicht durch die AR-Brille des Sichters: Er tastet den Puls einer Patientin und sagt „Puls ist regelmäßig und gut tastbar“. Der Satz erscheint unten als Transkript, rechts füllt sich in der Patientenkarte das Feld Kreislauf."></video>
+              <span class="ablauf__mark" data-mark="1a" style="--x0:.38;--y0:.835;--x1:.62;--y1:.905"><span>Gesagt, als Text</span></span>
+              <span class="ablauf__mark ablauf__mark--unten ablauf__mark--rechts" data-mark="1b" style="--x0:.70;--y0:.40;--x1:.97;--y1:.452"><span>Feld C · Kreislauf</span></span>
             </div>
           </div>
         </div>
-        <div class="ablauf__szene" data-bild="2">
+        <div class="ablauf__szene" data-bild="2" data-teil="a">
           <div class="ablauf__cam">
             <div class="ablauf__box">
-              <img class="ablauf__bild"
-                   src="assets/img/system/sichtung-sk2-1600.webp"
-                   srcset="assets/img/system/sichtung-sk2-800.webp 800w, assets/img/system/sichtung-sk2-1600.webp 1600w"
-                   sizes="(max-width:760px) 200vw, 100vw" width="1600" height="900" loading="lazy" decoding="async"
-                   alt="Patientin auf einer Trage unter einer Rettungsdecke; rechts die eingeblendete Patientenkarte mit den Feldern nach cABCDE und der vom Sichter gesetzten Kategorie SK II.">
-              <span class="ablauf__mark" data-mark="2a" style="--x0:.70;--y0:.235;--x1:.98;--y1:.555"><span>Befund nach cABCDE</span></span>
+              <video class="ablauf__bild" width="1920" height="1080" loading="lazy" muted playsinline preload="none"
+                     poster="assets/video/ablauf/2-erfassen-1920.webp"
+                     data-hd="assets/video/ablauf/2-erfassen-1920.mp4"
+                     data-sd="assets/video/ablauf/2-erfassen-960.mp4"
+                     aria-label="Weiter in der AR-Brille: Mit jedem Satz füllt sich die Patientenkarte nach cABCDE, zuletzt setzt der Sichter die Kategorie SK II."></video>
+              <span class="ablauf__mark ablauf__mark--unten ablauf__mark--rechts" data-mark="2a" style="--x0:.70;--y0:.165;--x1:.975;--y1:.552"><span>Patientenkarte nach cABCDE</span></span>
+              <span class="ablauf__mark ablauf__mark--unten ablauf__mark--rechts" data-mark="2b" style="--x0:.70;--y0:.165;--x1:.975;--y1:.25"><span>Kategorie, vom Sichter gesetzt</span></span>
             </div>
           </div>
         </div>
-        <div class="ablauf__szene" data-bild="3">
+        <div class="ablauf__szene" data-bild="3" data-teil="b">
           <div class="ablauf__cam">
             <div class="ablauf__box">
-              <img class="ablauf__bild"
-                   src="assets/img/system/dashboard-1600.webp"
-                   srcset="assets/img/system/dashboard-800.webp 800w, assets/img/system/dashboard-1600.webp 1600w"
-                   sizes="(max-width:760px) 200vw, 100vw" width="1600" height="900" loading="lazy" decoding="async"
-                   alt="Ansicht der Einsatzleitung während der Übung: Sichtungskategorien, Patientenliste und Karte; rechts KI-Vorschläge mit den Knöpfen Übernehmen und Verwerfen sowie das Sprachprotokoll.">
-              <span class="ablauf__mark" data-mark="3a" style="--x0:.50;--y0:.05;--x1:.97;--y1:.61"><span>KI-Vorschläge zur Prüfung</span></span>
-              <span class="ablauf__mark ablauf__mark--unten" data-mark="3b" style="--x0:.512;--y0:.553;--x1:.572;--y1:.592"><span>Übernehmen</span></span>
+              <video class="ablauf__bild" width="1920" height="1080" loading="lazy" muted playsinline preload="none"
+                     poster="assets/video/ablauf/3-pruefen-1920.webp"
+                     data-hd="assets/video/ablauf/3-pruefen-1920.mp4"
+                     data-sd="assets/video/ablauf/3-pruefen-960.mp4"
+                     aria-label="Dashboard der Einsatzleitung während der Übung, beschleunigt: links Sichtungskategorien, Patienten und Lagekarte; rechts kommen neue KI-Vorschläge mit den Knöpfen Übernehmen und Verwerfen hinzu, darunter wächst das Sprachprotokoll."></video>
+              <span class="ablauf__mark ablauf__mark--unten" data-mark="3a" style="--x0:.50;--y0:.06;--x1:.97;--y1:.615"><span>KI-Vorschläge zur Prüfung</span></span>
+              <span class="ablauf__mark ablauf__mark--unten" data-mark="3b" style="--x0:.508;--y0:.305;--x1:.615;--y1:.348"><span>Übernehmen oder verwerfen</span></span>
+              <span class="ablauf__mark" data-mark="3c" style="--x0:.50;--y0:.645;--x1:.97;--y1:.985"><span>Sprachprotokoll</span></span>
             </div>
           </div>
         </div>
-        <div class="ablauf__szene" data-bild="4">
+        <div class="ablauf__szene" data-bild="4" data-teil="b">
           <div class="ablauf__cam">
             <div class="ablauf__box">
-              <img class="ablauf__bild"
-                   src="assets/img/system/lagezentrum-lage-1600.webp"
-                   srcset="assets/img/system/lagezentrum-lage-800.webp 800w, assets/img/system/lagezentrum-lage-1600.webp 1600w"
-                   sizes="(max-width:760px) 200vw, 100vw" width="1600" height="900" loading="lazy" decoding="async"
-                   alt="J.A.R. Lagezentrum im Demo-Modus, Reiter Lage: Stadtplan des Gymnasiums Neubiberg mit Einsatzraster, Personen und einem Löschfahrzeug aus der Aufzeichnung der Reizgas-Übung; links die Ebenen.">
-              <span class="ablauf__mark" data-mark="4a" style="--x0:.505;--y0:.565;--x1:.64;--y1:.715"><span>Personen · Fahrzeug</span></span>
+              <video class="ablauf__bild" width="1920" height="1080" loading="lazy" muted playsinline preload="none"
+                     poster="assets/video/ablauf/4-lage-1920.webp"
+                     data-hd="assets/video/ablauf/4-lage-1920.mp4"
+                     data-sd="assets/video/ablauf/4-lage-960.mp4"
+                     aria-label="J.A.R. Lagezentrum im Demo-Modus, Reiter Lage: Stadtplan am Gymnasium Neubiberg mit Einsatzraster; Personen und Fahrzeuge aus der Aufzeichnung der Reizgas-Übung bewegen sich zur Patientenablage."></video>
+              <span class="ablauf__mark" data-mark="4a" style="--x0:.43;--y0:.24;--x1:.60;--y1:.635"><span>Personen · Fahrzeuge</span></span>
+              <span class="ablauf__mark ablauf__mark--unten ablauf__mark--links" data-mark="4b" style="--x0:.008;--y0:.15;--x1:.155;--y1:.405"><span>Ebenen</span></span>
             </div>
           </div>
         </div>
-        <div class="ablauf__szene" data-bild="5">
+        <div class="ablauf__szene" data-bild="5" data-teil="b">
           <div class="ablauf__cam">
             <div class="ablauf__box">
-              <img class="ablauf__bild"
-                   src="assets/img/system/lagezentrum-3d-1600.webp"
-                   srcset="assets/img/system/lagezentrum-3d-800.webp 800w, assets/img/system/lagezentrum-3d-1600.webp 1600w"
-                   sizes="(max-width:760px) 200vw, 100vw" width="1600" height="900" loading="lazy" decoding="async"
-                   alt="J.A.R. Lagezentrum, 3D-Aufzeichnung: links die georeferenzierte 2D-Lagekarte, rechts das 3D-Geländemodell mit Personen, Fahrzeug und Drohnenspur; oben die Zeitleiste.">
-              <span class="ablauf__mark" data-mark="5a" style="--x0:.482;--y0:.233;--x1:.992;--y1:.998"><span>3D-Geländemodell</span></span>
-              <span class="ablauf__mark ablauf__mark--unten" data-mark="5b" style="--x0:.012;--y0:.166;--x1:.99;--y1:.204"><span>Zeitleiste der Aufzeichnung</span></span>
+              <video class="ablauf__bild" width="1920" height="1080" loading="lazy" muted playsinline preload="none"
+                     poster="assets/video/ablauf/5-gelaende-1920.webp"
+                     data-hd="assets/video/ablauf/5-gelaende-1920.mp4"
+                     data-sd="assets/video/ablauf/5-gelaende-960.mp4"
+                     aria-label="J.A.R. Lagezentrum, 3D-Aufzeichnung: links die georeferenzierte 2D-Lagekarte, rechts das 3D-Geländemodell, in dem Personen, Fahrzeug und Drohnenspur der Übung ablaufen; oben die Zeitleiste."></video>
+              <span class="ablauf__mark" data-mark="5a" style="--x0:.482;--y0:.19;--x1:.988;--y1:.985"><span>3D-Geländemodell</span></span>
+              <span class="ablauf__mark ablauf__mark--unten ablauf__mark--links" data-mark="5b" style="--x0:.012;--y0:.135;--x1:.988;--y1:.17"><span>Zeitleiste der Aufzeichnung</span></span>
             </div>
           </div>
+        </div>
+
+        <!-- Kurze Tafel beim Wechsel von A nach B -->
+        <div class="ablauf__wechsel" aria-hidden="true">
+          <span class="ablauf__wechsel-k">Perspektivwechsel · A → B</span>
+          <p><b>B</b>In der Einsatzleitung</p>
+          <span>Was die Einsatzkraft am Patienten spricht, kommt hier als Vorschlag an.</span>
         </div>
       </div>
 
       <div class="ablauf__tafel">
-        <ol class="ablauf__segmente" aria-label="Schritte">
-          <li><button class="ablauf__seg is-here" type="button" data-seg="1">Sprechen<i></i></button></li>
-          <li><button class="ablauf__seg" type="button" data-seg="2">Text<i></i></button></li>
-          <li><button class="ablauf__seg" type="button" data-seg="3">Prüfen<i></i></button></li>
-          <li><button class="ablauf__seg" type="button" data-seg="4">Karte<i></i></button></li>
-          <li><button class="ablauf__seg" type="button" data-seg="5">3D<i></i></button></li>
-        </ol>
+        <div class="ablauf__leiste">
+          <div class="ablauf__segmente" role="list" aria-label="Schritte">
+            <div class="ablauf__gruppe" role="listitem" data-teil="a">
+              <p class="ablauf__gruppe-t">A · Einsatzkraft</p>
+              <div class="ablauf__gruppe-segs">
+                <button class="ablauf__seg is-here" type="button" data-seg="1">Sprechen<i></i></button>
+                <button class="ablauf__seg" type="button" data-seg="2">Text<i></i></button>
+              </div>
+            </div>
+            <div class="ablauf__gruppe" role="listitem" data-teil="b">
+              <p class="ablauf__gruppe-t">B · Einsatzleitung</p>
+              <div class="ablauf__gruppe-segs">
+                <button class="ablauf__seg" type="button" data-seg="3">Prüfen<i></i></button>
+                <button class="ablauf__seg" type="button" data-seg="4">Karte<i></i></button>
+                <button class="ablauf__seg" type="button" data-seg="5">3D<i></i></button>
+              </div>
+            </div>
+          </div>
+          <button class="ablauf__pause" type="button" aria-label="Aufnahmen anhalten">
+            <svg class="ablauf__i ablauf__i--pause" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" fill="currentColor"/></svg>
+            <svg class="ablauf__i ablauf__i--play" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>
+          </button>
+        </div>
         <ol class="ablauf__schritte">
           <li class="ablauf__schritt is-here" data-schritt="1">
-            <p class="ablauf__nr">01 / 05</p>
+            <p class="ablauf__nr">A · Einsatzkraft · 01 / 05</p>
             <h3 class="ablauf__h">Sprechen</h3>
             <p class="ablauf__p">Die Einsatzkraft versorgt und spricht dabei wie gewohnt. Ein
-              Headset-Mikrofon am JAR leaf nimmt auf, ohne Knopfdruck. Der JAR leaf
-              verschlüsselt den Ton und schickt ihn über ein lokales WLAN an die Basisstation.</p>
-            <p class="ablauf__quelle">Übung mit den Johannitern, 16.11.2026 · Sicht durch die AR-Brille · Einblendung rekonstruiert</p>
+              Headset-Mikrofon am JAR leaf nimmt auf, ohne Knopfdruck. Der Satz kommt als
+              Text zurück und landet im passenden Feld der Patientenkarte.</p>
+            <p class="ablauf__quelle">Übung mit den Johannitern, 16.11.2026 · Helmkamera des Sichters · Einblendung der AR-Brille nachgestellt</p>
           </li>
           <li class="ablauf__schritt" data-schritt="2">
-            <p class="ablauf__nr">02 / 05</p>
+            <p class="ablauf__nr">A · Einsatzkraft · 02 / 05</p>
             <h3 class="ablauf__h">Verschriften</h3>
             <p class="ablauf__p">Die Basisstation schreibt nach jeder Sprechpause mit, vor Ort und
               ohne Internet. Ein lokales Sprachmodell ordnet die Aussagen den Feldern nach
               cABCDE zu. Eine Sichtungskategorie vergibt es nicht; die setzt der Sichter.</p>
-            <p class="ablauf__quelle">Übung, 16.11.2026 · Patientenkarte in der AR-Brille, SK II vom Sichter gesetzt · Einblendung rekonstruiert</p>
+            <p class="ablauf__quelle">Übung, 16.11.2026 · 1,6-fach beschleunigt · Einblendung der AR-Brille nachgestellt</p>
           </li>
           <li class="ablauf__schritt" data-schritt="3">
-            <p class="ablauf__nr">03 / 05</p>
+            <p class="ablauf__nr">B · Einsatzleitung · 03 / 05</p>
             <h3 class="ablauf__h">Prüfen</h3>
             <p class="ablauf__p">Bei der Einsatzleitung erscheint ein Befundvorschlag. Jede Angabe
               trägt das wörtliche Zitat, aus dem sie stammt; Werte, die niemand gesagt hat,
               werden verworfen. Ein Mensch übernimmt den Vorschlag oder verwirft ihn.</p>
-            <p class="ablauf__quelle">Ansicht der Einsatzleitung während der Übung am 16.11.2026</p>
+            <p class="ablauf__quelle">Dashboard der Einsatzleitung während der Übung am 16.11.2026 · 6-fach beschleunigt</p>
           </li>
           <li class="ablauf__schritt" data-schritt="4">
-            <p class="ablauf__nr">04 / 05</p>
+            <p class="ablauf__nr">B · Einsatzleitung · 04 / 05</p>
             <h3 class="ablauf__h">Verorten</h3>
             <p class="ablauf__p">Die Lagekarte zeigt Personen, Fahrzeuge und die Drohnenspur
               georeferenziert im Einsatzraster. Erkennungen aus dem Luftbild bleiben eine
@@ -458,7 +514,7 @@
             <p class="ablauf__quelle">J.A.R. Lagezentrum, Demo-Modus · aufgezeichnete Kamera- und GPS-Daten der Übung vom 16.11.2026</p>
           </li>
           <li class="ablauf__schritt" data-schritt="5">
-            <p class="ablauf__nr">05 / 05</p>
+            <p class="ablauf__nr">B · Einsatzleitung · 05 / 05</p>
             <h3 class="ablauf__h">Nachvollziehen</h3>
             <p class="ablauf__p">Dieselbe Aufzeichnung läuft im 3D-Geländemodell aus amtlichen
               Gelände-, Gebäude- und Luftbilddaten. Über die Zeitleiste lässt sich der

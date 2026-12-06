@@ -1,23 +1,25 @@
 /* ==========================================================================
    03 · Der Ablauf — Steuerung der Vollbild-Erzaehlung.
 
-   Scrollweg -> Schritt (1..5). Jeder Schritt zeigt zuerst das ganze Bild,
-   dann faehrt die Kamera auf den Ausschnitt, der zaehlt (Koordinaten als
-   Anteile des Screenshots), und ein Rahmen markiert ihn. Manche Schritte
-   haben einen zweiten Ausschnitt. Wechselt der Schritt, werden alle
-   laufenden Zeitgeber verworfen; nichts kann haengen bleiben.
+   Scrollweg -> Schritt (1..5). Schritte 1-2 spielen bei der Einsatzkraft
+   (Teil A), 3-5 in der Einsatzleitung (Teil B). Eine feste Perspektivleiste
+   ueber dem Bild trennt beide Teile klar voneinander und erlaubt den direkten
+   Sprung zwischen A und B.
 
-   Bildlage: Das 16:9-Bild deckt die Flaeche ab (Cover). Die Kamera zielt
-   den Ausschnitt in den freien Teil der Flaeche, also neben den Textblock,
-   und faehrt nie ueber den Bildrand hinaus.
+   Jeder Schritt zeigt eine kurze Aufnahme ueberwiegend in voller Breite;
+   nach ihrer eigenen Spielzeit (video.currentTime) erscheinen schlichte
+   Rahmen, und nur kurz faehrt die Kamera behutsam naeher heran. Endet die
+   Aufnahme, haelt sie kurz das Schlussbild und beginnt dann von vorn.
 
-   Szenen: Jeder Schritt hat ein eigenes Bild mit eigener Kamera. Beim
-   Wechsel blendet die alte Szene in ihrer Einstellung aus und die neue in
-   der Totalen ein; erst danach faehrt die Kamera, und der Rahmen erscheint,
-   wenn sie angekommen ist. Eine ausgeblendete Szene springt unsichtbar in
-   die Totale zurueck.
+   Szenenwechsel: die vorige voll deckende Szene (.is-prev) bleibt unter der
+   neuen (.is-on) stehen, bis die Blende abgeschlossen ist — auch bei
+   schnellem Scrollen blitzt nie dunkler Hintergrund durch. Beim Wechsel von
+   A nach B steht kurz eine Tafel ueber der Buehne.
 
-   Reduzierte Bewegung: gleiche Schritte, die Kamera springt ohne Fahrt.
+   Laden: Aufnahmen bekommen ihre Quelle erst, wenn der Abschnitt naht; ab
+   800 physischen Pixeln Breite die 1920er HD-Fassung.
+
+   Reduzierte Bewegung: kein Autoplay (Pause-Knopf startet), keine Fahrt.
    ========================================================================== */
 (function () {
   'use strict';
@@ -28,38 +30,56 @@
   var buehne = sec.querySelector('.ablauf__buehne');
   var fenster = sec.querySelector('.ablauf__fenster');
   var tafel = sec.querySelector('.ablauf__tafel');
+  var wechsel = sec.querySelector('.ablauf__wechsel');
+  var pauseBtn = sec.querySelector('.ablauf__pause');
   var szenen = sec.querySelectorAll('.ablauf__szene');
-  var bilder = sec.querySelectorAll('.ablauf__bild');
   var schritte = sec.querySelectorAll('.ablauf__schritt');
   var segs = sec.querySelectorAll('.ablauf__seg');
+  var gruppen = sec.querySelectorAll('.ablauf__gruppe');
+  var orte = sec.querySelectorAll('.ablauf__ort');
+  var N = schritte.length;
+  if (!track || !buehne || !fenster || !tafel || !wechsel || !pauseBtn || !N ||
+      szenen.length !== N || segs.length !== N) return;
+
+  var S = {};   /* n -> { el, cam, box, video, teil } */
+  Array.prototype.forEach.call(szenen, function (sz) {
+    var n = +sz.getAttribute('data-bild');
+    var box = sz.querySelector('.ablauf__box');
+    var video = sz.querySelector('video');
+    var poster = video && video.getAttribute('poster');
+    if (box && poster) box.style.backgroundImage = 'url("' + poster + '")';
+    S[n] = { el: sz, cam: sz.querySelector('.ablauf__cam'), box: box, video: video,
+             teil: sz.getAttribute('data-teil') };
+  });
+  for (var k = 1; k <= N; k++) if (!S[k] || !S[k].cam || !S[k].video) return;
   var marks = {};
   Array.prototype.forEach.call(sec.querySelectorAll('[data-mark]'), function (m) {
     marks[m.getAttribute('data-mark')] = m;
   });
-  var N = schritte.length;
-  if (!track || !buehne || !fenster || !tafel || !N ||
-      szenen.length !== N || bilder.length !== N || segs.length !== N) return;
-  var cams = {};
-  Array.prototype.forEach.call(szenen, function (sz) {
-    cams[+sz.getAttribute('data-bild')] = sz.querySelector('.ablauf__cam');
-  });
-  for (var k = 1; k <= N; k++) if (!cams[k]) return;
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var BILD = 16 / 9;
+  var BLENDE = 650;   /* Szenenwechsel, wie .ablauf__szene.is-on in ablauf.css */
+  var FAHRT = 1500;   /* Kamerafahrt, wie .ablauf__cam in ablauf.css */
+  var TAFEL = 1150;   /* Wechseltafel A -> B */
 
-  /* Ablauf je Schritt: Folge von Ausschnitten. Jeder Eintrag: Rahmen-Name
-     (data-mark) und Pause in ms, bevor die Kamera dorthin faehrt (gezaehlt
-     ab Ende der Blende bzw. der vorigen Fahrt). */
+  /* Ablauf je Schritt in Millisekunden der Aufnahme, exakt auf die Ereignisse
+     in den Clips abgestimmt: ab "at" gilt der Rahmen "mark" (null = keiner);
+     "zoom" ist die sanfte Hoechstvergroesserung, 0 = volle Sicht (1x). */
   var FOLGE = {
-    1: [{ mark: '1a', nach: 200 }],
-    2: [{ mark: '2a', nach: 200 }],
-    3: [{ mark: '3a', nach: 200 }, { mark: '3b', nach: 1800 }],
-    4: [{ mark: '4a', nach: 200 }],
-    5: [{ mark: '5a', nach: 200 }, { mark: '5b', nach: 2000 }]
+    1: [{ at: 0, mark: null, zoom: 0 }, { at: 5000, mark: '1a', zoom: 0 },
+        { at: 7400, mark: '1b', zoom: 1.45 }, { at: 10200, mark: '1b', zoom: 0 }],
+    2: [{ at: 0, mark: null, zoom: 0 }, { at: 2000, mark: '2a', zoom: 0 },
+        { at: 4200, mark: '2a', zoom: 1.38 }, { at: 7400, mark: '2a', zoom: 0 },
+        { at: 13100, mark: '2b', zoom: 0 }],
+    3: [{ at: 0, mark: null, zoom: 0 }, { at: 1400, mark: '3c', zoom: 0 },
+        { at: 4800, mark: '3a', zoom: 0 }, { at: 8600, mark: '3b', zoom: 1.5 },
+        { at: 11800, mark: '3b', zoom: 0 }],
+    4: [{ at: 0, mark: null, zoom: 0 }, { at: 1400, mark: '4a', zoom: 0 },
+        { at: 4200, mark: '4a', zoom: 1.4 }, { at: 7800, mark: '4b', zoom: 0 }],
+    5: [{ at: 0, mark: null, zoom: 0 }, { at: 1400, mark: '5a', zoom: 0 },
+        { at: 7600, mark: '5b', zoom: 0 }]
   };
-  var BLENDE = 700;   /* Szenenwechsel, wie .ablauf__szene in ablauf.css */
-  var FAHRT = 1400;   /* Kamerafahrt, wie .ablauf__cam in ablauf.css */
 
   /* ---- Geometrie ------------------------------------------------------- */
   var geo = { W: 0, H: 0, bx: 0, by: 0, bw: 0, bh: 0, schmal: false };
@@ -68,60 +88,87 @@
     var schmal = window.innerWidth / window.innerHeight < 1.1 || window.innerWidth < 760;
     buehne.classList.toggle('is-schmal', schmal);
     var W = fenster.clientWidth, H = fenster.clientHeight;
+    if (!W || !H) return;
     var bw, bh;
     if (W / H >= BILD) { bw = W; bh = W / BILD; } else { bh = H; bw = H * BILD; }
-    geo = { W: W, H: H, bw: bw, bh: bh, bx: (W - bw) / 2, by: (H - bh) / 2, schmal: schmal };
-    fenster.style.setProperty('--bx', geo.bx.toFixed(1) + 'px');
-    fenster.style.setProperty('--by', geo.by.toFixed(1) + 'px');
-    fenster.style.setProperty('--bw', geo.bw.toFixed(1) + 'px');
-    fenster.style.setProperty('--bh', geo.bh.toFixed(1) + 'px');
+    /* 2 px Sicherheitszugabe fangen Subpixel-Rundungen und Browser-Zoom ab,
+       damit an keinem Rand je ein dunkler Spalt entsteht. */
+    bw = Math.ceil(bw) + 2; bh = Math.ceil(bh) + 2;
+    geo = { W: W, H: H, bw: bw, bh: bh, bx: Math.floor((W - bw) / 2), by: Math.floor((H - bh) / 2), schmal: schmal };
+    fenster.style.setProperty('--bx', geo.bx + 'px');
+    fenster.style.setProperty('--by', geo.by + 'px');
+    fenster.style.setProperty('--bw', geo.bw + 'px');
+    fenster.style.setProperty('--bh', geo.bh + 'px');
   }
 
-  /* Freier Teil der Flaeche, in den ein Ausschnitt gezielt wird. Auf breiten
-     Schirmen liegt der Textblock unten links ueber dem Bild: der Ausschnitt
-     kommt rechts daneben. Oben bleibt Platz fuer die Beschriftung. */
+  /* Freier Teil der Flaeche fuer sanfte Nahaufnahmen (rechts vom Textblock). */
   function freieFlaeche() {
-    var rand = 28, oben = 46;
-    if (geo.schmal) return { x0: 8, y0: 30, x1: geo.W - 8, y1: geo.H - 8 };
+    var rand = 24;
+    if (geo.schmal) return { x0: 8, y0: 10, x1: geo.W - 8, y1: geo.H - 8 };
     var f = fenster.getBoundingClientRect(), t = tafel.getBoundingClientRect();
     var links = Math.max(rand, t.right - f.left + rand);
-    /* Ist rechts vom Textblock zu wenig Platz, ueber ihm zielen. */
     if (geo.W - links < geo.W * 0.42) {
-      return { x0: rand, y0: oben, x1: geo.W - rand, y1: Math.max(oben + 120, t.top - f.top - rand) };
+      return { x0: rand, y0: rand, x1: geo.W - rand, y1: Math.max(rand + 120, t.top - f.top - rand) };
     }
-    return { x0: links, y0: oben, x1: geo.W - rand, y1: geo.H - rand };
+    return { x0: links, y0: rand, x1: geo.W - rand, y1: geo.H - rand };
   }
 
   function setzeKamera(n, s, tx, ty) {
-    var c = cams[n];
+    var c = S[n].cam;
     c.style.setProperty('--s', s.toFixed(4));
     c.style.setProperty('--tx', tx.toFixed(1) + 'px');
     c.style.setProperty('--ty', ty.toFixed(1) + 'px');
   }
 
-  /* Totale; sofort = ohne Fahrt (fuer unsichtbare Szenen). */
+  /* Totale (1x); sofort = ohne Fahrt (fuer unsichtbare Szenen und Spruenge). */
   function totale(n, sofort) {
-    var c = cams[n];
+    var c = S[n].cam;
     if (sofort) c.classList.add('is-sofort');
     setzeKamera(n, 1, 0, 0);
     if (sofort) { void c.offsetWidth; c.classList.remove('is-sofort'); }
   }
 
-  /* Ausschnitt r = [x0, y0, x1, y1] (Anteile des Bildes) in die freie
-     Flaeche zielen: Punkt p -> s*p + t. */
-  function zieleAuf(n, r) {
+  /* In der Totalen (s = 1, kein Zoom) nur dann minimal schwenken, wenn der
+     Rahmen wegen Cover-Beschnitt an einem Rand aus dem Fenster ragen wuerde. */
+  function panInTotale(n, r, name, sofort) {
+    var tx = 0, ty = 0;
+    if (r && (geo.bx < -1 || geo.by < -1)) {
+      var x0 = geo.bx + r[0] * geo.bw, x1 = geo.bx + r[2] * geo.bw;
+      var y0 = geo.by + r[1] * geo.bh, y1 = geo.by + r[3] * geo.bh;
+      var unten = name && marks[name] && marks[name].classList.contains('ablauf__mark--unten');
+      var pad = 10, padTop = unten ? 6 : 28, padBot = unten ? 28 : 6;
+      if (x0 < pad) tx = pad - x0;
+      else if (x1 > geo.W - pad) tx = (geo.W - pad) - x1;
+      if (y0 < padTop) ty = padTop - y0;
+      else if (y1 > geo.H - padBot) ty = (geo.H - padBot) - y1;
+      /* Nie ueber den Bildrand hinaus verschieben. */
+      tx = Math.min(-geo.bx, Math.max(geo.W - (geo.bx + geo.bw), tx));
+      ty = Math.min(-geo.by, Math.max(geo.H - (geo.by + geo.bh), ty));
+    }
+    var c = S[n].cam;
+    if (sofort) c.classList.add('is-sofort');
+    setzeKamera(n, 1, tx, ty);
+    if (sofort) { void c.offsetWidth; c.classList.remove('is-sofort'); }
+  }
+
+  /* Ausschnitt r = [x0, y0, x1, y1] (Anteile der Aufnahme) in die freie
+     Flaeche zielen, hoechstens um smax vergroessert: Punkt p -> s*p + t. */
+  function zieleAuf(n, r, smax, sofort) {
     var fx0 = geo.bx + r[0] * geo.bw, fy0 = geo.by + r[1] * geo.bh;
     var fw = (r[2] - r[0]) * geo.bw, fh = (r[3] - r[1]) * geo.bh;
     var F = freieFlaeche();
     var Fw = F.x1 - F.x0, Fh = F.y1 - F.y0;
-    var s = Math.min(Fw / fw, Fh / fh) * 0.92;
-    s = Math.max(1, Math.min(geo.schmal ? 2.2 : 2.6, s));
+    var s = Math.min(Fw / fw, Fh / fh) * 0.9;
+    s = Math.max(1, Math.min(smax, s));
     var tx = (F.x0 + Fw / 2) - s * (fx0 + fw / 2);
     var ty = (F.y0 + Fh / 2) - s * (fy0 + fh / 2);
-    /* Das vergroesserte Bild muss die Flaeche weiter ganz bedecken. */
+    /* Die vergroesserte Aufnahme muss die Flaeche weiter ganz bedecken. */
     tx = Math.min(-s * geo.bx, Math.max(geo.W - s * (geo.bx + geo.bw), tx));
     ty = Math.min(-s * geo.by, Math.max(geo.H - s * (geo.by + geo.bh), ty));
+    var c = S[n].cam;
+    if (sofort) c.classList.add('is-sofort');
     setzeKamera(n, s, tx, ty);
+    if (sofort) { void c.offsetWidth; c.classList.remove('is-sofort'); }
   }
 
   function rahmenVon(name) {
@@ -132,11 +179,6 @@
             st.getPropertyValue('--x1'), st.getPropertyValue('--y1')].map(parseFloat);
   }
 
-  /* ---- Zeitgeber, die beim Schrittwechsel verworfen werden --------------- */
-  var uhr = [];
-  function allesStop() { uhr.forEach(clearTimeout); uhr = []; }
-  function spaeter(fn, ms) { uhr.push(setTimeout(fn, ms)); }
-
   /* Rahmen einer Szene setzen; name = null nimmt alle Rahmen der Szene weg. */
   function markiere(n, name) {
     Object.keys(marks).forEach(function (k) {
@@ -144,64 +186,171 @@
     });
   }
 
-  var aktiv = 0, beat = -1;
-  function zeigeBeat(n, i, sofort) {
-    var f = FOLGE[n][i];
-    beat = i;
-    var r = rahmenVon(f.mark);
-    markiere(n, null);
-    if (r) zieleAuf(n, r);
-    /* Der Rahmen erscheint, wenn die Kamera fast angekommen ist. */
-    if (sofort) markiere(n, f.mark);
-    else spaeter(function () { markiere(n, f.mark); }, FAHRT - 250);
+  /* ---- Aufnahmen laden und abspielen ------------------------------------ */
+  var nah = false;
+  function quelleFuer(v) {
+    var breit = fenster.clientWidth * (window.devicePixelRatio || 1) > 800;
+    return v.getAttribute(breit ? 'data-hd' : 'data-sd');
+  }
+  function lade(n) {
+    if (!nah || !S[n]) return;
+    var v = S[n].video, src = quelleFuer(v);
+    if (src && v.getAttribute('src') !== src) {
+      v.setAttribute('src', src);
+      v.preload = 'auto';
+      v.load();
+    }
+  }
+  function spiele(n) {
+    if (pausiert || !S[n]) return;
+    nah = true;
+    lade(n);
+    var v = S[n].video;
+    if (!v.getAttribute('src')) return;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { /* Autoplay verweigert: Standbild bleibt */ });
+  }
+  function halteAn(n) { if (S[n]) S[n].video.pause(); }
+
+  /* ---- Takt: Rahmen und Kamera folgen der Zeit der Aufnahme --------------- */
+  var aktiv = 0, beat = -1, start = 0, pausiert = false, sichtbar = false;
+  var markUhr = 0, startUhr = 0, loopUhr = 0;
+  function stopMarkUhr() { clearTimeout(markUhr); markUhr = 0; }
+  function stopAblaufUhren() {
+    stopMarkUhr();
+    clearTimeout(startUhr); startUhr = 0;
+    clearTimeout(loopUhr); loopUhr = 0;
   }
 
-  function spieleSchritt(n) {
-    allesStop();
+  function zeigeBeat(n, i, sofort) {
+    var b = FOLGE[n][i], vorher = FOLGE[n][beat] || { zoom: 0 };
+    beat = i;
+    stopMarkUhr();
+    var r = b.mark ? rahmenVon(b.mark) : null;
+    var faehrt = !sofort && !reduce.matches && (b.zoom || vorher.zoom);
+    if (b.zoom && r) zieleAuf(n, r, b.zoom, sofort || reduce.matches);
+    else panInTotale(n, r, b.mark, sofort || reduce.matches);
+    /* Wechselt der Rahmen waehrend einer Zoom-Fahrt, erscheint er kurz vor
+       Ankunft; bleibt er gleich oder ohne Zoom, erscheint er sofort. */
+    var gleich = b.mark && marks[b.mark] && marks[b.mark].classList.contains('is-on');
+    if (!faehrt || gleich) markiere(n, b.mark);
+    else {
+      markiere(n, null);
+      markUhr = setTimeout(function () { if (n === aktiv) markiere(n, b.mark); }, FAHRT - 300);
+    }
+  }
+
+  /* Zeit der aktuellen Aufnahme in ms; solange sie noch laedt, die Uhr. */
+  function zeit(n) {
+    var v = S[n].video;
+    if (v.readyState >= 2 && !isNaN(v.currentTime)) return v.currentTime * 1000;
+    return (pausiert || startUhr) ? 0 : Math.max(0, performance.now() - start);
+  }
+  var takt = 0;
+  function tick() {
+    takt = 0;
+    if (!aktiv || !sichtbar) return;
+    if (!startUhr && !loopUhr) {
+      var f = FOLGE[aktiv], t = zeit(aktiv), i = 0;
+      for (var j = 0; j < f.length; j++) if (t >= f[j].at) i = j;
+      if (i !== beat) zeigeBeat(aktiv, i, false);
+    }
+    takt = requestAnimationFrame(tick);
+  }
+  function laufen() { if (!takt) takt = requestAnimationFrame(tick); }
+
+  function spieleSchritt(n, ab) {
+    stopAblaufUhren();
     markiere(n, null);
-    var folge = FOLGE[n] || [];
-    if (reduce.matches) {
-      /* Ohne Fahrt: gleich der erste Ausschnitt, die weiteren nach Zeit. */
-      if (folge.length) zeigeBeat(n, 0, true);
-      var t0 = 0;
-      folge.slice(1).forEach(function (f, j) {
-        t0 += f.nach + 600;
-        spaeter(function () { zeigeBeat(n, j + 1, true); }, t0);
-      });
+    beat = -1;
+    var v = S[n].video;
+    if (v.readyState >= 1 && v.currentTime > 0.05) {
+      try { v.currentTime = 0; } catch (e) { /* noch nicht suchbar */ }
+    }
+    totale(n, true);
+    if (reduce.matches || pausiert) {
+      start = performance.now();
+      zeigeBeat(n, Math.min(1, FOLGE[n].length - 1), true);
       return;
     }
-    totale(n);
-    beat = -1;
-    /* Erste Fahrt erst nach der Blende; jede weitere, wenn die vorige samt
-       Rahmen steht. */
-    var t = BLENDE;
-    folge.forEach(function (f, i) {
-      t += f.nach + (i ? FAHRT : 0);
-      spaeter(function () { zeigeBeat(n, i); }, t);
-    });
+    if (ab) {
+      startUhr = setTimeout(function () {
+        startUhr = 0;
+        if (n !== aktiv || pausiert || !sichtbar) return;
+        start = performance.now();
+        spiele(n);
+      }, ab);
+    } else {
+      start = performance.now();
+      spiele(n);
+    }
+    laufen();
   }
 
-  /* Ausgeblendete Szenen nach der Blende unsichtbar zuruecksetzen. */
-  var aufraeumen = 0;
-  function raeumeAuf() {
+  /* Endet eine Aufnahme, haelt sie das Schlussbild (z. B. SK II) kurz an,
+     zieht zurueck in die Totale und beginnt dann sauber von vorn. */
+  Object.keys(S).forEach(function (n) {
+    n = +n;
+    S[n].video.addEventListener('ended', function () {
+      if (n !== aktiv || pausiert) return;
+      var v = S[n].video;
+      clearTimeout(loopUhr);
+      loopUhr = setTimeout(function () {
+        loopUhr = 0;
+        if (n !== aktiv || pausiert || !sichtbar) return;
+        markiere(n, null);
+        totale(n, false);
+        beat = -1;
+        v.currentTime = 0;
+        start = performance.now();
+        spiele(n);
+      }, 1100);
+    });
+  });
+
+  /* ---- Szenenwechsel mit sicherer Unterlage (.is-prev) ------------------ */
+  var deckend = 0, blendeFertig = true, aufraeumen = 0;
+  function raeumeAuf(ziel) {
     clearTimeout(aufraeumen);
     aufraeumen = setTimeout(function () {
+      deckend = ziel;
+      blendeFertig = true;
       for (var k = 1; k <= N; k++) {
+        S[k].el.classList.remove('is-prev');
         if (k === aktiv) continue;
-        markiere(k, null);
-        totale(k, true);
+        halteAn(k); markiere(k, null); totale(k, true);
       }
-    }, BLENDE + 50);
+    }, BLENDE + 60);
+  }
+
+  var tafelUhr = 0;
+  function zeigeTafel() {
+    clearTimeout(tafelUhr);
+    wechsel.classList.add('is-on');
+    tafelUhr = setTimeout(function () { wechsel.classList.remove('is-on'); }, TAFEL);
   }
 
   function setzeSchritt(n) {
     if (n === aktiv) return;
     var vorher = aktiv;
     aktiv = n;
+    var teil = S[n].teil, teilVorher = vorher ? S[vorher].teil : teil;
+
+    /* Unterlage waehlen: bleibt waehrend der gesamten Blende bei opacity 1. */
+    if (vorher) {
+      markiere(vorher, null);
+      if (blendeFertig) deckend = vorher;
+      blendeFertig = false;
+    } else {
+      deckend = n;
+      blendeFertig = true;
+    }
     Array.prototype.forEach.call(szenen, function (sz) {
-      sz.classList.toggle('is-on', +sz.getAttribute('data-bild') === n);
+      var id = +sz.getAttribute('data-bild');
+      sz.classList.toggle('is-prev', vorher !== 0 && id === deckend && id !== n);
+      sz.classList.toggle('is-on', id === n);
     });
-    if (vorher) raeumeAuf();
+
     Array.prototype.forEach.call(schritte, function (li) {
       li.classList.toggle('is-here', +li.getAttribute('data-schritt') === n);
     });
@@ -210,10 +359,47 @@
       b.classList.toggle('is-here', i === n);
       if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
-    spieleSchritt(n);
+    Array.prototype.forEach.call(gruppen, function (g) { g.classList.toggle('is-here', g.getAttribute('data-teil') === teil); });
+    Array.prototype.forEach.call(orte, function (o) {
+      var ist = o.getAttribute('data-teil') === teil;
+      o.classList.toggle('is-on', ist);
+      if (ist) o.setAttribute('aria-current', 'true'); else o.removeAttribute('aria-current');
+    });
+
+    lade(n);
+    if (n < N) lade(n + 1);
+    if (n > 1) lade(n - 1);
+
+    var wechselt = vorher && teilVorher === 'a' && teil === 'b' && sichtbar;
+    if (wechselt) zeigeTafel(); else { clearTimeout(tafelUhr); wechsel.classList.remove('is-on'); }
+    if (vorher) raeumeAuf(n);
+    spieleSchritt(n, wechselt ? TAFEL - 250 : 0);
   }
 
-  /* ---- Scroll -> Schritt ------------------------------------------------ */
+  /* ---- Pause ------------------------------------------------------------ */
+  function setzePause(p) {
+    pausiert = p;
+    sec.classList.toggle('is-pausiert', p);
+    pauseBtn.setAttribute('aria-label', p ? 'Aufnahmen abspielen' : 'Aufnahmen anhalten');
+    if (!aktiv) return;
+    if (p) {
+      stopAblaufUhren();
+      halteAn(aktiv);
+    } else {
+      spiele(aktiv);
+      laufen();
+    }
+  }
+  pauseBtn.addEventListener('click', function () { setzePause(!pausiert); });
+
+  /* ---- Scroll -> Schritt & direkte Sprungziele -------------------------- */
+  function springeZuSchritt(i) {
+    var r = track.getBoundingClientRect();
+    var weg = r.height - window.innerHeight;
+    var y = window.scrollY + r.top + weg * ((i - 1) / N) + 4;
+    window.scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' });
+  }
+
   var wartet = false;
   function messen() {
     wartet = false;
@@ -227,48 +413,49 @@
       var lokal = Math.min(1, Math.max(0, roh - (i - 1)));
       b.style.setProperty('--sp', lokal.toFixed(3));
     });
-    /* Die Buehne ist im Bild: dann laeuft der Schritt, sonst bleibt Schritt 1. */
     if (r.top > window.innerHeight * 0.5) { if (aktiv !== 1) setzeSchritt(1); return; }
     setzeSchritt(n);
   }
   function anfordern() { if (!wartet) { wartet = true; requestAnimationFrame(messen); } }
 
-  /* Klick auf ein Segment: an den Anfang dieses Schritts scrollen */
   Array.prototype.forEach.call(segs, function (b) {
-    b.addEventListener('click', function () {
-      var i = +b.getAttribute('data-seg');
-      var r = track.getBoundingClientRect();
-      var weg = r.height - window.innerHeight;
-      var y = window.scrollY + r.top + weg * ((i - 1) / N) + 4;
-      window.scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' });
-    });
+    b.addEventListener('click', function () { springeZuSchritt(+b.getAttribute('data-seg')); });
+  });
+  Array.prototype.forEach.call(orte, function (o) {
+    o.addEventListener('click', function () { springeZuSchritt(+o.getAttribute('data-ziel')); });
   });
 
   function neuVermessen() {
     messeFlaeche();
-    /* Kamera an die neue Flaeche anpassen, ohne die Folge neu zu starten. */
     for (var k = 1; k <= N; k++) if (k !== aktiv) totale(k, true);
     if (aktiv && beat >= 0) zeigeBeat(aktiv, beat, true); else if (aktiv) totale(aktiv, true);
   }
 
-  /* Szene neu starten, wenn die Buehne wieder ins Bild kommt */
+  /* ---- Sichtbarkeit und Laden -------------------------------------------- */
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (!e.isIntersecting) { allesStop(); return; }
+        sichtbar = e.isIntersecting;
+        if (!sichtbar) { stopAblaufUhren(); if (aktiv) halteAn(aktiv); return; }
         if (aktiv) spieleSchritt(aktiv);
       });
     }, { threshold: 0.4 }).observe(fenster);
 
-    /* Bilder vorladen, wenn der Abschnitt naht (loading=lazy reicht nicht,
-       weil vier Bilder unsichtbar gestapelt sind). */
     new IntersectionObserver(function (es, obs) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        Array.prototype.forEach.call(bilder, function (img) { img.loading = 'eager'; });
+        nah = true;
+        lade(aktiv || 1); lade((aktiv || 1) + 1);
         obs.disconnect();
       });
-    }, { rootMargin: '800px 0px' }).observe(sec);
+    }, { rootMargin: '900px 0px' }).observe(sec);
+  } else {
+    nah = true; sichtbar = true;
+  }
+
+  if (reduce.matches) setzePause(true);
+  if (reduce.addEventListener) {
+    reduce.addEventListener('change', function (e) { if (e.matches) setzePause(true); });
   }
 
   sec.classList.add('is-live');

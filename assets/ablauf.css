@@ -1,18 +1,20 @@
 /* ==========================================================================
-   03 · Der Ablauf — Scroll-Erzaehlung im Vollbild.
+   03 · Der Ablauf — Scroll-Erzaehlung im Vollbild, in zwei Teilen.
 
-   Der Screenshot fuellt den ganzen Bildschirm unter der Kopfleiste. Eine
-   ruhige Kamera faehrt pro Schritt auf den Bildausschnitt, der zaehlt; ein
-   schlichter Rahmen mit Beschriftung zeigt, worauf man schauen soll. Unten
-   links steht ein fester Textblock mit Fortschritt, Schritt und Quelle.
+   A: bei der Einsatzkraft (Sicht durch die AR-Brille), B: in der
+   Einsatzleitung (Dashboard, Lagezentrum). Eine feste Perspektivleiste ueber
+   dem Bild trennt beide Orte klar voneinander, ohne das Bild zu verdecken.
+   Jeder Schritt zeigt eine kurze Aufnahme in voller Breite; schlichte Rahmen
+   markieren, worauf es ankommt, und nur kurz faehrt die Kamera behutsam
+   naeher heran. Beim Wechsel von A nach B erscheint kurz eine Tafel.
 
    Aufbau: .ablauf__intro (Kapitelkopf im Fluss), dann .ablauf__track, so
    hoch wie n Schritte; darin klebt .ablauf__buehne (position:sticky).
    ablauf.js rechnet die Bildlage (--bx/--by/--bw/--bh) und die Kamera
    (--tx/--ty/--s) und setzt .is-live. Ohne JS steht alles untereinander.
 
-   Schmale oder hochkante Schirme (.is-schmal): Bild als 16:9-Streifen oben,
-   Text darunter, nichts liegt uebereinander.
+   Schmale oder hochkante Schirme (.is-schmal): Perspektivleiste, dann
+   16:9-Bild (ohne seitlichen Beschnitt), dann Text darunter.
    ========================================================================== */
 
 @property --s{syntax:'<number>';inherits:true;initial-value:1}
@@ -28,108 +30,207 @@
 .ablauf__intro .label{color:var(--hell-3)}
 .ablauf__intro h2{color:var(--paper)}
 .ablauf__intro .lead{color:var(--hell-2);margin-top:var(--s3)}
+
+/* Die fuenf Schritte, klar nach Ort A und B getrennt */
 .ablauf__liste{
-  list-style:none;margin:var(--s4) 0 0;padding:0;
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  border-top:1px solid #2b3035;
+  margin:var(--s4) 0 0;display:grid;gap:var(--s3);
+  grid-template-columns:minmax(0,1fr);
 }
-.ablauf__liste li{
-  padding:14px 16px 0 0;
-  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.08em;text-transform:uppercase;color:var(--hell-3);
+@media (min-width:760px){.ablauf__liste{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+.ablauf__teil{
+  background:var(--night-2);border-top:2px solid #2b3035;
+  padding:16px 20px 18px;
 }
-.ablauf__liste b{display:block;color:var(--akzent);font-weight:400;margin-bottom:4px}
+.ablauf__teil-kopf{
+  margin:0 0 6px;font-size:var(--t-text);font-weight:600;color:var(--paper);
+  display:flex;align-items:center;gap:10px;
+}
+.ablauf__teil-ort{
+  margin:0 0 12px;font-size:var(--t-klein);color:var(--hell-3);
+}
+.ablauf__teil-kopf b,.ablauf__ort b,.ablauf__wechsel b{
+  display:inline-grid;place-items:center;width:22px;height:22px;flex:none;
+  background:var(--cobalt);color:var(--paper);
+  font-family:var(--mono);font-size:var(--t-mini);font-weight:400;
+}
+.ablauf__teil ol{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid #2b3035;display:flex;flex-wrap:wrap;gap:6px 22px}
+.ablauf__teil li{
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.08em;text-transform:uppercase;color:var(--hell-2);
+}
+.ablauf__teil li b{color:var(--akzent);font-weight:400;margin-right:8px}
 
 /* ---- Spur und Buehne --------------------------------------------------- */
 .ablauf__track{position:relative}
-.ablauf.is-live .ablauf__track{height:calc(var(--n,5) * 85vh + 100vh)}
+.ablauf.is-live .ablauf__track{height:calc(var(--n,5) * 100vh + 100vh)}
 .ablauf.is-live .ablauf__buehne{
   position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
 }
 
-/* Bildflaeche: alles unter der Kopfleiste (68 px). */
-.ablauf__fenster{position:relative;overflow:hidden;background:var(--night)}
-.ablauf.is-live .ablauf__fenster{position:absolute;left:0;right:0;top:68px;bottom:0}
+/* ---- Feste Perspektivleiste ueber dem Bild (A | B) --------------------- */
+.ablauf__kopf{
+  display:none;
+  background:var(--night);border-bottom:1px solid #2b3035;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;
+  padding:0 var(--pad);
+}
+.ablauf.is-live .ablauf__kopf{
+  display:grid;position:absolute;left:0;right:0;top:68px;height:48px;z-index:8;
+}
+.ablauf__ort{
+  position:relative;display:flex;align-items:center;gap:10px;min-width:0;
+  padding:0 14px;border:0;background:none;cursor:pointer;text-align:left;
+  font-family:var(--font);font-size:var(--t-klein);color:var(--hell-3);
+  transition:color .25s ease,background-color .25s ease;
+}
+.ablauf__ort:hover{color:var(--paper)}
+.ablauf__ort b{background:#2b3035;color:var(--hell-2);transition:background-color .25s ease,color .25s ease}
+.ablauf__ort-t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ablauf__ort i{
+  font-style:normal;font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.04em;
+  color:var(--hell-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ablauf__ort.is-on{
+  background:var(--night-2);color:var(--paper);
+  box-shadow:inset 0 -2px 0 var(--akzent);
+}
+.ablauf__ort.is-on b{background:var(--cobalt);color:var(--paper)}
+.ablauf__ort.is-on i{color:var(--hell-2)}
+.ablauf__ort:focus-visible{outline:1px solid var(--paper);outline-offset:-3px}
+.ablauf__pfeil{
+  display:grid;place-items:center;padding:0 12px;
+  border-left:1px solid #2b3035;border-right:1px solid #2b3035;
+  font-family:var(--mono);font-size:var(--t-mini);color:var(--hell-3);
+}
+@media (max-width:960px){.ablauf__ort i{display:none}}
+@media (max-width:540px){.ablauf__ort-pre{display:none}}
 
-/* Szenen: je Schritt ein Bild mit eigener Kamera. Beim Wechsel blendet die
-   neue Szene in der Totalen ueber der alten ein, die in ihrer Einstellung
-   stehen bleibt und erst danach verschwindet: kein neues Bild faehrt aus dem
-   Ausschnitt des alten heraus, und in der Mitte wird es nicht dunkel. */
-.ablauf__szene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 0s linear .7s,visibility 0s linear .7s}
-.ablauf__szene.is-on{z-index:1;opacity:1;visibility:visible;transition:opacity .7s ease,visibility 0s}
+/* Bildflaeche: alles unter Kopfleiste (68 px) und Perspektivleiste (48 px). */
+.ablauf__fenster{position:relative;overflow:hidden;background:var(--night)}
+.ablauf.is-live .ablauf__fenster{position:absolute;left:0;right:0;top:116px;bottom:0}
+
+/* Szenen: je Schritt eine Aufnahme mit eigener Kamera. Beim Wechsel bleibt
+   die vorige Szene (.is-prev) voll deckend darunter stehen, waehrend die
+   neue (.is-on) in der Totalen einblendet: nie blitzt dunkler Hintergrund
+   durch, auch nicht beim schnellen Scrollen. */
+.ablauf__szene{position:absolute;inset:0;opacity:0;visibility:hidden;z-index:0;transition:none}
+.ablauf__szene.is-prev{z-index:1;opacity:1;visibility:visible;transition:none}
+.ablauf__szene.is-on{z-index:2;opacity:1;visibility:visible;transition:opacity .65s ease,visibility 0s}
 
 /* Kamera: Ursprung oben links der Bildflaeche, Punkt p -> s*p + t. */
 .ablauf__cam{
   position:absolute;inset:0;transform-origin:0 0;
   transform:translate(var(--tx),var(--ty)) scale(var(--s));
-  transition:--tx 1.4s cubic-bezier(.65,0,.35,1),--ty 1.4s cubic-bezier(.65,0,.35,1),--s 1.4s cubic-bezier(.65,0,.35,1);
+  transition:--tx 1.5s cubic-bezier(.65,0,.35,1),--ty 1.5s cubic-bezier(.65,0,.35,1),--s 1.5s cubic-bezier(.65,0,.35,1);
   will-change:transform;
 }
 .ablauf__cam.is-sofort{transition:none}
-/* Lage des Bildes in der Flaeche (Cover), von ablauf.js an .ablauf__fenster gesetzt. */
+/* Lage der Aufnahme in der Flaeche (Cover), von ablauf.js an .ablauf__fenster gesetzt.
+   Das Standbild liegt zusaetzlich als Hintergrund auf der Box, damit selbst
+   waehrend eines Video-Seeks nie ein dunkler Frame entsteht. */
 .ablauf__box{
   position:absolute;
   left:var(--bx,0px);top:var(--by,0px);width:var(--bw,100%);height:var(--bh,100%);
+  background-color:var(--night);background-position:center;background-size:cover;background-repeat:no-repeat;
 }
-.ablauf__bild{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ablauf__bild{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:transparent}
 
-/* Ohne JS: nur das erste Bild, im Fluss. */
+/* Ohne JS: nur die erste Szene, im Fluss, mit Standbild. */
 .ablauf:not(.is-live) .ablauf__szene,
 .ablauf:not(.is-live) .ablauf__cam,
 .ablauf:not(.is-live) .ablauf__box{position:static;opacity:1;visibility:visible;transform:none;width:auto;height:auto}
-.ablauf:not(.is-live) .ablauf__bild{position:static;height:auto}
+.ablauf:not(.is-live) .ablauf__bild{position:static;height:auto;aspect-ratio:16/9}
 .ablauf:not(.is-live) .ablauf__szene:not(:first-child){display:none}
 
-/* Markierung: duenner Rahmen, Umgebung abgedunkelt, Beschriftung als
-   Reiter. Rahmen und Reiter werden gegen den Zoom zurueckskaliert. */
+/* Rahmen: nur eine Kontur mit Reiter, die Aufnahme bleibt ganz sichtbar
+   (kein dunkler Schatten um das Bild). Kontur und Reiter skalieren gegen Zoom. */
 .ablauf__mark{
   position:absolute;
   left:calc(var(--x0) * 100%);top:calc(var(--y0) * 100%);
   width:calc((var(--x1) - var(--x0)) * 100%);height:calc((var(--y1) - var(--y0)) * 100%);
-  outline:calc(1.5px / var(--s)) solid var(--paper);
-  box-shadow:0 0 0 400vmax rgba(7,8,10,.5);
-  opacity:0;transition:opacity .5s ease;
+  outline:calc(2px / var(--s)) solid var(--cobalt-hell);outline-offset:calc(3px / var(--s));
+  opacity:0;transition:opacity .45s ease;
   pointer-events:none;
 }
 .ablauf__mark.is-on{opacity:1}
 .ablauf__mark span{
-  position:absolute;left:calc(-1.5px / var(--s));bottom:100%;
+  position:absolute;left:calc(-5px / var(--s));bottom:calc(100% + 3px / var(--s));
   transform:scale(calc(1 / var(--s)));transform-origin:0 100%;
   padding:5px 9px 4px;white-space:nowrap;
-  background:var(--paper);color:var(--night);
+  background:var(--cobalt);color:var(--paper);
   font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.04em;
 }
-.ablauf__mark--unten span{bottom:auto;top:100%;transform-origin:0 0}
+.ablauf__mark--unten span{bottom:auto;top:calc(100% + 3px / var(--s));transform-origin:0 0}
+.ablauf__mark--links span{left:0}
+.ablauf__mark--rechts span{left:auto;right:calc(-5px / var(--s));transform-origin:100% 100%}
+.ablauf__mark--unten.ablauf__mark--rechts span{transform-origin:100% 0}
 .ablauf:not(.is-live) .ablauf__mark{display:none}
+.ablauf:not(.is-live) .ablauf__wechsel{display:none}
+
+/* Tafel beim Wechsel von A (Einsatzkraft) nach B (Einsatzleitung) */
+.ablauf__wechsel{
+  position:absolute;z-index:7;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;
+  background:rgba(14,16,19,.88);text-align:center;padding:var(--pad);
+  opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s;pointer-events:none;
+}
+.ablauf__wechsel.is-on{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
+.ablauf__wechsel-k{
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--akzent);
+}
+.ablauf__wechsel p{
+  margin:0;display:flex;align-items:center;gap:14px;
+  font-size:var(--t-h2s);font-weight:600;letter-spacing:-.02em;color:var(--paper);
+}
+.ablauf__wechsel b{width:34px;height:34px;font-size:var(--t-klein)}
+.ablauf__wechsel span:not(.ablauf__wechsel-k){font-size:var(--t-text);color:var(--hell-2);max-width:42ch}
 
 /* ---- Textblock --------------------------------------------------------- */
 .ablauf__tafel{
-  position:relative;z-index:3;
+  position:relative;z-index:6;
   background:var(--night);
-  padding:22px 26px 22px;
-  display:grid;gap:18px;
+  padding:20px 24px 20px;
+  display:grid;gap:16px;
 }
 .ablauf.is-live .ablauf__buehne:not(.is-schmal) .ablauf__tafel{
   position:absolute;left:var(--pad);bottom:var(--pad);
-  width:min(430px, 36vw);
+  width:min(430px, 33vw);
   border-top:1px solid #2b3035;
 }
 
-/* Fortschritt: ein Segment je Schritt, anklickbar */
-.ablauf__segmente{display:flex;gap:6px;margin:0;padding:0;list-style:none}
-.ablauf__segmente li{flex:1;min-width:0}
-.ablauf__seg{
-  display:block;width:100%;padding:0 0 8px;border:0;background:none;cursor:pointer;
-  text-align:left;color:var(--hell-3);
-  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.1em;text-transform:uppercase;
+/* Fortschritt: zwei klar getrennte Gruppen (A | B), ein Segment je Schritt */
+.ablauf__leiste{display:flex;align-items:flex-end;gap:12px}
+.ablauf__segmente{display:flex;gap:12px;flex:1;min-width:0}
+.ablauf__gruppe{min-width:0}
+.ablauf__gruppe + .ablauf__gruppe{border-left:1px solid #2b3035;padding-left:12px}
+.ablauf__gruppe[data-teil="a"]{flex:2.2}
+.ablauf__gruppe[data-teil="b"]{flex:3}
+.ablauf__gruppe-t{
+  margin:0 0 6px;font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.05em;color:var(--hell-3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.ablauf__seg i{display:block;height:2px;margin-top:7px;background:#2b3035;position:relative;overflow:hidden}
+.ablauf__gruppe.is-here .ablauf__gruppe-t{color:var(--akzent)}
+.ablauf__gruppe-segs{display:flex;gap:6px}
+.ablauf__seg{
+  flex:1;min-width:0;min-height:28px;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:4px 0 6px;border:0;background:none;cursor:pointer;
+  text-align:left;color:var(--hell-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.05em;text-transform:uppercase;
+}
+.ablauf__seg i{display:block;width:100%;height:2px;margin-top:6px;background:#2b3035;position:relative;overflow:hidden}
 .ablauf__seg i::after{
   content:"";position:absolute;inset:0;background:var(--paper);
   transform:scaleX(var(--sp,0));transform-origin:0 50%;
 }
 .ablauf__seg.is-here{color:var(--paper)}
-.ablauf__seg:focus-visible{outline:1px solid var(--paper);outline-offset:3px}
-.ablauf:not(.is-live) .ablauf__segmente{display:none}
+.ablauf__seg:focus-visible,.ablauf__pause:focus-visible{outline:1px solid var(--paper);outline-offset:3px}
+.ablauf__pause{
+  flex:none;min-width:32px;min-height:32px;margin-bottom:4px;display:grid;place-items:center;
+  border:1px solid #494f4a;background:none;color:var(--paper);cursor:pointer;
+}
+.ablauf__pause:hover{border-color:var(--paper)}
+.ablauf__i--play,.ablauf.is-pausiert .ablauf__i--pause{display:none}
+.ablauf.is-pausiert .ablauf__i--play{display:block}
+.ablauf:not(.is-live) .ablauf__leiste{display:none}
 
 /* Schritte liegen uebereinander und blenden ineinander */
 .ablauf__schritte{display:grid;margin:0;padding:0;list-style:none}
@@ -137,33 +238,58 @@
   grid-area:1/1;opacity:0;visibility:hidden;
   transition:opacity .4s ease,visibility 0s linear .4s;
 }
-.ablauf.is-live .ablauf__schritt.is-here{opacity:1;visibility:visible;transition:opacity .5s ease .1s,visibility 0s}
+.ablauf.is-live .ablauf__schritt.is-here{opacity:1;visibility:visible;transition:opacity .5s ease .15s,visibility 0s}
 .ablauf:not(.is-live) .ablauf__schritt + .ablauf__schritt{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid #2b3035}
 
-.ablauf__nr{margin:0 0 8px;font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.12em;color:var(--akzent)}
+.ablauf__nr{margin:0 0 8px;font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.08em;color:var(--akzent)}
 .ablauf__h{margin:0 0 10px;font-size:var(--t-h2s);font-weight:600;letter-spacing:-.02em;color:var(--paper);line-height:1.15}
 .ablauf__p{margin:0;font-size:var(--t-text);line-height:1.55;color:var(--hell-2);max-width:46ch}
 .ablauf__quelle{
   margin:14px 0 0;padding-top:10px;border-top:1px solid #2b3035;
-  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.06em;line-height:1.5;color:var(--hell-3);
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.04em;line-height:1.5;color:var(--hell-3);
 }
 
 /* ---- Schmal / hochkant --------------------------------------------------- */
 .ablauf.is-live .ablauf__buehne.is-schmal{display:flex;flex-direction:column}
+.ablauf.is-live .ablauf__buehne.is-schmal .ablauf__kopf{
+  position:relative;top:auto;left:auto;right:auto;z-index:8;
+  margin-top:68px;height:44px;flex:none;padding:0 10px;
+}
+.ablauf__buehne.is-schmal .ablauf__ort{padding:0 8px;gap:7px;font-size:var(--t-klein)}
+.ablauf__buehne.is-schmal .ablauf__ort b{width:18px;height:18px}
+.ablauf__buehne.is-schmal .ablauf__ort i{display:none}
+.ablauf__buehne.is-schmal .ablauf__pfeil{padding:0 8px}
 .ablauf.is-live .ablauf__buehne.is-schmal .ablauf__fenster{
   position:relative;top:auto;left:auto;right:auto;bottom:auto;
-  margin-top:68px;flex:none;width:100%;
-  /* Hoeher als 16:9, damit das Bild den Schirm nutzt; ablauf.js legt das
-     Bild als Cover hinein und zoomt auf den Ausschnitt. */
-  height:max(56.25vw, min(54svh, 125vw));
+  flex:none;width:100%;
+  /* Echtes 16:9-Format auf schmalen Schirmen: die gesamte Aufnahme bleibt
+     ohne seitlichen Beschnitt sichtbar. */
+  height:min(56.25vw, 44svh);
 }
-.ablauf.is-live .ablauf__buehne.is-schmal .ablauf__tafel{flex:1;min-height:0;padding:18px var(--pad) 20px;align-content:start}
-.ablauf__buehne.is-schmal .ablauf__p{font-size:var(--t-text)}
-.ablauf__buehne.is-schmal .ablauf__mark span{font-size:var(--t-mini);padding:3px 6px 2px}
+.ablauf.is-live .ablauf__buehne.is-schmal .ablauf__tafel{flex:1;min-height:0;padding:14px var(--pad) 16px;align-content:start;gap:12px}
+.ablauf__buehne.is-schmal .ablauf__leiste{gap:10px}
+.ablauf__buehne.is-schmal .ablauf__segmente{gap:8px}
+.ablauf__buehne.is-schmal .ablauf__gruppe + .ablauf__gruppe{padding-left:8px}
+.ablauf__buehne.is-schmal .ablauf__gruppe[data-teil="a"]{flex:2.4}
+.ablauf__buehne.is-schmal .ablauf__gruppe-t{margin-bottom:4px;letter-spacing:.02em}
+.ablauf__buehne.is-schmal .ablauf__gruppe-segs{gap:5px}
+.ablauf__buehne.is-schmal .ablauf__seg{letter-spacing:.02em}
+.ablauf__buehne.is-schmal .ablauf__h{font-size:var(--t-h3);margin-bottom:6px}
+.ablauf__buehne.is-schmal .ablauf__quelle{margin-top:10px}
+.ablauf__buehne.is-schmal .ablauf__mark span{padding:3px 6px 2px}
+.ablauf__buehne.is-schmal .ablauf__wechsel{padding:16px}
+.ablauf__buehne.is-schmal .ablauf__wechsel p{font-size:var(--t-h3);gap:10px}
+.ablauf__buehne.is-schmal .ablauf__wechsel b{width:24px;height:24px;font-size:var(--t-mini)}
+.ablauf__buehne.is-schmal .ablauf__wechsel span:not(.ablauf__wechsel-k){font-size:var(--t-klein)}
 
-/* ---- Reduzierte Bewegung: Schritte wechseln, die Kamera springt --------- */
+@media (pointer:coarse){
+  .ablauf__seg{min-height:36px}
+  .ablauf__pause{min-width:36px;min-height:36px}
+}
+
+/* ---- Reduzierte Bewegung: kein Autoplay, die Kamera springt ------------- */
 @media (prefers-reduced-motion:reduce){
   .ablauf__cam{transition:none}
-  .ablauf__szene,.ablauf__szene.is-on,.ablauf__mark,
+  .ablauf__szene,.ablauf__szene.is-on,.ablauf__mark,.ablauf__ort,.ablauf__ort b,.ablauf__wechsel,
   .ablauf.is-live .ablauf__schritt,.ablauf.is-live .ablauf__schritt.is-here{transition:none}
 }
