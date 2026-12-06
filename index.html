@@ -13,7 +13,7 @@
 <meta property="og:description" content="Was am Patienten gesagt wird, erscheint als prüfbarer Befundvorschlag bei der Einsatzleitung. Die Erkennung läuft vor Ort, ohne Internet.">
 <meta property="og:image" content="https://jar-medical.tech/assets/img/still-decke-1000.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0f0b'/><rect x='8' y='8' width='7' height='7' fill='%232443e8'/><rect x='17' y='17' width='7' height='7' fill='%23e94f1e'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0f0b'/><rect x='8' y='8' width='7' height='7' fill='%232443e8'/><rect x='17' y='17' width='7' height='7' fill='%23f4f4ee'/></svg>">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/drum.css">
 <link rel="stylesheet" href="assets/mittel.css">
@@ -254,13 +254,13 @@
               <text x="222" y="160" fill="#646661">—</text>
             </g>
 
-            <!-- Lücke: das Orange zeigt, was fehlt -->
+            <!-- Lücke: der Akzent zeigt, was fehlt -->
             <rect x="216" y="58" width="96" height="116" class="s-gap" opacity="0.14"/>
-            <rect x="216" y="58" width="96" height="116" fill="none" stroke="#e94f1e" stroke-dasharray="3 3"/>
-            <text x="222" y="188" class="s-lbl" fill="#e94f1e">LÜCKE</text>
+            <rect x="216" y="58" width="96" height="116" fill="none" style="stroke:var(--akzent)" stroke-dasharray="3 3"/>
+            <text x="222" y="188" class="s-lbl" style="fill:var(--akzent)">LÜCKE</text>
             <line x1="12" y1="204" x2="308" y2="204" stroke="#2b3035"/>
             <text x="12" y="222" class="s-lbl">TEIL · ALTER · BEFUND · MASSNAHME · ZEIT</text>
-            <text x="12" y="240" class="s-lbl" fill="#a63c12">VON 5 FELDERN ANGEKOMMEN: 2</text>
+            <text x="12" y="240" class="s-lbl" style="fill:var(--akzent)">VON 5 FELDERN ANGEKOMMEN: 2</text>
           </svg>
         </div>
         <figcaption>Skizze zur Veranschaulichung, keine Messung: was gesagt, was notiert und was bei der Einsatzleitung angekommen ist.</figcaption>
@@ -352,40 +352,66 @@
   <div class="ablauf__track" style="--n:5">
     <div class="ablauf__buehne">
       <div class="ablauf__fenster">
-        <div class="ablauf__cam">
-          <div class="ablauf__box">
-            <img class="ablauf__bild is-on" data-bild="1"
-                 src="assets/img/system/neuer-patient-1600.webp"
-                 srcset="assets/img/system/neuer-patient-800.webp 800w, assets/img/system/neuer-patient-1600.webp 1600w"
-                 sizes="100vw" width="1600" height="900" loading="lazy" decoding="async"
-                 alt="Sicht durch die AR-Brille: eine Einsatzkraft der Johanniter am Patienten, unten der mitgeschriebene Satz „Haben wir A-Problem? – Nee.“">
-            <img class="ablauf__bild" data-bild="2"
-                 src="assets/img/system/sichtung-sk2-1600.webp"
-                 srcset="assets/img/system/sichtung-sk2-800.webp 800w, assets/img/system/sichtung-sk2-1600.webp 1600w"
-                 sizes="100vw" width="1600" height="900" loading="lazy" decoding="async"
-                 alt="Patientin auf einer Trage unter einer Rettungsdecke; rechts die eingeblendete Patientenkarte mit den Feldern nach cABCDE und der vom Sichter gesetzten Kategorie SK II.">
-            <img class="ablauf__bild" data-bild="3"
-                 src="assets/img/system/dashboard-1600.webp"
-                 srcset="assets/img/system/dashboard-800.webp 800w, assets/img/system/dashboard-1600.webp 1600w"
-                 sizes="100vw" width="1600" height="900" loading="lazy" decoding="async"
-                 alt="Ansicht der Einsatzleitung während der Übung: Sichtungskategorien, Patientenliste und Karte; rechts KI-Vorschläge mit den Knöpfen Übernehmen und Verwerfen sowie das Sprachprotokoll.">
-            <img class="ablauf__bild" data-bild="4"
-                 src="assets/img/system/lagezentrum-lage-1600.webp"
-                 srcset="assets/img/system/lagezentrum-lage-800.webp 800w, assets/img/system/lagezentrum-lage-1600.webp 1600w"
-                 sizes="100vw" width="1600" height="900" loading="lazy" decoding="async"
-                 alt="J.A.R. Lagezentrum im Demo-Modus, Reiter Lage: Stadtplan des Gymnasiums Neubiberg mit Einsatzraster, Personen und einem Löschfahrzeug aus der Aufzeichnung der Reizgas-Übung; links die Ebenen.">
-            <img class="ablauf__bild" data-bild="5"
-                 src="assets/img/system/lagezentrum-3d-1600.webp"
-                 srcset="assets/img/system/lagezentrum-3d-800.webp 800w, assets/img/system/lagezentrum-3d-1600.webp 1600w"
-                 sizes="100vw" width="1600" height="900" loading="lazy" decoding="async"
-                 alt="J.A.R. Lagezentrum, 3D-Aufzeichnung: links die georeferenzierte 2D-Lagekarte, rechts das 3D-Geländemodell mit Personen, Fahrzeug und Drohnenspur; oben die Zeitleiste.">
-            <span class="ablauf__mark" data-mark="1a" style="--x0:.40;--y0:.83;--x1:.70;--y1:.93"><span>Transkript</span></span>
-            <span class="ablauf__mark" data-mark="2a" style="--x0:.70;--y0:.235;--x1:.98;--y1:.555"><span>Befund nach cABCDE</span></span>
-            <span class="ablauf__mark" data-mark="3a" style="--x0:.50;--y0:.05;--x1:.97;--y1:.61"><span>KI-Vorschläge zur Prüfung</span></span>
-            <span class="ablauf__mark ablauf__mark--unten" data-mark="3b" style="--x0:.512;--y0:.553;--x1:.572;--y1:.592"><span>Übernehmen</span></span>
-            <span class="ablauf__mark" data-mark="4a" style="--x0:.505;--y0:.565;--x1:.64;--y1:.715"><span>Personen · Fahrzeug</span></span>
-            <span class="ablauf__mark" data-mark="5a" style="--x0:.482;--y0:.233;--x1:.992;--y1:.998"><span>3D-Geländemodell</span></span>
-            <span class="ablauf__mark ablauf__mark--unten" data-mark="5b" style="--x0:.012;--y0:.166;--x1:.99;--y1:.204"><span>Zeitleiste der Aufzeichnung</span></span>
+        <div class="ablauf__szene is-on" data-bild="1">
+          <div class="ablauf__cam">
+            <div class="ablauf__box">
+              <img class="ablauf__bild"
+                   src="assets/img/system/neuer-patient-1600.webp"
+                   srcset="assets/img/system/neuer-patient-800.webp 800w, assets/img/system/neuer-patient-1600.webp 1600w"
+                   sizes="(max-width:760px) 200vw, 100vw" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="Sicht durch die AR-Brille: eine Einsatzkraft der Johanniter am Patienten, unten der mitgeschriebene Satz „Haben wir A-Problem? – Nee.“">
+              <span class="ablauf__mark" data-mark="1a" style="--x0:.40;--y0:.83;--x1:.70;--y1:.93"><span>Transkript</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="ablauf__szene" data-bild="2">
+          <div class="ablauf__cam">
+            <div class="ablauf__box">
+              <img class="ablauf__bild"
+                   src="assets/img/system/sichtung-sk2-1600.webp"
+                   srcset="assets/img/system/sichtung-sk2-800.webp 800w, assets/img/system/sichtung-sk2-1600.webp 1600w"
+                   sizes="(max-width:760px) 200vw, 100vw" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="Patientin auf einer Trage unter einer Rettungsdecke; rechts die eingeblendete Patientenkarte mit den Feldern nach cABCDE und der vom Sichter gesetzten Kategorie SK II.">
+              <span class="ablauf__mark" data-mark="2a" style="--x0:.70;--y0:.235;--x1:.98;--y1:.555"><span>Befund nach cABCDE</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="ablauf__szene" data-bild="3">
+          <div class="ablauf__cam">
+            <div class="ablauf__box">
+              <img class="ablauf__bild"
+                   src="assets/img/system/dashboard-1600.webp"
+                   srcset="assets/img/system/dashboard-800.webp 800w, assets/img/system/dashboard-1600.webp 1600w"
+                   sizes="(max-width:760px) 200vw, 100vw" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="Ansicht der Einsatzleitung während der Übung: Sichtungskategorien, Patientenliste und Karte; rechts KI-Vorschläge mit den Knöpfen Übernehmen und Verwerfen sowie das Sprachprotokoll.">
+              <span class="ablauf__mark" data-mark="3a" style="--x0:.50;--y0:.05;--x1:.97;--y1:.61"><span>KI-Vorschläge zur Prüfung</span></span>
+              <span class="ablauf__mark ablauf__mark--unten" data-mark="3b" style="--x0:.512;--y0:.553;--x1:.572;--y1:.592"><span>Übernehmen</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="ablauf__szene" data-bild="4">
+          <div class="ablauf__cam">
+            <div class="ablauf__box">
+              <img class="ablauf__bild"
+                   src="assets/img/system/lagezentrum-lage-1600.webp"
+                   srcset="assets/img/system/lagezentrum-lage-800.webp 800w, assets/img/system/lagezentrum-lage-1600.webp 1600w"
+                   sizes="(max-width:760px) 200vw, 100vw" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="J.A.R. Lagezentrum im Demo-Modus, Reiter Lage: Stadtplan des Gymnasiums Neubiberg mit Einsatzraster, Personen und einem Löschfahrzeug aus der Aufzeichnung der Reizgas-Übung; links die Ebenen.">
+              <span class="ablauf__mark" data-mark="4a" style="--x0:.505;--y0:.565;--x1:.64;--y1:.715"><span>Personen · Fahrzeug</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="ablauf__szene" data-bild="5">
+          <div class="ablauf__cam">
+            <div class="ablauf__box">
+              <img class="ablauf__bild"
+                   src="assets/img/system/lagezentrum-3d-1600.webp"
+                   srcset="assets/img/system/lagezentrum-3d-800.webp 800w, assets/img/system/lagezentrum-3d-1600.webp 1600w"
+                   sizes="(max-width:760px) 200vw, 100vw" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="J.A.R. Lagezentrum, 3D-Aufzeichnung: links die georeferenzierte 2D-Lagekarte, rechts das 3D-Geländemodell mit Personen, Fahrzeug und Drohnenspur; oben die Zeitleiste.">
+              <span class="ablauf__mark" data-mark="5a" style="--x0:.482;--y0:.233;--x1:.992;--y1:.998"><span>3D-Geländemodell</span></span>
+              <span class="ablauf__mark ablauf__mark--unten" data-mark="5b" style="--x0:.012;--y0:.166;--x1:.99;--y1:.204"><span>Zeitleiste der Aufzeichnung</span></span>
+            </div>
           </div>
         </div>
       </div>

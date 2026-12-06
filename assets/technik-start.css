@@ -9,7 +9,7 @@
 @media (min-width:900px){ .technik__grid{grid-template-columns:1fr 1fr} }
 .technik__karte{
   display:grid;grid-template-rows:auto 1fr;
-  border:1px solid var(--line);background:#fafaf6;
+  border:1px solid var(--line);background:var(--paper);
   color:var(--ink);text-decoration:none;
   transition:border-color 240ms var(--ease-state),transform 420ms var(--ease-surface);
 }
@@ -18,16 +18,16 @@
 .technik__bild img{width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease-surface)}
 .technik__karte:hover .technik__bild img{transform:scale(1.04)}
 .technik__text{display:grid;gap:10px;align-content:start;padding:clamp(20px,3vw,32px)}
-.technik__nr{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt)}
-.technik__t{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:600;letter-spacing:-.025em;line-height:1.08}
-.technik__d{font-size:15px;line-height:1.55;color:#33382f;max-width:46ch}
+.technik__nr{font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt)}
+.technik__t{font-size:var(--t-h2s);font-weight:600;letter-spacing:-.025em;line-height:1.08}
+.technik__d{font-size:var(--t-text);line-height:1.55;color:var(--text-2);max-width:46ch}
 .technik__fakten{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.06em;color:var(--muted);
   border-top:1px solid var(--line);padding-top:12px;margin-top:4px;
 }
 .technik__mehr{
   display:inline-flex;align-items:center;gap:.6em;margin-top:6px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
 }
 .technik__mehr span{transition:transform 260ms var(--ease-surface)}
 .technik__karte:hover .technik__mehr span{transform:translateX(4px)}
@@ -39,16 +39,16 @@
 .galerie__nav{display:flex;align-items:center;gap:8px}
 .galerie__presse{
   display:inline-flex;align-items:center;gap:.6em;margin-right:12px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.1em;text-transform:uppercase;
   color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;
 }
 .galerie__presse:hover{color:var(--cobalt);border-color:var(--cobalt)}
 .galerie__btn{
   width:40px;height:40px;border:1px solid var(--line-strong);background:transparent;cursor:pointer;
-  font-family:var(--font);font-size:16px;color:var(--ink);
+  font-family:var(--font);font-size:var(--t-text);color:var(--ink);
   transition:background 200ms var(--ease-state),border-color 200ms var(--ease-state),color 200ms var(--ease-state);
 }
-.galerie__btn:hover{background:var(--ink);border-color:var(--ink);color:#f4f4ee}
+.galerie__btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 /* Fenster: volle Breite, links und rechts weich ausgeblendet. Die Spur
    darin ist ein Endlosband, das galerie.js per transform verschiebt. Ohne
@@ -66,7 +66,20 @@
   list-style:none;margin:0;padding:0 var(--rand);
   display:flex;gap:clamp(12px,1.6vw,20px);width:max-content;
 }
-.galerie.is-live .galerie__fenster{overflow:hidden;touch-action:pan-y;cursor:grab}
+/* Das Band liegt ueber der Kapitelachse (.step, z-index 40): eigener
+   Grund statt Maske, die weichen Raender malen zwei Verlaeufe darueber. */
+.galerie.is-live .galerie__fenster{
+  overflow:hidden;touch-action:pan-y;cursor:grab;
+  z-index:41;background:var(--surface);
+  -webkit-mask-image:none;mask-image:none;
+}
+.galerie.is-live .galerie__fenster::before,
+.galerie.is-live .galerie__fenster::after{
+  content:"";position:absolute;top:0;bottom:0;width:60px;z-index:1;pointer-events:none;
+  background:linear-gradient(to right,var(--surface),rgba(236,236,230,0));
+}
+.galerie.is-live .galerie__fenster::before{left:0}
+.galerie.is-live .galerie__fenster::after{right:0;transform:scaleX(-1)}
 .galerie.is-live .galerie__spur{will-change:transform}
 .galerie.is-ziehen .galerie__fenster{cursor:grabbing}
 .galerie.is-ziehen .galerie__dia img{pointer-events:none}
@@ -83,13 +96,13 @@
   transition:filter 400ms ease;
 }
 .galerie__dia:hover img{filter:none}
-.galerie__dia figcaption{font-size:13.5px;color:#33382f;max-width:44ch}
+.galerie__dia figcaption{font-size:var(--t-klein);color:var(--text-2);max-width:44ch}
 .galerie__dia figcaption b{
-  display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.1em;
+  display:block;font-family:var(--mono);font-weight:400;font-size:var(--t-mini);letter-spacing:.1em;
   text-transform:uppercase;color:var(--muted);margin-bottom:2px;
 }
 .galerie__fuss{display:flex;align-items:center;gap:16px;margin-top:var(--s3)}
-.galerie__zaehler{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.galerie__zaehler{font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.08em;color:var(--muted);white-space:nowrap}
 .galerie__zaehler b{color:var(--ink);font-weight:400}
 .galerie__leiste{position:relative;flex:1;height:1px;background:var(--line-strong);overflow:hidden}
 .galerie__leiste i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--g,0) * 100%);background:var(--ink);transition:width 500ms var(--ease-surface)}
@@ -112,7 +125,7 @@
 .chronik__monat{display:grid;gap:0;border-bottom:1px solid var(--line-strong)}
 .chronik__mt{
   margin:0;padding:18px 0 6px;
-  font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  font-family:var(--mono);font-size:var(--t-mini);font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
 }
 .chronik__liste{list-style:none;margin:0;padding:0}
 .chronik__zeile{
@@ -120,22 +133,22 @@
   padding:14px 0;border-top:1px solid var(--line);
 }
 .chronik__liste .chronik__zeile:first-child{border-top:0}
-.chronik__datum{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink)}
+.chronik__datum{font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.04em;color:var(--ink)}
 .chronik__art{
   justify-self:start;
-  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
   border:1px solid var(--line-strong);padding:3px 7px 2px;line-height:1.2;
 }
-.chronik__was{display:block;font-size:14.5px;line-height:1.5;color:#33382f;text-decoration:none}
-.chronik__was b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-bottom:2px}
+.chronik__was{display:block;font-size:var(--t-text);line-height:1.5;color:var(--text-2);text-decoration:none}
+.chronik__was b{display:block;font-size:var(--t-text);font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-bottom:2px}
 .chronik__pfeil{display:inline-block;margin-left:.4em;font-weight:400;color:var(--muted);transition:transform 200ms var(--ease-state),color 200ms var(--ease-state)}
 a.chronik__was:hover b{color:var(--cobalt)}
 a.chronik__was:hover .chronik__pfeil{color:var(--cobalt);transform:translate(2px,-2px)}
 a.chronik__was:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
 
 /* Die beiden Wendepunkte: Hauptpreis und Uebung */
-.chronik__zeile--key .chronik__art{background:var(--cobalt);border-color:var(--cobalt);color:#f4f4ee}
-.chronik__zeile--key .chronik__was b{font-size:17px}
+.chronik__zeile--key .chronik__art{background:var(--cobalt);border-color:var(--cobalt);color:var(--paper)}
+.chronik__zeile--key .chronik__was b{font-size:var(--t-body)}
 
 @media (min-width:900px){
   .chronik__monat{grid-template-columns:200px minmax(0,1fr)}

@@ -20,7 +20,7 @@
    Das Band liegt auf demselben Nachtgrund wie Hero und Problem-Abschnitt und
    hat keine Kanten: es soll zwischen beiden durchlaufen, nicht als heller
    Streifen dazwischen stehen. Die Logos sind einfarbig hell (Filter), damit
-   kein Markenblau gegen Kobalt und Orange des Systems steht; beim Zeigen
+   kein fremdes Markenblau neben dem Kobalt des Systems steht; beim Zeigen
    bekommen sie ihre volle Deckkraft.
 
    Endlosschleife: vier gleiche Reihen, verschoben wird um genau eine Reihe
@@ -43,8 +43,8 @@
 .logos__label{
   position:relative;z-index:3;
   max-width:var(--maxw);margin:0 auto clamp(18px,2.6vh,26px);padding:0 var(--pad);
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:#7d837e;
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--hell-3);
 }
 .logos__track{display:flex;width:max-content;animation:logoslauf 40s linear infinite}
 .logos__row{display:flex;align-items:center;flex-shrink:0;gap:clamp(48px,6vw,88px);padding-right:clamp(48px,6vw,88px)}
@@ -89,7 +89,7 @@
   .logos__item--gymnasium img{height:28px}
   .logos__item--johanniter img{height:31px}
   .logos__item--lmu img{height:24px}
-  .logos__label{font-size:10px}
+  .logos__label{font-size:var(--t-mini)}
 }
 @keyframes logoslauf{
   from{transform:translate3d(0,0,0)}
@@ -113,11 +113,11 @@
   margin-bottom:clamp(28px,4vh,44px);
 }
 .toc__label{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.16em;text-transform:uppercase;
   color:var(--muted);
 }
 .toc__t{
-  font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:600;letter-spacing:-.02em;
+  font-size:var(--t-h2s);font-weight:600;letter-spacing:-.02em;
   margin:0;flex:1 1 100%;
 }
 .toc__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -131,11 +131,11 @@
 }
 .toc__link:hover,.toc__link:focus-visible{color:var(--cobalt);padding-left:8px}
 .toc__num{
-  font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.08em;color:var(--muted);
 }
-.toc__name{font-size:clamp(1rem,1.7vw,1.22rem);font-weight:600;letter-spacing:-.01em}
-.toc__what{display:block;margin-top:4px;font-size:.9em;font-weight:400;color:var(--muted);letter-spacing:0}
-.toc__arrow{font-family:var(--mono);font-size:13px;color:var(--muted);justify-self:end}
+.toc__name{font-size:var(--t-lead);font-weight:600;letter-spacing:-.01em}
+.toc__what{display:block;margin-top:4px;font-size:var(--t-text);font-weight:400;color:var(--muted);letter-spacing:0}
+.toc__arrow{font-family:var(--mono);font-size:var(--t-klein);color:var(--muted);justify-self:end}
 .toc__link:hover .toc__arrow,.toc__link:focus-visible .toc__arrow{color:var(--cobalt)}
 
 /* ---- 4 · Kapitelachse links ----------------------------------------------
@@ -196,15 +196,15 @@
   display:flex;align-items:center;justify-content:center;
   width:27px;height:27px;border-radius:999px;
   border:1px solid #a9aea8;background:transparent;
-  font-family:var(--mono);font-size:10px;line-height:1;letter-spacing:0;
-  color:#4a504b;
+  font-family:var(--mono);font-size:var(--t-mini);line-height:1;letter-spacing:0;
+  color:var(--text-2);
   transition:background 240ms ease,color 240ms ease,border-color 240ms ease,transform 240ms var(--ease-surface);
 }
 /* Der Wortlaut erscheint nur beim aktuellen Kapitel und beim Zeigen: sonst
    wuerde er in den Text laufen. */
 .step__wort{
   position:absolute;left:38px;white-space:nowrap;
-  font-size:11px;letter-spacing:.02em;
+  font-size:var(--t-mini);letter-spacing:.02em;
   color:var(--ink);background:var(--paper);
   padding:2px 6px;border-radius:2px;
   opacity:0;transform:translateX(-4px);
@@ -213,16 +213,16 @@
 .step__a:hover .step__dot,.step__a:focus-visible .step__dot{border-color:var(--ink);color:var(--ink)}
 .step__a:hover .step__wort,.step__a:focus-visible .step__wort{opacity:1;transform:none}
 .step__a.is-here .step__dot{
-  background:var(--cobalt);border-color:var(--cobalt);color:#f4f4ee;
+  background:var(--cobalt);border-color:var(--cobalt);color:var(--paper);
   transform:scale(1.1);
 }
 .step__a.is-here .step__wort{opacity:1;transform:none;font-weight:600}
 
 /* Auf dunklen Abschnitten: heller Kreis, heller Wortlaut. Sonst verschwindet
    die Zahl im Grund. */
-.step__a.is-dark .step__dot{border-color:#4b524c;color:#c6cbc5}
-.step__a.is-dark .step__wort{background:var(--night);color:#f4f4ee}
-.step__a.is-dark.is-here .step__dot{background:#f4f4ee;border-color:#f4f4ee;color:var(--night)}
+.step__a.is-dark .step__dot{border-color:#4b524c;color:var(--hell-2)}
+.step__a.is-dark .step__wort{background:var(--night);color:var(--paper)}
+.step__a.is-dark.is-here .step__dot{background:var(--paper);border-color:var(--paper);color:var(--night)}
 
 /* Ab hier ist links neben dem Inhalt genug Platz fuer die Achse. */
 @media (min-width:1300px){ .step{display:block} }

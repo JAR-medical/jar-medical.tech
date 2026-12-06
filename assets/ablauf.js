@@ -11,6 +11,12 @@
    den Ausschnitt in den freien Teil der Flaeche, also neben den Textblock,
    und faehrt nie ueber den Bildrand hinaus.
 
+   Szenen: Jeder Schritt hat ein eigenes Bild mit eigener Kamera. Beim
+   Wechsel blendet die alte Szene in ihrer Einstellung aus und die neue in
+   der Totalen ein; erst danach faehrt die Kamera, und der Rahmen erscheint,
+   wenn sie angekommen ist. Eine ausgeblendete Szene springt unsichtbar in
+   die Totale zurueck.
+
    Reduzierte Bewegung: gleiche Schritte, die Kamera springt ohne Fahrt.
    ========================================================================== */
 (function () {
@@ -21,9 +27,8 @@
   var track = sec.querySelector('.ablauf__track');
   var buehne = sec.querySelector('.ablauf__buehne');
   var fenster = sec.querySelector('.ablauf__fenster');
-  var cam = sec.querySelector('.ablauf__cam');
-  var box = sec.querySelector('.ablauf__box');
   var tafel = sec.querySelector('.ablauf__tafel');
+  var szenen = sec.querySelectorAll('.ablauf__szene');
   var bilder = sec.querySelectorAll('.ablauf__bild');
   var schritte = sec.querySelectorAll('.ablauf__schritt');
   var segs = sec.querySelectorAll('.ablauf__seg');
@@ -32,21 +37,29 @@
     marks[m.getAttribute('data-mark')] = m;
   });
   var N = schritte.length;
-  if (!track || !buehne || !fenster || !cam || !box || !tafel || !N ||
-      bilder.length !== N || segs.length !== N) return;
+  if (!track || !buehne || !fenster || !tafel || !N ||
+      szenen.length !== N || bilder.length !== N || segs.length !== N) return;
+  var cams = {};
+  Array.prototype.forEach.call(szenen, function (sz) {
+    cams[+sz.getAttribute('data-bild')] = sz.querySelector('.ablauf__cam');
+  });
+  for (var k = 1; k <= N; k++) if (!cams[k]) return;
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var BILD = 16 / 9;
 
   /* Ablauf je Schritt: Folge von Ausschnitten. Jeder Eintrag: Rahmen-Name
-     (data-mark) und Verweildauer in ms, bevor der naechste kommt. */
+     (data-mark) und Pause in ms, bevor die Kamera dorthin faehrt (gezaehlt
+     ab Ende der Blende bzw. der vorigen Fahrt). */
   var FOLGE = {
-    1: [{ mark: '1a', nach: 700 }],
-    2: [{ mark: '2a', nach: 700 }],
-    3: [{ mark: '3a', nach: 700 }, { mark: '3b', nach: 2600 }],
-    4: [{ mark: '4a', nach: 700 }],
-    5: [{ mark: '5a', nach: 700 }, { mark: '5b', nach: 3000 }]
+    1: [{ mark: '1a', nach: 200 }],
+    2: [{ mark: '2a', nach: 200 }],
+    3: [{ mark: '3a', nach: 200 }, { mark: '3b', nach: 1800 }],
+    4: [{ mark: '4a', nach: 200 }],
+    5: [{ mark: '5a', nach: 200 }, { mark: '5b', nach: 2000 }]
   };
+  var BLENDE = 700;   /* Szenenwechsel, wie .ablauf__szene in ablauf.css */
+  var FAHRT = 1400;   /* Kamerafahrt, wie .ablauf__cam in ablauf.css */
 
   /* ---- Geometrie ------------------------------------------------------- */
   var geo = { W: 0, H: 0, bx: 0, by: 0, bw: 0, bh: 0, schmal: false };
@@ -58,10 +71,10 @@
     var bw, bh;
     if (W / H >= BILD) { bw = W; bh = W / BILD; } else { bh = H; bw = H * BILD; }
     geo = { W: W, H: H, bw: bw, bh: bh, bx: (W - bw) / 2, by: (H - bh) / 2, schmal: schmal };
-    box.style.setProperty('--bx', geo.bx.toFixed(1) + 'px');
-    box.style.setProperty('--by', geo.by.toFixed(1) + 'px');
-    box.style.setProperty('--bw', geo.bw.toFixed(1) + 'px');
-    box.style.setProperty('--bh', geo.bh.toFixed(1) + 'px');
+    fenster.style.setProperty('--bx', geo.bx.toFixed(1) + 'px');
+    fenster.style.setProperty('--by', geo.by.toFixed(1) + 'px');
+    fenster.style.setProperty('--bw', geo.bw.toFixed(1) + 'px');
+    fenster.style.setProperty('--bh', geo.bh.toFixed(1) + 'px');
   }
 
   /* Freier Teil der Flaeche, in den ein Ausschnitt gezielt wird. Auf breiten
@@ -79,17 +92,24 @@
     return { x0: links, y0: oben, x1: geo.W - rand, y1: geo.H - rand };
   }
 
-  function setzeKamera(s, tx, ty) {
-    cam.style.setProperty('--s', s.toFixed(4));
-    cam.style.setProperty('--tx', tx.toFixed(1) + 'px');
-    cam.style.setProperty('--ty', ty.toFixed(1) + 'px');
+  function setzeKamera(n, s, tx, ty) {
+    var c = cams[n];
+    c.style.setProperty('--s', s.toFixed(4));
+    c.style.setProperty('--tx', tx.toFixed(1) + 'px');
+    c.style.setProperty('--ty', ty.toFixed(1) + 'px');
   }
 
-  function totale() { setzeKamera(1, 0, 0); }
+  /* Totale; sofort = ohne Fahrt (fuer unsichtbare Szenen). */
+  function totale(n, sofort) {
+    var c = cams[n];
+    if (sofort) c.classList.add('is-sofort');
+    setzeKamera(n, 1, 0, 0);
+    if (sofort) { void c.offsetWidth; c.classList.remove('is-sofort'); }
+  }
 
   /* Ausschnitt r = [x0, y0, x1, y1] (Anteile des Bildes) in die freie
      Flaeche zielen: Punkt p -> s*p + t. */
-  function zieleAuf(r) {
+  function zieleAuf(n, r) {
     var fx0 = geo.bx + r[0] * geo.bw, fy0 = geo.by + r[1] * geo.bh;
     var fw = (r[2] - r[0]) * geo.bw, fh = (r[3] - r[1]) * geo.bh;
     var F = freieFlaeche();
@@ -101,7 +121,7 @@
     /* Das vergroesserte Bild muss die Flaeche weiter ganz bedecken. */
     tx = Math.min(-s * geo.bx, Math.max(geo.W - s * (geo.bx + geo.bw), tx));
     ty = Math.min(-s * geo.by, Math.max(geo.H - s * (geo.by + geo.bh), ty));
-    setzeKamera(s, tx, ty);
+    setzeKamera(n, s, tx, ty);
   }
 
   function rahmenVon(name) {
@@ -115,48 +135,73 @@
   /* ---- Zeitgeber, die beim Schrittwechsel verworfen werden --------------- */
   var uhr = [];
   function allesStop() { uhr.forEach(clearTimeout); uhr = []; }
-  function markiere(name) {
-    Object.keys(marks).forEach(function (k) { marks[k].classList.toggle('is-on', k === name); });
+  function spaeter(fn, ms) { uhr.push(setTimeout(fn, ms)); }
+
+  /* Rahmen einer Szene setzen; name = null nimmt alle Rahmen der Szene weg. */
+  function markiere(n, name) {
+    Object.keys(marks).forEach(function (k) {
+      if (k.charAt(0) === String(n)) marks[k].classList.toggle('is-on', k === name);
+    });
   }
 
   var aktiv = 0, beat = -1;
-  function zeigeBeat(n, i) {
+  function zeigeBeat(n, i, sofort) {
     var f = FOLGE[n][i];
     beat = i;
     var r = rahmenVon(f.mark);
-    if (r) zieleAuf(r);
-    markiere(f.mark);
+    markiere(n, null);
+    if (r) zieleAuf(n, r);
+    /* Der Rahmen erscheint, wenn die Kamera fast angekommen ist. */
+    if (sofort) markiere(n, f.mark);
+    else spaeter(function () { markiere(n, f.mark); }, FAHRT - 250);
   }
 
   function spieleSchritt(n) {
     allesStop();
-    markiere(null);
+    markiere(n, null);
     var folge = FOLGE[n] || [];
     if (reduce.matches) {
       /* Ohne Fahrt: gleich der erste Ausschnitt, die weiteren nach Zeit. */
-      if (folge.length) zeigeBeat(n, 0);
+      if (folge.length) zeigeBeat(n, 0, true);
       var t0 = 0;
       folge.slice(1).forEach(function (f, j) {
         t0 += f.nach + 600;
-        uhr.push(setTimeout(function () { zeigeBeat(n, j + 1); }, t0));
+        spaeter(function () { zeigeBeat(n, j + 1, true); }, t0);
       });
       return;
     }
-    totale();
+    totale(n);
     beat = -1;
-    var t = 0;
+    /* Erste Fahrt erst nach der Blende; jede weitere, wenn die vorige samt
+       Rahmen steht. */
+    var t = BLENDE;
     folge.forEach(function (f, i) {
-      t += f.nach;
-      uhr.push(setTimeout(function () { zeigeBeat(n, i); }, t));
+      t += f.nach + (i ? FAHRT : 0);
+      spaeter(function () { zeigeBeat(n, i); }, t);
     });
+  }
+
+  /* Ausgeblendete Szenen nach der Blende unsichtbar zuruecksetzen. */
+  var aufraeumen = 0;
+  function raeumeAuf() {
+    clearTimeout(aufraeumen);
+    aufraeumen = setTimeout(function () {
+      for (var k = 1; k <= N; k++) {
+        if (k === aktiv) continue;
+        markiere(k, null);
+        totale(k, true);
+      }
+    }, BLENDE + 50);
   }
 
   function setzeSchritt(n) {
     if (n === aktiv) return;
+    var vorher = aktiv;
     aktiv = n;
-    Array.prototype.forEach.call(bilder, function (img) {
-      img.classList.toggle('is-on', +img.getAttribute('data-bild') === n);
+    Array.prototype.forEach.call(szenen, function (sz) {
+      sz.classList.toggle('is-on', +sz.getAttribute('data-bild') === n);
     });
+    if (vorher) raeumeAuf();
     Array.prototype.forEach.call(schritte, function (li) {
       li.classList.toggle('is-here', +li.getAttribute('data-schritt') === n);
     });
@@ -202,7 +247,8 @@
   function neuVermessen() {
     messeFlaeche();
     /* Kamera an die neue Flaeche anpassen, ohne die Folge neu zu starten. */
-    if (aktiv && beat >= 0) zeigeBeat(aktiv, beat); else totale();
+    for (var k = 1; k <= N; k++) if (k !== aktiv) totale(k, true);
+    if (aktiv && beat >= 0) zeigeBeat(aktiv, beat, true); else if (aktiv) totale(aktiv, true);
   }
 
   /* Szene neu starten, wenn die Buehne wieder ins Bild kommt */
