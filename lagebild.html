@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Das Lagebild im Detail: vom Luftbild zur Lagekarte | J.A.R.</title>
-<meta name="description" content="Wie J.A.R. Drohnenbilder und Sentinel-2-Daten auswertet: Hochwasser und Fahrzeuge erscheinen georeferenziert in der Lagekarte der Einsatzleitung.">
+<meta name="description" content="Wie J.A.R. Drohnenbilder und Sentinel-2-Daten auswertet: Erkennungen erscheinen georeferenziert als eigene, ungeprüfte Ebene im J.A.R. Lagezentrum.">
 <link rel="canonical" href="https://jar-medical.tech/lagebild.html">
 <meta name="theme-color" content="#0e1013">
 <meta property="og:type" content="article">
@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0f0b'/><rect x='8' y='8' width='7' height='7' fill='%232443e8'/><rect x='17' y='17' width='7' height='7' fill='%23e94f1e'/></svg>">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/technik.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jar-medical.tech/lagebild.html#webpage","url":"https://jar-medical.tech/lagebild.html","name":"Das Lagebild im Detail: vom Luftbild zur Lagekarte | J.A.R.","description":"Wie J.A.R. Drohnenbilder und Sentinel-2-Daten auswertet: Hochwasser und Fahrzeuge erscheinen georeferenziert in der Lagekarte der Einsatzleitung.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/lagebild.html#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://jar-medical.tech/assets/img/system/drohne-lagekarte-1600.webp","width":1600,"height":900}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/lagebild.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Das Lagebild im Detail","item":"https://jar-medical.tech/lagebild.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jar-medical.tech/lagebild.html#webpage","url":"https://jar-medical.tech/lagebild.html","name":"Das Lagebild im Detail: vom Luftbild zur Lagekarte | J.A.R.","description":"Wie J.A.R. Drohnenbilder und Sentinel-2-Daten auswertet: Erkennungen erscheinen georeferenziert als eigene, ungeprüfte Ebene im J.A.R. Lagezentrum.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/lagebild.html#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://jar-medical.tech/assets/img/system/drohne-lagekarte-1600.webp","width":1600,"height":900}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/lagebild.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Das Lagebild im Detail","item":"https://jar-medical.tech/lagebild.html"}]}]}</script>
 </head>
 <body>
 
@@ -84,8 +84,9 @@
     <h1 id="hero-h">Vom Luftbild zur Lagekarte.</h1>
     <p class="lead">
       Wir werten Drohnenbilder und Satellitendaten von Sentinel-2 aus.
-      Überflutungen und Fahrzeuge erscheinen georeferenziert in der Lagekarte
-      der Einsatzsoftware, zusammen mit den gesprochenen Befunden aus dem Feld.
+      Erkannte Personen, Fahrzeuge und Überflutungen erscheinen georeferenziert
+      als eigene, ungeprüfte Ebene im J.A.R. Lagezentrum. In die Lagekarte
+      übernommen werden sie erst, wenn jemand sie bestätigt: als Vermutung mit Quelle.
     </p>
     <figure class="tk-hero__fig">
       <img src="assets/img/system/drohne-lagekarte-1600.webp"
@@ -205,7 +206,7 @@
       <li class="reveal">
         <span class="tk-num">01</span>
         <h3>Lagebild</h3>
-        <p>Mit jeder Sichtung füllen sich die Sichtungskategorien je Einsatzabschnitt (DV 100).</p>
+        <p>Mit jeder Sichtung zählt das Lagebild die Patienten je Sichtungskategorie und Einsatzabschnitt.</p>
       </li>
       <li class="reveal">
         <span class="tk-num">02</span>
@@ -215,7 +216,7 @@
       <li class="reveal">
         <span class="tk-num">03</span>
         <h3>Sprachprotokoll</h3>
-        <p>Jede Äußerung mit Uhrzeit und Knoten, als Grundlage für das Einsatztagebuch.</p>
+        <p>Jede Äußerung mit Uhrzeit und Gerät, als Zuarbeit für das Einsatztagebuch (Export als CSV).</p>
       </li>
     </ul>
   </div>
@@ -240,17 +241,17 @@
       <li class="reveal">
         <span class="tk-dv__code">DV 100</span>
         <h3>Führung und Leitung</h3>
-        <p>Einsatzabschnitte, Funkrufnamen, Lagebild und Einsatztagebuch.</p>
+        <p>Einsatzabschnitte, Lage und Einsatztagebuch. J.A.R. liefert Zuarbeit; entschieden wird in der Führung.</p>
       </li>
       <li class="reveal">
         <span class="tk-dv__code">DV 800</span>
         <h3>IuK-Technik im Einsatz</h3>
-        <p>Mesh als eigenes Datennetz, Ereignisprotokoll für das ETB.</p>
+        <p>Lokales WLAN als eigenes Datennetz, Ereignisprotokoll als Zuarbeit für das ETB.</p>
       </li>
       <li class="reveal">
         <span class="tk-dv__code">DV 810</span>
         <h3>Sprech- und Datenfunk</h3>
-        <p>Kein Ersatz für den BOS-Funk, keine Schnittstelle.</p>
+        <p>Kein Ersatz für den BOS-Funk, keine Schnittstelle und keine Aufzeichnung von Funkverkehr.</p>
       </li>
     </ul>
 
@@ -260,7 +261,7 @@
         <li><span class="tk-sw tk-sw--1" aria-hidden="true"></span><b>SK I</b>akute vitale Bedrohung</li>
         <li><span class="tk-sw tk-sw--2" aria-hidden="true"></span><b>SK II</b>schwer verletzt</li>
         <li><span class="tk-sw tk-sw--3" aria-hidden="true"></span><b>SK III</b>leicht verletzt</li>
-        <li><span class="tk-sw tk-sw--4" aria-hidden="true"></span><b>SK IV</b>ohne Überlebenschance</li>
+        <li><span class="tk-sw tk-sw--4" aria-hidden="true"></span><b>SK IV</b>ohne Überlebenschance, nur nach ärztlicher Festlegung</li>
         <li><span class="tk-sw tk-sw--t" aria-hidden="true"></span><b>†</b>verstorben</li>
         <li><span class="tk-sw tk-sw--u" aria-hidden="true"></span><b>?</b>ungesichtet</li>
       </ul>
@@ -384,13 +385,13 @@
     </header>
     <div class="tk-weiter">
       <ul class="tk-links">
-        <li><a href="sprachmodell.html">Weiter: Das Sprachmodell im Detail<span class="tk-arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="sprachmodell.html">Weiter: Die Spracherkennung im Detail<span class="tk-arrow" aria-hidden="true">→</span></a></li>
         <li><a class="tk-links__back" href="index.html">Zurück zur Startseite<span class="tk-arrow" aria-hidden="true">↩</span></a></li>
       </ul>
       <div class="tk-cta">
         <p>Wir zeigen das Lagebild am laufenden System, mit dem Material der Übung.</p>
         <a class="btn btn--primary" href="corporate/">Demo anfragen<span class="btn__arrow" aria-hidden="true">→</span></a>
-        <p class="tk-note">Kein Medizinprodukt. Kein Ersatz für den BOS-Funk.</p>
+        <p class="tk-note">Forschungsprototyp für Übungen, kein zugelassenes Medizinprodukt. Kein Ersatz für den BOS-Funk.</p>
       </div>
     </div>
   </div>
@@ -414,7 +415,7 @@
       <div>
         <h4>Seiten</h4>
         <ul>
-          <li><a href="sprachmodell.html">Das Sprachmodell</a></li>
+          <li><a href="sprachmodell.html">Die Spracherkennung</a></li>
           <li><a href="lagebild.html">Das Lagebild</a></li>
           <li><a href="katastrophenschutz.html">Katastrophenschutz</a></li>
           <li><a href="mitmachen.html">Mitmachen</a></li>

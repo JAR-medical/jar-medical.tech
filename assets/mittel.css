@@ -150,6 +150,9 @@
   transition:opacity 320ms ease;
 }
 .step.is-visible{opacity:1;pointer-events:auto}
+/* Waehrend die Ablauf-Buehne den Schirm fuellt, liegt die Achse nicht
+   ueber dem Vollbild. */
+.step.is-visible.is-verdeckt{opacity:0;pointer-events:none}
 
 /* Der Strich. Die Spur ist ein neutrales Grau, das auf hellem wie auf dunklem
    Grund lesbar bleibt. Die Fuellung in Cobalt reicht bis zum aktuellen

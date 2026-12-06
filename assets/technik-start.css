@@ -50,25 +50,35 @@
 }
 .galerie__btn:hover{background:var(--ink);border-color:var(--ink);color:#f4f4ee}
 
-/* Spur: native Scroll-Leiste mit Einrasten. Links beginnt sie an der
-   Textflucht, rechts laeuft sie bis zum Rand und blendet dort weich aus. */
-.galerie__spur{
+/* Fenster: volle Breite, links und rechts weich ausgeblendet. Die Spur
+   darin ist ein Endlosband, das galerie.js per transform verschiebt. Ohne
+   JS bleibt es eine waagrecht scrollbare Reihe. */
+.galerie__fenster{
   --rand:max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));
-  list-style:none;margin:0;padding:0 var(--rand);
-  display:flex;gap:clamp(12px,1.6vw,20px);
-  overflow-x:auto;overscroll-behavior-x:contain;
-  scroll-snap-type:x mandatory;scroll-padding-inline:var(--rand);
+  position:relative;overflow-x:auto;overscroll-behavior-x:contain;
   scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 80px),transparent);
-          mask-image:linear-gradient(to right,#000 calc(100% - 80px),transparent);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 60px,#000 calc(100% - 60px),transparent);
+          mask-image:linear-gradient(to right,transparent,#000 60px,#000 calc(100% - 60px),transparent);
 }
-.galerie__spur::-webkit-scrollbar{display:none}
-.galerie__spur:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px}
-.galerie__dia{flex:0 0 auto;scroll-snap-align:start}
+.galerie__fenster::-webkit-scrollbar{display:none}
+.galerie__fenster:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px}
+.galerie__spur{
+  list-style:none;margin:0;padding:0 var(--rand);
+  display:flex;gap:clamp(12px,1.6vw,20px);width:max-content;
+}
+.galerie.is-live .galerie__fenster{overflow:hidden;touch-action:pan-y;cursor:grab}
+.galerie.is-live .galerie__spur{will-change:transform}
+.galerie.is-ziehen .galerie__fenster{cursor:grabbing}
+.galerie.is-ziehen .galerie__dia img{pointer-events:none}
+.galerie__btn--pause{display:inline-flex;align-items:center;justify-content:center}
+.galerie__i{display:block}
+.galerie__i--play,.galerie.is-pausiert .galerie__i--pause{display:none}
+.galerie.is-pausiert .galerie__i--play{display:block}
+.galerie__dia{flex:0 0 auto;user-select:none;-webkit-user-select:none}
 .galerie__dia figure{margin:0;display:grid;gap:10px}
 .galerie__dia img{
   height:clamp(220px,26vw,340px);width:auto;max-width:none;
-  aspect-ratio:auto;object-fit:cover;background:var(--line);
+  object-fit:cover;background:var(--line);
   filter:saturate(.92);
   transition:filter 400ms ease;
 }
@@ -86,10 +96,53 @@
 
 @media (max-width:700px){
   .galerie__kopf{flex-wrap:wrap}
-  .galerie__btn{display:none}
+  .galerie__btn:not(.galerie__btn--pause){display:none}
   .galerie__presse{margin-right:0}
   .galerie__dia img{height:clamp(200px,58vw,280px)}
 }
 @media (prefers-reduced-motion:reduce){
   .technik__karte,.technik__bild img,.galerie__leiste i{transition:none}
 }
+
+/* ==========================================================================
+   Chronik (05 · Meilensteine): nach Monaten gruppiert. Breit: Monat links,
+   Zeilen rechts mit Datum, Art und Inhalt. Schmal: alles untereinander.
+   ========================================================================== */
+.chronik{margin-top:var(--s5);border-top:1px solid var(--ink)}
+.chronik__monat{display:grid;gap:0;border-bottom:1px solid var(--line-strong)}
+.chronik__mt{
+  margin:0;padding:18px 0 6px;
+  font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+}
+.chronik__liste{list-style:none;margin:0;padding:0}
+.chronik__zeile{
+  display:grid;grid-template-columns:62px 104px minmax(0,1fr);gap:0 16px;align-items:baseline;
+  padding:14px 0;border-top:1px solid var(--line);
+}
+.chronik__liste .chronik__zeile:first-child{border-top:0}
+.chronik__datum{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink)}
+.chronik__art{
+  justify-self:start;
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line-strong);padding:3px 7px 2px;line-height:1.2;
+}
+.chronik__was{display:block;font-size:14.5px;line-height:1.5;color:#33382f;text-decoration:none}
+.chronik__was b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-bottom:2px}
+.chronik__pfeil{display:inline-block;margin-left:.4em;font-weight:400;color:var(--muted);transition:transform 200ms var(--ease-state),color 200ms var(--ease-state)}
+a.chronik__was:hover b{color:var(--cobalt)}
+a.chronik__was:hover .chronik__pfeil{color:var(--cobalt);transform:translate(2px,-2px)}
+a.chronik__was:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+
+/* Die beiden Wendepunkte: Hauptpreis und Uebung */
+.chronik__zeile--key .chronik__art{background:var(--cobalt);border-color:var(--cobalt);color:#f4f4ee}
+.chronik__zeile--key .chronik__was b{font-size:17px}
+
+@media (min-width:900px){
+  .chronik__monat{grid-template-columns:200px minmax(0,1fr)}
+  .chronik__mt{padding:16px 0}
+}
+@media (max-width:560px){
+  .chronik__zeile{grid-template-columns:auto 1fr;gap:6px 12px}
+  .chronik__was{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:reduce){ .chronik__pfeil{transition:none} }

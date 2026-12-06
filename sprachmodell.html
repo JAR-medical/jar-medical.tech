@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Das Sprachmodell im Detail: vom Funkspruch zum Befund | J.A.R.</title>
-<meta name="description" content="Wie das Sprachmodell von J.A.R. Funk und Sprache lokal auf dem Gerät in einen strukturierten cABCDE-Befund mit Sichtung und Originalzitat übersetzt.">
+<title>Spracherkennung im Detail: vom Satz zum Befundvorschlag | J.A.R.</title>
+<meta name="description" content="Wie J.A.R. Gesprochenes vor Ort auf der Basisstation verschriftet und daraus einen prüfbaren Befundvorschlag nach cABCDE mit wörtlichen Belegen macht.">
 <link rel="canonical" href="https://jar-medical.tech/sprachmodell.html">
 <meta name="theme-color" content="#0e1013">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jar-medical.tech/sprachmodell.html">
-<meta property="og:title" content="Das Sprachmodell im Detail — vom Funkspruch zum Befund">
-<meta property="og:description" content="Sechs Stufen vom Funkspruch zum strukturierten cABCDE-Befund. Lokal auf dem Gerät, mit Fachkatalog, Diarisierung und Text-to-Latent-Modell.">
+<meta property="og:title" content="Die Spracherkennung im Detail — vom Satz zum Befundvorschlag">
+<meta property="og:description" content="Vom Headset-Mikrofon zum prüfbaren cABCDE-Befundvorschlag, vor Ort ohne Internet. Dazu unser eigenes Modell für Fachbegriffe im Lärm.">
 <meta property="og:image" content="https://jar-medical.tech/assets/img/system/sichtung-sk2-1600.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0f0b'/><rect x='8' y='8' width='7' height='7' fill='%232443e8'/><rect x='17' y='17' width='7' height='7' fill='%23e94f1e'/></svg>">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/technik.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jar-medical.tech/sprachmodell.html#webpage","url":"https://jar-medical.tech/sprachmodell.html","name":"Das Sprachmodell im Detail: vom Funkspruch zum Befund | J.A.R.","description":"Wie das Sprachmodell von J.A.R. Funk und Sprache lokal auf dem Gerät in einen strukturierten cABCDE-Befund mit Sichtung und Originalzitat übersetzt.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/sprachmodell.html#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://jar-medical.tech/assets/img/system/sichtung-sk2-1600.webp","width":1600,"height":900}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/sprachmodell.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Das Sprachmodell im Detail","item":"https://jar-medical.tech/sprachmodell.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jar-medical.tech/sprachmodell.html#webpage","url":"https://jar-medical.tech/sprachmodell.html","name":"Spracherkennung im Detail: vom Satz zum Befundvorschlag | J.A.R.","description":"Wie J.A.R. Gesprochenes vor Ort auf der Basisstation verschriftet und daraus einen prüfbaren Befundvorschlag nach cABCDE mit wörtlichen Belegen macht.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/sprachmodell.html#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://jar-medical.tech/assets/img/system/sichtung-sk2-1600.webp","width":1600,"height":900}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/sprachmodell.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Die Spracherkennung im Detail","item":"https://jar-medical.tech/sprachmodell.html"}]}]}</script>
 </head>
 <body>
 
@@ -77,20 +77,21 @@
     <nav aria-label="Brotkrumen">
       <ol class="tk-crumbs">
         <li><a href="index.html">Startseite</a></li>
-        <li><span aria-current="page">Sprachmodell</span></li>
+        <li><span aria-current="page">Spracherkennung</span></li>
       </ol>
     </nav>
-    <p class="label"><i aria-hidden="true"></i>Technik · Sprachmodell</p>
-    <h1 id="hero-h">Vom Funkspruch zum Befund.</h1>
+    <p class="label"><i aria-hidden="true"></i>Technik · Spracherkennung</p>
+    <h1 id="hero-h">Vom gesprochenen Satz zum Befundvorschlag.</h1>
     <p class="lead">
-      Unser Transkriptionsmodell macht aus Funk und gesprochener Sprache am
-      Mikrofon einen strukturierten Befund nach cABCDE: mit Medikation,
-      Sichtungskategorie und dem Originalzitat. Es läuft lokal auf dem Gerät.
+      Ein Headset-Mikrofon am JAR leaf nimmt auf. Die Basisstation verschriftet
+      vor Ort und ohne Internet, ein lokales Sprachmodell ordnet die Aussagen
+      nach cABCDE. Heraus kommt ein Vorschlag mit wörtlichen Belegen, den ein
+      Mensch prüft. Eine Sichtungskategorie vergibt das System nicht.
     </p>
     <ul class="tk-hero__facts">
-      <li><b>Eingang</b>Mikrofon, AR-Brille, Funk</li>
-      <li><b>Verarbeitung</b>Sechs Stufen, lokal auf dem Gerät</li>
-      <li><b>Ausgang</b>Befund als strukturiertes JSON</li>
+      <li><b>Eingang</b>Headset-Mikrofon am JAR leaf</li>
+      <li><b>Verarbeitung</b>Auf der Basisstation, ohne Internet</li>
+      <li><b>Ausgang</b>Befundvorschlag mit Zitat, zur Prüfung</li>
     </ul>
   </div>
 </section>
@@ -101,11 +102,14 @@
     <header class="sechead">
       <p class="sechead__num">01</p>
       <div class="sechead__body">
-        <p class="label">Die Pipeline</p>
+        <p class="label">Eigenes Modell, in Entwicklung</p>
         <h2 id="pipeline-h">Sechs Stufen zwischen Mikrofon und Befund.</h2>
         <p class="lead" style="margin-top:var(--s3)">
-          Jede Stufe hat eine Aufgabe. Was unsicher bleibt, wird markiert und
-          nicht stillschweigend korrigiert.
+          Im Prototyp laufen heute Whisper large-v3 als Spracherkennung und
+          Qwen2.5-7B als lokales Sprachmodell. Parallel entwickeln wir ein
+          eigenes Modell, das Fachbegriffe auch im Lärm erkennen soll. So ist es
+          aufgebaut: Jede Stufe hat eine Aufgabe, und was unsicher bleibt, wird
+          markiert statt stillschweigend korrigiert.
         </p>
       </div>
     </header>
@@ -114,7 +118,7 @@
       <li class="tk-flow__step tk-flow__step--in">
         <span class="tk-num">IN</span>
         <h3>Eingang</h3>
-        <p>Mikrofon oder AR-Brille, Funk.</p>
+        <p>Headset-Mikrofon am JAR leaf.</p>
       </li>
       <li class="tk-flow__step">
         <span class="tk-num">01</span>
@@ -190,13 +194,12 @@
           <li>Strukturierte Ausgabe als JSON</li>
           <li>cABCDE-Kategorien</li>
           <li>Medikation mit Dosis</li>
-          <li>Sichtung und Originalzitat</li>
+          <li>Originalzitat als Beleg, keine Sichtungskategorie</li>
         </ul>
         <figure class="tk-code">
           <figcaption class="tk-code__head"><span>befund.json</span><span>Beispiel, gekürzt</span></figcaption>
 <pre><code>{
   <span class="k">"patient"</span>: <span class="s">"P1"</span>,
-  <span class="k">"sk"</span>: <span class="s">"II"</span>,
   <span class="k">"cabcde"</span>: {
     <span class="k">"c"</span>: <span class="s">"keine kritische Blutung"</span>,
     <span class="k">"A"</span>: <span class="s">"frei"</span>,
@@ -385,8 +388,8 @@
     <header class="sechead">
       <p class="sechead__num">06</p>
       <div class="sechead__body">
-        <p class="label">Im Einsatz</p>
-        <h2 id="einsatz-h">Der Befund entsteht, während gesprochen wird.</h2>
+        <p class="label">In der Übung</p>
+        <h2 id="einsatz-h">Der Vorschlag entsteht, während gesprochen wird.</h2>
       </div>
     </header>
 
@@ -397,13 +400,14 @@
              sizes="(max-width:960px) 100vw, 760px"
              width="1600" height="900" loading="lazy" decoding="async"
              alt="Blick durch die Brille des Sichters: Einblendung mit Lage, Patientenkarte mit cABCDE-Feldern, Sichtungskategorie SK II und kleiner Lagekarte.">
-        <figcaption>Übung mit den Johannitern, 16.11.2026: der Befund erscheint in der Brille, während gesprochen wird. Overlay rekonstruiert.</figcaption>
+        <figcaption>Übung mit den Johannitern, 16.11.2026: Patientenkarte in der AR-Brille, SK II vom Sichter gesetzt. Einblendung rekonstruiert.</figcaption>
       </figure>
       <div class="tk-split__text reveal">
         <p>
-          Was das Modell erkennt, sind Vorschläge. Ein Mensch prüft jeden
-          Vorschlag und übernimmt oder verwirft ihn. Erst dann wird er Teil der
-          Dokumentation.
+          Was das System erkennt, sind Vorschläge. Jede Angabe trägt das
+          wörtliche Zitat, aus dem sie stammt; Werte, die niemand gesagt hat,
+          werden verworfen. Ein Mensch prüft jeden Vorschlag und übernimmt oder
+          verwirft ihn. Die Sichtungskategorie setzt immer der Sichter.
         </p>
       </div>
     </div>
@@ -425,9 +429,9 @@
         <li><a class="tk-links__back" href="index.html">Zurück zur Startseite<span class="tk-arrow" aria-hidden="true">↩</span></a></li>
       </ul>
       <div class="tk-cta">
-        <p>Wir zeigen das Sprachmodell am laufenden System, mit dem Material der Übung.</p>
+        <p>Wir zeigen die Spracherkennung am laufenden System: live gesprochen, mit Transkript und KI-Vorschlägen im J.A.R. Lagezentrum.</p>
         <a class="btn btn--primary" href="corporate/">Demo anfragen<span class="btn__arrow" aria-hidden="true">→</span></a>
-        <p class="tk-note">Kein Medizinprodukt. Vorschläge des Modells ersetzen keine ärztliche Entscheidung.</p>
+        <p class="tk-note">Forschungsprototyp für Übungen, kein zugelassenes Medizinprodukt. Vorschläge ersetzen keine ärztliche Entscheidung.</p>
       </div>
     </div>
   </div>
@@ -451,7 +455,7 @@
       <div>
         <h4>Seiten</h4>
         <ul>
-          <li><a href="sprachmodell.html">Das Sprachmodell</a></li>
+          <li><a href="sprachmodell.html">Die Spracherkennung</a></li>
           <li><a href="lagebild.html">Das Lagebild</a></li>
           <li><a href="katastrophenschutz.html">Katastrophenschutz</a></li>
           <li><a href="mitmachen.html">Mitmachen</a></li>

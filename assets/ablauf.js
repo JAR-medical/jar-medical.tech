@@ -1,13 +1,17 @@
 /* ==========================================================================
-   03 · Der Ablauf — Steuerung der Scroll-Erzaehlung.
+   03 · Der Ablauf — Steuerung der Vollbild-Erzaehlung.
 
-   Scrollweg -> Schritt (1..4). Jeder Schritt spielt eine kurze Choreografie
-   ab: Kamerafahrten auf Bildausschnitte (Koordinaten als Anteile des
-   Screenshots), Markierungen, Einblendungen, Tippen. Wechselt der Schritt,
-   werden alle laufenden Zeitgeber verworfen; nichts kann haengen bleiben.
+   Scrollweg -> Schritt (1..5). Jeder Schritt zeigt zuerst das ganze Bild,
+   dann faehrt die Kamera auf den Ausschnitt, der zaehlt (Koordinaten als
+   Anteile des Screenshots), und ein Rahmen markiert ihn. Manche Schritte
+   haben einen zweiten Ausschnitt. Wechselt der Schritt, werden alle
+   laufenden Zeitgeber verworfen; nichts kann haengen bleiben.
 
-   Reduzierte Bewegung: gleiche Schritte, aber ohne Fahrten und ohne
-   Tippen — der Endzustand steht sofort da.
+   Bildlage: Das 16:9-Bild deckt die Flaeche ab (Cover). Die Kamera zielt
+   den Ausschnitt in den freien Teil der Flaeche, also neben den Textblock,
+   und faehrt nie ueber den Bildrand hinaus.
+
+   Reduzierte Bewegung: gleiche Schritte, die Kamera springt ohne Fahrt.
    ========================================================================== */
 (function () {
   'use strict';
@@ -15,184 +19,153 @@
   if (!sec || !sec.classList.contains('ablauf')) return;
 
   var track = sec.querySelector('.ablauf__track');
+  var buehne = sec.querySelector('.ablauf__buehne');
+  var fenster = sec.querySelector('.ablauf__fenster');
   var cam = sec.querySelector('.ablauf__cam');
-  var view = sec.querySelector('.ablauf__view');
-  var shots = sec.querySelectorAll('.ablauf__shot');
+  var box = sec.querySelector('.ablauf__box');
+  var tafel = sec.querySelector('.ablauf__tafel');
+  var bilder = sec.querySelectorAll('.ablauf__bild');
+  var schritte = sec.querySelectorAll('.ablauf__schritt');
+  var segs = sec.querySelectorAll('.ablauf__seg');
   var marks = {};
-  Array.prototype.forEach.call(sec.querySelectorAll('[data-mark]'), function (m) { marks[m.getAttribute('data-mark')] = m; });
-  var ovs = {};
-  Array.prototype.forEach.call(sec.querySelectorAll('[data-ov]'), function (o) { ovs[o.getAttribute('data-ov')] = o; });
-  var steps = sec.querySelectorAll('.ablauf__step');
-  var zeiger = sec.querySelector('[data-zeiger]');
-  var quelle = sec.querySelector('[data-ablauf-quelle]');
-  var src = sec.querySelector('[data-ablauf-src]');
-  var fort = sec.querySelector('.ablauf__fort');
-  var sayEl = sec.querySelector('[data-typ]');
-  var jsonEl = sec.querySelector('[data-typ-json]');
-  if (!track || !cam || !view || shots.length !== 4 || steps.length !== 4) return;
+  Array.prototype.forEach.call(sec.querySelectorAll('[data-mark]'), function (m) {
+    marks[m.getAttribute('data-mark')] = m;
+  });
+  var N = schritte.length;
+  if (!track || !buehne || !fenster || !cam || !box || !tafel || !N ||
+      bilder.length !== N || segs.length !== N) return;
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var N = 4;
+  var BILD = 16 / 9;
 
-  /* Bildausschnitte (x0, y0, x1, y1) als Anteile des Screenshots. */
-  var FOKUS = {
-    voll:      [0, 0, 1, 1],
-    sprache:   [0.30, 0.52, 0.80, 0.98],
-    karte:     [0.38, 0.10, 1.00, 0.62],
-    vorschlag: [0.48, 0.03, 0.99, 0.64],
-    knopf:     [0.40, 0.36, 0.80, 0.72],
-    drohne:    [0.00, 0.00, 0.665, 0.667],
-    lagekarte: [0.62, 0.30, 1.00, 0.70]
+  /* Ablauf je Schritt: Folge von Ausschnitten. Jeder Eintrag: Rahmen-Name
+     (data-mark) und Verweildauer in ms, bevor der naechste kommt. */
+  var FOLGE = {
+    1: [{ mark: '1a', nach: 700 }],
+    2: [{ mark: '2a', nach: 700 }],
+    3: [{ mark: '3a', nach: 700 }, { mark: '3b', nach: 2600 }],
+    4: [{ mark: '4a', nach: 700 }],
+    5: [{ mark: '5a', nach: 700 }, { mark: '5b', nach: 3000 }]
   };
 
-  var TEXT = {
-    1: { quelle: 'AR-Brille · Sichter', src: 'Übung mit den Johannitern, 16.11.2026 · Sicht des Sichters · Overlay rekonstruiert' },
-    2: { quelle: 'AR-Brille · Patientenkarte', src: 'Übung mit den Johannitern, 16.11.2026 · Patientin 1, SK II · Overlay rekonstruiert' },
-    3: { quelle: 'Dashboard · Einsatzleitung', src: 'Dashboard der Einsatzleitung während der Übung, 16.11.2026' },
-    4: { quelle: 'Drohne · Lagekarte', src: 'Drohne mit KI-Erkennung, Bodycam und Lagekarte · Übung, 16.11.2026' }
-  };
+  /* ---- Geometrie ------------------------------------------------------- */
+  var geo = { W: 0, H: 0, bx: 0, by: 0, bw: 0, bh: 0, schmal: false };
 
-  var JSON_ZEILEN = [
-    ['{', ''],
-    ['  "patient": ', '"P1",'],
-    ['  "sk": ', '"II",', 'sk'],
-    ['  "a": ', '"frei",'],
-    ['  "b": ', '"Atemnot, sehr schwer Luft",'],
-    ['  "c": ', '"Puls regelmäßig, gut tastbar",'],
-    ['  "d": ', '"orientiert"'],
-    ['}', '']
-  ];
-
-  /* ---- Kamera ---------------------------------------------------------- */
-  function kamera(name) {
-    var r = FOKUS[name] || FOKUS.voll;
-    var w = r[2] - r[0], h = r[3] - r[1];
-    var s = Math.min(1 / w, 1 / h);
-    s = Math.max(1, Math.min(2.6, s));
-    var cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
-    var tx = 0.5 - cx * s, ty = 0.5 - cy * s;
-    /* Nie ueber den Bildrand hinaus fahren */
-    tx = Math.min(0, Math.max(1 - s, tx));
-    ty = Math.min(0, Math.max(1 - s, ty));
-    cam.style.setProperty('--cam-s', s.toFixed(4));
-    cam.style.setProperty('--cam-x', tx.toFixed(4));
-    cam.style.setProperty('--cam-y', ty.toFixed(4));
-    return { s: s, tx: tx, ty: ty };
+  function messeFlaeche() {
+    var schmal = window.innerWidth / window.innerHeight < 1.1 || window.innerWidth < 760;
+    buehne.classList.toggle('is-schmal', schmal);
+    var W = fenster.clientWidth, H = fenster.clientHeight;
+    var bw, bh;
+    if (W / H >= BILD) { bw = W; bh = W / BILD; } else { bh = H; bw = H * BILD; }
+    geo = { W: W, H: H, bw: bw, bh: bh, bx: (W - bw) / 2, by: (H - bh) / 2, schmal: schmal };
+    box.style.setProperty('--bx', geo.bx.toFixed(1) + 'px');
+    box.style.setProperty('--by', geo.by.toFixed(1) + 'px');
+    box.style.setProperty('--bw', geo.bw.toFixed(1) + 'px');
+    box.style.setProperty('--bh', geo.bh.toFixed(1) + 'px');
   }
-  /* Bildpunkt (Anteile) -> Bildschirmpunkt (Anteile der Ansicht) */
-  function aufAnsicht(k, x, y) { return [x * k.s + k.tx, y * k.s + k.ty]; }
+
+  /* Freier Teil der Flaeche, in den ein Ausschnitt gezielt wird. Auf breiten
+     Schirmen liegt der Textblock unten links ueber dem Bild: der Ausschnitt
+     kommt rechts daneben. Oben bleibt Platz fuer die Beschriftung. */
+  function freieFlaeche() {
+    var rand = 28, oben = 46;
+    if (geo.schmal) return { x0: 8, y0: 30, x1: geo.W - 8, y1: geo.H - 8 };
+    var f = fenster.getBoundingClientRect(), t = tafel.getBoundingClientRect();
+    var links = Math.max(rand, t.right - f.left + rand);
+    /* Ist rechts vom Textblock zu wenig Platz, ueber ihm zielen. */
+    if (geo.W - links < geo.W * 0.42) {
+      return { x0: rand, y0: oben, x1: geo.W - rand, y1: Math.max(oben + 120, t.top - f.top - rand) };
+    }
+    return { x0: links, y0: oben, x1: geo.W - rand, y1: geo.H - rand };
+  }
+
+  function setzeKamera(s, tx, ty) {
+    cam.style.setProperty('--s', s.toFixed(4));
+    cam.style.setProperty('--tx', tx.toFixed(1) + 'px');
+    cam.style.setProperty('--ty', ty.toFixed(1) + 'px');
+  }
+
+  function totale() { setzeKamera(1, 0, 0); }
+
+  /* Ausschnitt r = [x0, y0, x1, y1] (Anteile des Bildes) in die freie
+     Flaeche zielen: Punkt p -> s*p + t. */
+  function zieleAuf(r) {
+    var fx0 = geo.bx + r[0] * geo.bw, fy0 = geo.by + r[1] * geo.bh;
+    var fw = (r[2] - r[0]) * geo.bw, fh = (r[3] - r[1]) * geo.bh;
+    var F = freieFlaeche();
+    var Fw = F.x1 - F.x0, Fh = F.y1 - F.y0;
+    var s = Math.min(Fw / fw, Fh / fh) * 0.92;
+    s = Math.max(1, Math.min(geo.schmal ? 2.2 : 2.6, s));
+    var tx = (F.x0 + Fw / 2) - s * (fx0 + fw / 2);
+    var ty = (F.y0 + Fh / 2) - s * (fy0 + fh / 2);
+    /* Das vergroesserte Bild muss die Flaeche weiter ganz bedecken. */
+    tx = Math.min(-s * geo.bx, Math.max(geo.W - s * (geo.bx + geo.bw), tx));
+    ty = Math.min(-s * geo.by, Math.max(geo.H - s * (geo.by + geo.bh), ty));
+    setzeKamera(s, tx, ty);
+  }
+
+  function rahmenVon(name) {
+    var m = marks[name];
+    if (!m) return null;
+    var st = m.style;
+    return [st.getPropertyValue('--x0'), st.getPropertyValue('--y0'),
+            st.getPropertyValue('--x1'), st.getPropertyValue('--y1')].map(parseFloat);
+  }
 
   /* ---- Zeitgeber, die beim Schrittwechsel verworfen werden --------------- */
   var uhr = [];
-  function spaeter(ms, fn) {
-    if (reduce.matches) { fn(); return; }
-    uhr.push(setTimeout(fn, ms));
-  }
   function allesStop() { uhr.forEach(clearTimeout); uhr = []; }
-
   function markiere(name) {
     Object.keys(marks).forEach(function (k) { marks[k].classList.toggle('is-on', k === name); });
   }
-  function zeige(name, an) { if (ovs[name]) ovs[name].classList.toggle('is-on', !!an); }
-  function alleAus() {
-    Object.keys(ovs).forEach(function (k) { zeige(k, false); });
+
+  var aktiv = 0, beat = -1;
+  function zeigeBeat(n, i) {
+    var f = FOLGE[n][i];
+    beat = i;
+    var r = rahmenVon(f.mark);
+    if (r) zieleAuf(r);
+    markiere(f.mark);
+  }
+
+  function spieleSchritt(n) {
+    allesStop();
     markiere(null);
-    zeiger.classList.remove('is-on', 'is-click');
-  }
-
-  /* Tippen: Text Zeichen fuer Zeichen, mit Cursor */
-  function tippe(el, text, start, tempo) {
-    el.textContent = '';
-    if (reduce.matches) { el.textContent = text; return; }
-    var caret = document.createElement('span');
-    caret.className = 'ablauf__caret';
-    spaeter(start, function () {
-      el.appendChild(caret);
-      var i = 0;
-      (function weiter() {
-        if (i >= text.length) { uhr.push(setTimeout(function () { caret.remove(); }, 900)); return; }
-        caret.insertAdjacentText('beforebegin', text.charAt(i++));
-        uhr.push(setTimeout(weiter, tempo + Math.random() * tempo * 0.8));
-      })();
-    });
-  }
-
-  function tippeJson(start) {
-    jsonEl.innerHTML = '';
-    var zeilen = JSON_ZEILEN.map(function (z) {
-      var line = document.createElement('span');
-      line.style.display = 'block';
-      var k = document.createElement('span'); k.className = 'k'; k.textContent = z[0];
-      var v = document.createElement('span'); v.className = z[2] === 'sk' ? 'sk' : 'v'; v.textContent = z[1];
-      line.appendChild(k); line.appendChild(v);
-      return line;
-    });
-    if (reduce.matches) { zeilen.forEach(function (l) { jsonEl.appendChild(l); }); return; }
-    zeilen.forEach(function (l, i) {
-      spaeter(start + i * 330, function () { jsonEl.appendChild(l); });
-    });
-  }
-
-  /* ---- Choreografien ---------------------------------------------------- */
-  var SZENEN = {
-    1: function () {
-      kamera('voll');
-      zeige('hoer', true);
-      tippe(sayEl, sayEl.getAttribute('data-typ'), 900, 55);
-      spaeter(650, function () { kamera('sprache'); markiere('sprache'); });
-    },
-    2: function () {
-      kamera('voll');
-      spaeter(500, function () { kamera('karte'); markiere('karte'); });
-      spaeter(1100, function () { zeige('json', true); });
-      tippeJson(1300);
-    },
-    3: function () {
-      kamera('voll');
-      spaeter(450, function () { kamera('vorschlag'); markiere('vorschlag'); });
-      spaeter(2500, function () {
-        var k = kamera('knopf');
-        markiere('knopf');
-        /* Zeiger von unten rechts auf den Knopf "Uebernehmen" */
-        var ziel = aufAnsicht(k, 0.542, 0.574);
-        var vw = view.clientWidth, vh = view.clientHeight;
-        zeiger.style.setProperty('--zx', (vw * 0.86) + 'px');
-        zeiger.style.setProperty('--zy', (vh * 0.92) + 'px');
-        zeiger.classList.add('is-on');
-        uhr.push(setTimeout(function () {
-          zeiger.style.setProperty('--zx', (vw * ziel[0] - 3) + 'px');
-          zeiger.style.setProperty('--zy', (vh * ziel[1] - 2) + 'px');
-        }, reduce.matches ? 0 : 1350));
-        uhr.push(setTimeout(function () { zeiger.classList.add('is-click'); }, reduce.matches ? 0 : 2550));
-        uhr.push(setTimeout(function () { zeige('ok', true); }, reduce.matches ? 0 : 2750));
+    var folge = FOLGE[n] || [];
+    if (reduce.matches) {
+      /* Ohne Fahrt: gleich der erste Ausschnitt, die weiteren nach Zeit. */
+      if (folge.length) zeigeBeat(n, 0);
+      var t0 = 0;
+      folge.slice(1).forEach(function (f, j) {
+        t0 += f.nach + 600;
+        uhr.push(setTimeout(function () { zeigeBeat(n, j + 1); }, t0));
       });
-    },
-    4: function () {
-      kamera('voll');
-      spaeter(450, function () { kamera('drohne'); markiere('drohne'); });
-      spaeter(1200, function () { zeige('zahl', true); });
-      spaeter(3300, function () { kamera('lagekarte'); markiere('lagekarte'); });
-      spaeter(5600, function () { kamera('voll'); markiere(null); });
+      return;
     }
-  };
+    totale();
+    beat = -1;
+    var t = 0;
+    folge.forEach(function (f, i) {
+      t += f.nach;
+      uhr.push(setTimeout(function () { zeigeBeat(n, i); }, t));
+    });
+  }
 
-  var aktiv = 0;
   function setzeSchritt(n) {
     if (n === aktiv) return;
     aktiv = n;
-    allesStop();
-    alleAus();
-    Array.prototype.forEach.call(shots, function (img) {
-      img.classList.toggle('is-on', +img.getAttribute('data-shot') === n);
+    Array.prototype.forEach.call(bilder, function (img) {
+      img.classList.toggle('is-on', +img.getAttribute('data-bild') === n);
     });
-    Array.prototype.forEach.call(steps, function (li) {
-      var i = +li.getAttribute('data-step');
-      li.classList.toggle('is-here', i === n);
-      li.classList.toggle('is-done', i < n);
+    Array.prototype.forEach.call(schritte, function (li) {
+      li.classList.toggle('is-here', +li.getAttribute('data-schritt') === n);
     });
-    quelle.textContent = TEXT[n].quelle;
-    src.textContent = TEXT[n].src;
-    SZENEN[n]();
+    Array.prototype.forEach.call(segs, function (b) {
+      var i = +b.getAttribute('data-seg');
+      b.classList.toggle('is-here', i === n);
+      if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    spieleSchritt(n);
   }
 
   /* ---- Scroll -> Schritt ------------------------------------------------ */
@@ -204,52 +177,61 @@
     var p = weg > 0 ? Math.min(1, Math.max(0, -r.top / weg)) : 0;
     var roh = p * N;
     var n = Math.min(N, Math.floor(roh) + 1);
-    fort.style.setProperty('--p', p.toFixed(4));
-    Array.prototype.forEach.call(steps, function (li) {
-      var i = +li.getAttribute('data-step');
+    Array.prototype.forEach.call(segs, function (b) {
+      var i = +b.getAttribute('data-seg');
       var lokal = Math.min(1, Math.max(0, roh - (i - 1)));
-      li.style.setProperty('--sp', lokal.toFixed(3));
+      b.style.setProperty('--sp', lokal.toFixed(3));
     });
-    /* Erst wenn die Buehne steht, laeuft die Szene: vorher bleibt Schritt 1. */
-    if (r.top > window.innerHeight * 0.6) { if (aktiv !== 1) setzeSchritt(1); return; }
+    /* Die Buehne ist im Bild: dann laeuft der Schritt, sonst bleibt Schritt 1. */
+    if (r.top > window.innerHeight * 0.5) { if (aktiv !== 1) setzeSchritt(1); return; }
     setzeSchritt(n);
   }
   function anfordern() { if (!wartet) { wartet = true; requestAnimationFrame(messen); } }
 
-  /* Klick auf einen Schritt: an dessen Anfang scrollen */
-  Array.prototype.forEach.call(steps, function (li) {
-    li.querySelector('.ablauf__btn').addEventListener('click', function () {
-      var i = +li.getAttribute('data-step');
+  /* Klick auf ein Segment: an den Anfang dieses Schritts scrollen */
+  Array.prototype.forEach.call(segs, function (b) {
+    b.addEventListener('click', function () {
+      var i = +b.getAttribute('data-seg');
       var r = track.getBoundingClientRect();
       var weg = r.height - window.innerHeight;
-      var y = window.scrollY + r.top + weg * ((i - 1) / N) + 2;
+      var y = window.scrollY + r.top + weg * ((i - 1) / N) + 4;
       window.scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' });
     });
   });
+
+  function neuVermessen() {
+    messeFlaeche();
+    /* Kamera an die neue Flaeche anpassen, ohne die Folge neu zu starten. */
+    if (aktiv && beat >= 0) zeigeBeat(aktiv, beat); else totale();
+  }
 
   /* Szene neu starten, wenn die Buehne wieder ins Bild kommt */
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) { allesStop(); return; }
-        if (aktiv) { var m = aktiv; aktiv = 0; setzeSchritt(m); }
+        if (aktiv) spieleSchritt(aktiv);
       });
-    }, { threshold: 0.35 }).observe(view);
-  }
+    }, { threshold: 0.4 }).observe(fenster);
 
-  sec.classList.add('is-live');
-  window.addEventListener('scroll', anfordern, { passive: true });
-  window.addEventListener('resize', anfordern, { passive: true });
-  /* Bilder erst laden, wenn der Abschnitt naht (loading=lazy reicht nicht,
-     weil drei Bilder unsichtbar gestapelt sind) */
-  if ('IntersectionObserver' in window) {
+    /* Bilder vorladen, wenn der Abschnitt naht (loading=lazy reicht nicht,
+       weil vier Bilder unsichtbar gestapelt sind). */
     new IntersectionObserver(function (es, obs) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        Array.prototype.forEach.call(shots, function (img) { img.loading = 'eager'; });
+        Array.prototype.forEach.call(bilder, function (img) { img.loading = 'eager'; });
         obs.disconnect();
       });
-    }, { rootMargin: '600px 0px' }).observe(sec);
+    }, { rootMargin: '800px 0px' }).observe(sec);
   }
+
+  sec.classList.add('is-live');
+  messeFlaeche();
+  window.addEventListener('scroll', anfordern, { passive: true });
+  var rz = 0;
+  window.addEventListener('resize', function () {
+    cancelAnimationFrame(rz);
+    rz = requestAnimationFrame(function () { neuVermessen(); messen(); });
+  }, { passive: true });
   messen();
 })();

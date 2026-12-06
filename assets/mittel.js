@@ -142,8 +142,15 @@
     /* Die Linie im Kreis aussetzen: eine Maske stanzt an jeder Kreisposition
        ein Loch in die Spur. Damit haengt es nicht von der Hintergrundfarbe ab
        (die Abschnitte sind mal hell, mal dunkel, mal leicht abgesetzt). */
+    /* Der Strich endet am letzten Kreis: darunter gibt es kein Kapitel mehr,
+       und eine Linie, die ins Leere laeuft, saehe unfertig aus. */
+    var ende = 0;
+    kapitel.forEach(function (k) { ende = Math.max(ende, k.y || 0); });
+    step.dataset.ende = String(ende);
     var track = step.querySelector('.step__track');
     if (track) {
+      track.style.bottom = 'auto';
+      track.style.height = ende + 'px';
       var loecher = kapitel
         .map(function (k) { return Math.max(0, Math.min(hoehe, k.y || 0)); })
         .sort(function (a, b) { return a - b; });
@@ -153,13 +160,13 @@
       var vorher = 0;
       loecher.forEach(function (mitte) {
         var a = Math.max(0, mitte - r);
-        var b2 = Math.min(hoehe, mitte + r);
+        var b2 = Math.min(ende, mitte + r);
         if (b2 <= vorher) return;
         if (a > vorher) stops.push('#000 ' + vorher + 'px', '#000 ' + a + 'px');
         stops.push('transparent ' + a + 'px', 'transparent ' + b2 + 'px');
         vorher = b2;
       });
-      stops.push('#000 ' + vorher + 'px', '#000 ' + hoehe + 'px');
+      if (vorher < ende) stops.push('#000 ' + vorher + 'px', '#000 ' + ende + 'px');
 
       var verlauf = 'linear-gradient(to bottom,' + stops.join(',') + ')';
       track.style.webkitMaskImage = verlauf;
@@ -168,14 +175,27 @@
     step.dataset.hoehe = String(hoehe);
   }
 
-  function naechstesKapitel() {
-    /* Das letzte Kapitel, dessen Oberkante die Mitte des Schirms passiert hat */
-    var mitte = window.innerHeight * 0.36;
-    var treffer = -1;
-    for (var i = 0; i < kapitel.length; i++) {
-      if (kapitel[i].el.getBoundingClientRect().top <= mitte) treffer = i;
-    }
-    return treffer;
+  /* Leselinie im Dokument: normalerweise bei 36 % der Schirmhoehe. Im
+     letzten Bildschirm Scrollweg wandert sie bis an den unteren Rand, damit
+     die Fuellung am Seitenende sicher den letzten Kreis erreicht, auch wenn
+     das letzte Kapitel kurz ist und nie bis zur Linie hochscrollen kann. */
+  function leselinie() {
+    var y = window.scrollY || window.pageYOffset;
+    var vh = window.innerHeight;
+    var max = Math.max(0, document.documentElement.scrollHeight - vh);
+    var rest = max - y;
+    var anteil = 0.36;
+    if (rest < vh) anteil = 0.36 + 0.64 * (1 - Math.max(0, rest) / vh);
+    return y + vh * anteil;
+  }
+
+  /* Liegt die Buehne der Ablauf-Erzaehlung gerade im Bild? Dann verdeckt die
+     Achse das Vollbild und wird ausgeblendet. */
+  function buehneImBild() {
+    var t = document.querySelector('.ablauf.is-live .ablauf__track');
+    if (!t) return false;
+    var r = t.getBoundingClientRect();
+    return r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5;
   }
 
   function achseAktualisieren() {
@@ -184,6 +204,7 @@
     var y = window.scrollY || window.pageYOffset;
     var oben = docTop(inhalt);
     var unten = fuss ? docTop(fuss) : document.body.scrollHeight;
+    var ende = parseFloat(step.dataset.ende || '0');
 
     /* Sichtbar, sobald das Inhaltsverzeichnis im Blick ist, bis zum Fuss.
        Wer ueber die Achse zum ersten Kapitel springt, soll sie nicht
@@ -191,27 +212,15 @@
        nicht die des angesprungenen Kapitels. */
     var sichtbar = y + window.innerHeight * 0.72 > oben && y + 120 < unten;
     step.classList.toggle('is-visible', sichtbar);
+    step.classList.toggle('is-verdeckt', buehneImBild());
 
-    var idx = naechstesKapitel();
+    /* Fuellung bis zur Leselinie, hoechstens bis zum letzten Kreis. Aktiv
+       ist das letzte Kapitel, dessen Kreis die Linie erreicht hat. */
+    var stand = Math.max(0, Math.min(ende, leselinie() - oben));
+    var idx = -1;
+    kapitel.forEach(function (k, i) { if ((k.y || 0) <= stand + 1) idx = i; });
     kapitel.forEach(function (k, i) { k.a.classList.toggle('is-here', i === idx); });
-
-    /* Fuellung bis zum aktuellen Kapitel: sie zeigt, wie weit man ist. */
-    if (fill) {
-      if (idx < 0) {
-        fill.style.height = '0px';
-      } else {
-        var zielY = Math.max(0, kapitel[idx].y || 0);
-        // Zwischen zwei Kapiteln mitlaufen, nicht springen.
-        var naechstes = kapitel[idx + 1];
-        if (naechstes) {
-          var von = kapitel[idx].el.getBoundingClientRect().top;
-          var bis = naechstes.el.getBoundingClientRect().top;
-          var anteil = bis > von ? Math.min(1, Math.max(0, (window.innerHeight * 0.36 - von) / (bis - von))) : 0;
-          zielY += anteil * ((naechstes.y || 0) - zielY);
-        }
-        fill.style.height = zielY + 'px';
-      }
-    }
+    if (fill) fill.style.height = stand + 'px';
   }
 
   if (step) {
