@@ -235,15 +235,4 @@
     /* Nach dem Laden der Bilder kann sich die Hoehe noch verschieben. */
     setTimeout(function () { achseAufbauen(); achseAktualisieren(); }, 900);
   }
-
-  /* ---- 3 · Diagramm: Hoehe an den Inhalt anpassen ------------------------- */
-  var rahmen = document.querySelector('.diagramm__rahmen iframe');
-  if (rahmen) {
-    /* Das Diagramm meldet seine Hoehe per postMessage. */
-    window.addEventListener('message', function (e) {
-      if (!e.data || e.data.typ !== 'diagramm-hoehe') return;
-      var hh = parseInt(e.data.hoehe, 10);
-      if (hh > 200 && hh < 4000) rahmen.style.height = hh + 'px';
-    });
-  }
 })();

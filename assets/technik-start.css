@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Startseite · 04 Technik (zwei Karten zu den Detailseiten) und
+   05 Meilensteine · Fotokarussell
+   ========================================================================== */
+
+/* ---- 04 · Technik --------------------------------------------------------- */
+.technik{padding:var(--s6) 0;background:var(--paper)}
+.technik__grid{display:grid;gap:clamp(20px,3vw,32px)}
+@media (min-width:900px){ .technik__grid{grid-template-columns:1fr 1fr} }
+.technik__karte{
+  display:grid;grid-template-rows:auto 1fr;
+  border:1px solid var(--line);background:#fafaf6;
+  color:var(--ink);text-decoration:none;
+  transition:border-color 240ms var(--ease-state),transform 420ms var(--ease-surface);
+}
+.technik__karte:hover,.technik__karte:focus-visible{border-color:var(--ink);transform:translateY(-3px)}
+.technik__bild{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--night);border-bottom:1px solid var(--line)}
+.technik__bild img{width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease-surface)}
+.technik__karte:hover .technik__bild img{transform:scale(1.04)}
+.technik__text{display:grid;gap:10px;align-content:start;padding:clamp(20px,3vw,32px)}
+.technik__nr{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt)}
+.technik__t{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:600;letter-spacing:-.025em;line-height:1.08}
+.technik__d{font-size:15px;line-height:1.55;color:#33382f;max-width:46ch}
+.technik__fakten{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);
+  border-top:1px solid var(--line);padding-top:12px;margin-top:4px;
+}
+.technik__mehr{
+  display:inline-flex;align-items:center;gap:.6em;margin-top:6px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+}
+.technik__mehr span{transition:transform 260ms var(--ease-surface)}
+.technik__karte:hover .technik__mehr span{transform:translateX(4px)}
+.technik__karte:hover .technik__mehr{color:var(--cobalt)}
+
+/* ---- 05 · Fotokarussell --------------------------------------------------- */
+.galerie{margin-top:var(--s5)}
+.galerie__kopf{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:var(--s3)}
+.galerie__nav{display:flex;align-items:center;gap:8px}
+.galerie__presse{
+  display:inline-flex;align-items:center;gap:.6em;margin-right:12px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;
+}
+.galerie__presse:hover{color:var(--cobalt);border-color:var(--cobalt)}
+.galerie__btn{
+  width:40px;height:40px;border:1px solid var(--line-strong);background:transparent;cursor:pointer;
+  font-family:var(--font);font-size:16px;color:var(--ink);
+  transition:background 200ms var(--ease-state),border-color 200ms var(--ease-state),color 200ms var(--ease-state);
+}
+.galerie__btn:hover{background:var(--ink);border-color:var(--ink);color:#f4f4ee}
+
+/* Spur: native Scroll-Leiste mit Einrasten. Links beginnt sie an der
+   Textflucht, rechts laeuft sie bis zum Rand und blendet dort weich aus. */
+.galerie__spur{
+  --rand:max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));
+  list-style:none;margin:0;padding:0 var(--rand);
+  display:flex;gap:clamp(12px,1.6vw,20px);
+  overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-padding-inline:var(--rand);
+  scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 80px),transparent);
+          mask-image:linear-gradient(to right,#000 calc(100% - 80px),transparent);
+}
+.galerie__spur::-webkit-scrollbar{display:none}
+.galerie__spur:focus-visible{outline:2px solid var(--cobalt);outline-offset:4px}
+.galerie__dia{flex:0 0 auto;scroll-snap-align:start}
+.galerie__dia figure{margin:0;display:grid;gap:10px}
+.galerie__dia img{
+  height:clamp(220px,26vw,340px);width:auto;max-width:none;
+  aspect-ratio:auto;object-fit:cover;background:var(--line);
+  filter:saturate(.92);
+  transition:filter 400ms ease;
+}
+.galerie__dia:hover img{filter:none}
+.galerie__dia figcaption{font-size:13.5px;color:#33382f;max-width:44ch}
+.galerie__dia figcaption b{
+  display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:2px;
+}
+.galerie__fuss{display:flex;align-items:center;gap:16px;margin-top:var(--s3)}
+.galerie__zaehler{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.galerie__zaehler b{color:var(--ink);font-weight:400}
+.galerie__leiste{position:relative;flex:1;height:1px;background:var(--line-strong);overflow:hidden}
+.galerie__leiste i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--g,0) * 100%);background:var(--ink);transition:width 500ms var(--ease-surface)}
+
+@media (max-width:700px){
+  .galerie__kopf{flex-wrap:wrap}
+  .galerie__btn{display:none}
+  .galerie__presse{margin-right:0}
+  .galerie__dia img{height:clamp(200px,58vw,280px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .technik__karte,.technik__bild img,.galerie__leiste i{transition:none}
+}

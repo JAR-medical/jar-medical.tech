@@ -832,6 +832,46 @@ html:not(.js) .reveal{opacity:1;transform:none}
 }
 .kopf__links a:hover{color:#fff;background:rgba(244,244,238,.14)}
 
+/* ---- Dropdown Einsatzgebiete ----
+   Desktop: oeffnet beim Zeigen, beim Fokus und per Klick (fuer Touch und
+   Tastatur). Mobil (Burger) steht die Liste offen im Menue. */
+.kopf__drop{position:relative}
+.kopf__droptoggle{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 11px;border:0;border-radius:999px;background:transparent;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:500;letter-spacing:-.005em;color:#d3d6d0;
+  text-shadow:0 1px 2px rgba(14,16,19,.55), 0 0 12px rgba(14,16,19,.45);
+  transition:color 200ms var(--ease-state),background-color 200ms var(--ease-state);
+}
+.kopf__droptoggle:hover,.kopf__drop.is-open .kopf__droptoggle{color:#fff;background:rgba(244,244,238,.14)}
+.kopf__chev{transition:transform 240ms var(--ease-surface)}
+.kopf__drop.is-open .kopf__chev{transform:rotate(180deg)}
+.kopf__menu{
+  position:absolute;top:calc(100% + 10px);left:50%;
+  min-width:290px;padding:6px;
+  background:rgba(250,251,249,.98);border:1px solid var(--line);
+  box-shadow:0 18px 40px -18px rgba(14,16,19,.45);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  opacity:0;visibility:hidden;transform:translate(-50%,-6px);
+  transition:opacity 180ms var(--ease-state),transform 240ms var(--ease-surface),visibility 0s linear 240ms;
+}
+/* Unsichtbare Bruecke, damit der Zeiger auf dem Weg ins Menue nicht abreisst */
+.kopf__menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.kopf__drop.is-open .kopf__menu{
+  opacity:1;visibility:visible;transform:translate(-50%,0);
+  transition:opacity 180ms var(--ease-state),transform 240ms var(--ease-surface),visibility 0s;
+}
+.kopf__links .kopf__menu a{
+  display:grid;gap:2px;padding:11px 14px;border-radius:0;
+  color:var(--ink);text-shadow:none;
+}
+.kopf__links .kopf__menu a + a{border-top:1px solid var(--line)}
+.kopf__menu b{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.kopf__menu span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted)}
+.kopf__links .kopf__menu a:hover,.kopf__links .kopf__menu a:focus-visible{background:var(--surface);color:var(--cobalt)}
+.kopf.is-scrolled .kopf__droptoggle{color:#3f4440;text-shadow:none}
+.kopf.is-scrolled .kopf__droptoggle:hover,.kopf.is-scrolled .kopf__drop.is-open .kopf__droptoggle{color:var(--ink);background:var(--surface)}
+
 /* ---- Aktionen ---- */
 .kopf__actions{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto}
 .kopf__cta{
@@ -894,7 +934,23 @@ html:not(.js) .reveal{opacity:1;transform:none}
   }
   .kopf.is-open .kopf__links{display:flex}
   .kopf__links a{padding:16px 4px;font-size:17px;border-radius:0;color:#3f4440}
-  .kopf__links a + a{border-top:1px solid var(--line)}
+  .kopf__links > a + a,.kopf__links > a + .kopf__drop,.kopf__links > .kopf__drop + a{border-top:1px solid var(--line)}
+  /* Im Burger-Menue ist das Dropdown eine offene Gruppe mit Ueberschrift */
+  .kopf__droptoggle{
+    width:100%;padding:16px 4px 6px;border-radius:0;cursor:default;pointer-events:none;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);text-shadow:none;background:none;
+  }
+  .kopf__chev{display:none}
+  .kopf__menu,.kopf__drop.is-open .kopf__menu{
+    position:static;min-width:0;padding:0 0 8px;border:0;box-shadow:none;background:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    opacity:1;visibility:visible;transform:none;transition:none;
+  }
+  .kopf__menu::before{display:none}
+  .kopf__links .kopf__menu a{padding:10px 4px 10px 14px;border-left:1px solid var(--line);font-size:16px}
+  .kopf__links .kopf__menu a + a{border-top:0}
+  .kopf__menu b{font-size:16px;font-weight:500;color:#3f4440}
   .kopf__burger{display:block}
   .kopf__cta{display:none}
   /* Offen liegt das Menue auf hellem Grund: Leiste muss dann hell sein. */

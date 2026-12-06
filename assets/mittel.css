@@ -4,7 +4,8 @@
    - .logos       Stakeholder-Band, laeuft von rechts nach links
    - .toc         Inhaltsverzeichnis nach dem Problem
    - .step        Stepper links mit Nummernkreisen
-   - .platz       Platzhalter fuer Modell und Lagebild
+   (Platzhalter und Diagramm-Rahmen sind entfallen: 03 ist jetzt ablauf.css,
+    04 technik-start.css)
    ========================================================================== */
 
 /* ---- 1 · Abstand zwischen den Bloecken --------------------------------
@@ -16,79 +17,88 @@
    aneinanderkleben, weil die Sektionen selbst nur oben und unten polstern. */
 .bruch{position:relative;height:clamp(56px,9vh,104px)}
 /* ---- 2 · Stakeholder-Band -------------------------------------------------
-   Zwei gleiche Reihen laufen nebeneinander; wenn die erste ganz durch ist,
-   setzt sie wieder links an. Das ergibt eine lueckenlose Schleife. */
+   Das Band liegt auf demselben Nachtgrund wie Hero und Problem-Abschnitt und
+   hat keine Kanten: es soll zwischen beiden durchlaufen, nicht als heller
+   Streifen dazwischen stehen. Die Logos sind einfarbig hell (Filter), damit
+   kein Markenblau gegen Kobalt und Orange des Systems steht; beim Zeigen
+   bekommen sie ihre volle Deckkraft.
+
+   Endlosschleife: vier gleiche Reihen, verschoben wird um genau eine Reihe
+   (-25 %). So ist die sichtbare Flaeche bis zur dreifachen Reihenbreite
+   (gut 4000 px) immer voll, auch auf breiten Bildschirmen, und der
+   Ruecksprung faellt auf ein identisches Bild. */
 .logos{
   position:relative;overflow:hidden;
-  padding:clamp(28px,4vh,44px) 0;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:var(--paper);
+  padding:clamp(26px,4vh,40px) 0 clamp(30px,4.6vh,48px);
+  background:var(--night);
 }
 /* Weiche Kanten: die Maske muss auf einem Element liegen, das genau so breit
    ist wie der Bildschirm. Auf der Spur selbst rechnet sie mit deren Breite
-   (mehrere tausend Pixel) und blendet nichts aus. */
+   und blendet nichts aus. */
 .logos__fenster{
   overflow:hidden;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 clamp(78px,10vw,160px),#000 calc(100% - clamp(78px,10vw,160px)),transparent 100%);
-          mask-image:linear-gradient(to right,transparent 0,#000 clamp(78px,10vw,160px),#000 calc(100% - clamp(78px,10vw,160px)),transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 clamp(90px,14vw,220px),#000 calc(100% - clamp(90px,14vw,220px)),transparent 100%);
+          mask-image:linear-gradient(to right,transparent 0,#000 clamp(90px,14vw,220px),#000 calc(100% - clamp(90px,14vw,220px)),transparent 100%);
 }
 .logos__label{
   position:relative;z-index:3;
   max-width:var(--maxw);margin:0 auto clamp(18px,2.6vh,26px);padding:0 var(--pad);
   font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--muted);
+  color:#7d837e;
 }
-.logos__track{display:flex;width:max-content;animation:logoslauf 34s linear infinite}
-.logos__row{display:flex;align-items:center;gap:clamp(40px,6vw,80px);padding-right:clamp(40px,6vw,80px)}
+.logos__track{display:flex;width:max-content;animation:logoslauf 40s linear infinite}
+.logos__row{display:flex;align-items:center;flex-shrink:0;gap:clamp(48px,6vw,88px);padding-right:clamp(48px,6vw,88px)}
 .logos__item{
   display:flex;align-items:center;justify-content:center;
-  height:40px;flex-shrink:0;
-  font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
-  color:#3f4440;white-space:nowrap;
-  /* Textmarken so schwer wie die Bildmarken, damit das Band nicht zerfaellt */
-  font-weight:700;
+  /* Feste Kastenhoehe mit Luft nach oben und unten: kein Logo stoesst an
+     eine Kante und wird angeschnitten. */
+  height:56px;flex-shrink:0;
 }
-/* Echte Markenlogos in Originalfarbe. Kein Graufilter: die Farbe ist der
-   Grund, warum sie ueberhaupt als Logos gelesen werden.
-   Die Seitenverhaeltnisse liegen zwischen 8,7:1 (NVIDIA) und 1:1
-   (Johanniter). Eine gemeinsame Hoehe wuerde das Band zerlegen, deshalb
-   bekommt jede Marke ihre Hoehe, die optisch gleich schwer wirkt. */
-.logos__item img{height:auto;width:auto;object-fit:contain;display:block}
-.logos__item--nvidia img{height:29px}
-.logos__item--dlr img{height:46px}
-.logos__item--tum img{height:37px}
-.logos__item--unternehmertum img{height:44px}
+.logos__item img{
+  height:auto;width:auto;max-width:none;object-fit:contain;display:block;
+  filter:brightness(0) invert(1);opacity:.56;
+  transition:opacity 260ms var(--ease-state);
+}
+.logos__item:hover img{opacity:.95}
+/* Die Seitenverhaeltnisse liegen zwischen 8,7:1 (NVIDIA) und 1:1
+   (Johanniter). Jede Marke bekommt die Hoehe, die optisch gleich schwer
+   wirkt. */
+.logos__item--nvidia img{height:27px}
+.logos__item--dlr img{height:44px}
+.logos__item--tum img{height:34px}
+.logos__item--unternehmertum img{height:42px}
 .logos__item--gymnasium img{height:36px}
 .logos__item--johanniter img{height:42px}
-.logos__item--lmu img{height:33px}
+.logos__item--lmu img{height:31px}
+/* Johanniter: weisses Kreuz auf rotem Kreis. Ein reiner Hell-Filter machte
+   daraus eine leere Scheibe; Graustufen plus Umkehrung halten das Kreuz
+   als dunkle Form in der hellen Scheibe. */
+.logos__item--johanniter img{filter:grayscale(1) invert(1) brightness(1.2)}
 
-/* Mobil ist weniger Platz: groessere Schrift, mehr Luft zwischen den Marken,
-   damit das Band nicht wie eine zusammengeschobene Reihe wirkt. */
 @media (max-width:700px){
-  /* Der Auslauf muss breiter sein als der Abstand zum ersten Logo, sonst
-     wirkt die Kante wie ein Schnitt. */
   .logos__fenster{
-    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 78px,#000 calc(100% - 78px),transparent 100%);
-            mask-image:linear-gradient(to right,transparent 0,#000 78px,#000 calc(100% - 78px),transparent 100%);
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%);
+            mask-image:linear-gradient(to right,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%);
   }
   .logos__row{gap:44px;padding-right:44px}
-  .logos__item{height:36px;font-size:13px;letter-spacing:.08em}
-  .logos__item--nvidia img{height:22px}
-  .logos__item--dlr img{height:34px}
-  .logos__item--tum img{height:28px}
-  .logos__item--unternehmertum img{height:34px}
+  .logos__item{height:44px}
+  .logos__item--nvidia img{height:20px}
+  .logos__item--dlr img{height:33px}
+  .logos__item--tum img{height:26px}
+  .logos__item--unternehmertum img{height:32px}
   .logos__item--gymnasium img{height:28px}
   .logos__item--johanniter img{height:31px}
-  .logos__item--lmu img{height:25px}
+  .logos__item--lmu img{height:24px}
   .logos__label{font-size:10px}
 }
 @keyframes logoslauf{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-25%,0,0)}
 }
 .logos:hover .logos__track{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
-  .logos__track{animation:none}
+  .logos__track{animation:none;width:auto;justify-content:center;flex-wrap:wrap}
+  .logos__row{flex-wrap:wrap;justify-content:center;row-gap:20px;padding:0 var(--pad)}
   .logos__row[aria-hidden="true"]{display:none}
 }
 
@@ -217,63 +227,3 @@
 @media (prefers-reduced-motion:reduce){
   .step,.step__dot,.step__wort,.step__fill{transition:none}
 }
-
-/* ---- 5 · Platzhalter ----------------------------------------------------- */
-.platz{
-  padding:clamp(64px,11vh,120px) 0;
-  border-bottom:1px solid var(--line);
-}
-.platz--night{background:var(--night);border-bottom-color:#24282c}
-.platz--night .platz__label,.platz--night .platz__t{color:#f4f4ee}
-.platz--night .platz__d{color:#9aa09a}
-.platz__box{
-  border:1px dashed var(--line-strong);
-  padding:clamp(28px,5vw,52px);
-  display:grid;gap:var(--s3);
-  max-width:78ch;
-}
-.platz--night .platz__box{border-color:#3a403c}
-.platz__label{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--muted);margin:0;
-}
-.platz__t{
-  margin:0;font-size:clamp(1.35rem,2.6vw,2rem);font-weight:600;letter-spacing:-.02em;color:var(--ink);
-}
-.platz__d{margin:0;color:var(--muted);max-width:56ch;line-height:1.6}
-
-/* ---- 6 · Diagramm-Einbettung --------------------------------------------- */
-.diagramm{
-  padding:clamp(48px,8vh,88px) 0 clamp(64px,10vh,110px);
-  background:var(--night);
-}
-.diagramm__kopf{max-width:var(--maxw);margin:0 auto clamp(24px,4vh,40px);padding:0 var(--pad)}
-.diagramm__label{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:#8b918b;margin:0 0 12px;
-}
-.diagramm__t{
-  margin:0;color:#f4f4ee;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;letter-spacing:-.025em;
-  max-width:24ch;
-}
-.diagramm__d{margin:14px 0 0;color:#9aa09a;max-width:56ch;line-height:1.6}
-.diagramm__rahmen{
-  max-width:calc(var(--maxw) + 2 * var(--pad));
-  margin:0 auto;padding:0 var(--pad);
-}
-.diagramm__rahmen iframe{
-  display:block;width:100%;border:1px solid #2b3035;
-  background:var(--night-2);
-  /* Hoehe wird per JS an den Inhalt angepasst; das ist der Startwert */
-  height:520px;
-}
-@media (max-width:900px){ .diagramm__rahmen iframe{height:640px} }
-
-/* Kapitelnummern in Diagramm und Platzhaltern: gleiche Form wie in den
-   uebrigen Abschnitten, damit die Zaehlung 01 bis 07 durchlaeuft. */
-.diagramm__num,.platz__num{
-  display:inline-block;margin-right:.6em;
-  font-family:var(--mono);font-weight:700;letter-spacing:.04em;
-}
-.diagramm__num{color:#7c8598}
-.platz__num{color:#1e4fd8}
