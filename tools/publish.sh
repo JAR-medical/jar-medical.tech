@@ -1,50 +1,59 @@
 #!/usr/bin/env bash
-# Veroeffentlicht die J.A.R.-Landingpage auf dem bestehenden Server unter :8081.
+# Veroeffentlicht die J.A.R.-Website auf diesem Server unter :8081.
 #
-# Quelle ist der Repo-Klon /root/sites/jar-medical.tech (Branch website). Das
-# ist die lokale Website: was hier liegt, geht raus. /root/sites/jar-konzept ist
-# nur noch der Arbeitsordner, in dem entworfen wird; er wird nicht mehr
-# ausgeliefert, damit es keine zwei Wahrheiten gibt.
+# Quelle ist der Repo-Klon /root/sites/jar-medical.tech (was hier liegt, geht
+# raus). Ziel ist /root/sites/jar-medical.tech-publish, der Caddy-Root fuer
+# :8081 und :8082. Kein git push, kein GitHub-Pages-Deploy.
 #
-# Die alten Unterseiten, Sonderordner und die 404 bleiben unangetastet - sie
-# liegen bereits im Publish-Verzeichnis und werden nicht ueberschrieben.
-# Kein git push, kein GitHub-Pages-Deploy.
+# Gespiegelt wird die ganze Website, nicht nur die Startseite: seit dem Umbau
+# gibt es neue Seiten (lagebild.html, sprachmodell.html) und neue Ordner
+# (assets/video/ablauf/, assets/img/system/), die sonst fehlen wuerden.
+#
+# OHNE --delete. Im Publish-Verzeichnis liegen Dateien, die es im Repo nicht
+# (mehr) gibt; die koennen von Unterseiten noch gebraucht werden, und ein
+# Loeschen waere nicht rueckgaengig zu machen. Was dazukommt oder sich
+# aendert, wird ueberschrieben - was nur dort liegt, bleibt liegen.
 set -euo pipefail
 
 SRC=/root/sites/jar-medical.tech
 PUB=/root/sites/jar-medical.tech-publish
 
-# 1) Startseite und ihre Assets in das Publish-Verzeichnis spiegeln
-cp "$SRC/index.html" "$PUB/index.html"
-mkdir -p "$PUB/assets/fonts" "$PUB/assets/img" "$PUB/assets/video" "$PUB/assets/logos"
+# 1) Website spiegeln, ohne Werkzeug und ohne Git
+rsync -a \
+  --exclude='.git/' --exclude='node_modules/' --exclude='.github/' \
+  --exclude='tests/' --exclude='test-results/' --exclude='playwright-report/' \
+  --exclude='*.mjs' --exclude='package.json' --exclude='package-lock.json' \
+  --exclude='.DS_Store' --exclude='*.zip' \
+  "$SRC"/ "$PUB"/
 
-for f in site.css drum.css mittel.css mittel.js diagramm.html; do
-  [ -e "$SRC/assets/$f" ] && cp "$SRC/assets/$f" "$PUB/assets/$f"
-done
-
-cp "$SRC"/assets/logos/* "$PUB/assets/logos/"
-cp "$SRC"/assets/fonts/*.woff2 "$PUB/assets/fonts/"
-cp "$SRC"/assets/img/*.webp "$PUB"/assets/img/ 2>/dev/null || true
-cp "$SRC"/assets/img/*.jpg  "$PUB"/assets/img/ 2>/dev/null || true
-cp "$SRC"/assets/video/*    "$PUB"/assets/video/
-
-# 2) Vollstaendigkeit pruefen: jede referenzierte Datei muss existieren
+# 2) Vollstaendigkeit: jede lokal referenzierte Datei der Startseite und der
+#    neuen Unterseiten muss im Publish-Verzeichnis liegen.
 missing=0
-while read -r u; do
-  [ -e "$PUB/$u" ] || { echo "FEHLT: $u"; missing=$((missing+1)); }
-done < <(grep -oE 'assets/[A-Za-z0-9._/-]+' "$PUB/index.html" | sort -u)
-[ "$missing" -eq 0 ] || { echo "Abbruch: $missing fehlende Assets"; exit 1; }
+for page in index.html lagebild.html sprachmodell.html; do
+  [ -e "$PUB/$page" ] || { echo "FEHLT: $page"; missing=$((missing+1)); continue; }
+  while read -r u; do
+    case "$u" in http*|"#"*|mailto:*|tel:*|data:*) continue ;; esac
+    u="${u%%\?*}"; u="${u%%#*}"
+    [ -z "$u" ] && continue
+    [ -e "$PUB/${u#/}" ] || { echo "FEHLT ($page): $u"; missing=$((missing+1)); }
+  done < <(grep -oE '(src|href|poster|data-hd|data-sd)="[^"]+"' "$PUB/$page" \
+           | sed -E 's/^[a-z-]+="//; s/"$//' | sort -u)
+done
+[ "$missing" -eq 0 ] || { echo "Abbruch: $missing fehlende Verweise"; exit 1; }
 
 # 3) Dienst neu starten. Reload scheitert, weil in der Caddyfile `admin off` steht.
 systemctl restart caddy-jar-medical.service
 sleep 3
 systemctl is-active --quiet caddy-jar-medical.service || { echo "Dienst nicht aktiv"; exit 1; }
 
-# 4) Kurzpruefung
-for p in / /presse.html /impressum.html /assets/video/hero-1440.mp4 \
-         /assets/logos/unternehmertum.svg /assets/logos/gymnasium-neubiberg.svg; do
-  code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8081$p")
-  printf '%-42s %s\n' "$p" "$code"
-  [ "$code" = "200" ] || echo "  WARNUNG: erwartet 200"
+# 4) Kurzpruefung ueber beide Ports
+for port in 8081 8082; do
+  for p in / /lagebild.html /sprachmodell.html /presse.html \
+           /assets/video/hero-1440.mp4 /assets/video/ablauf/1-sprechen-1920.mp4 \
+           /assets/logos/unternehmertum.svg; do
+    code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port$p")
+    printf '%-6s %-44s %s\n' ":$port" "$p" "$code"
+    [ "$code" = "200" ] || echo "  WARNUNG: erwartet 200"
+  done
 done
-echo "veroeffentlicht auf :8081"
+echo "veroeffentlicht auf :8081 und :8082"
