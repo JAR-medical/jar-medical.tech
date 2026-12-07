@@ -120,6 +120,12 @@
   font-size:var(--t-h2s);font-weight:600;letter-spacing:-.02em;
   margin:0;flex:1 1 100%;
 }
+/* Punktfeld aus dem Logo: steht rechts neben der Ueberschrift, nur auf breiten Schirmen. */
+.toc__feld{display:none}
+@media (min-width:900px){
+  .toc__head{position:relative;padding-right:136px}
+  .toc__feld{display:block;position:absolute;right:0;bottom:0;width:96px;height:96px}
+}
 .toc__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .toc__item{border-bottom:1px solid var(--line)}
 .toc__link{
