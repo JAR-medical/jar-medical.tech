@@ -541,8 +541,18 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .kopf__brand{display:flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none}
 /* Logo aus dem Markenpaket (03 Medien/Logo): hell ueber dem Film, dunkel auf
    Papier, sobald die Leiste gescrollt oder das Menue offen ist. */
-.kopf__logo{display:block;height:44px;width:auto}
-.kopf__logo--hell{filter:drop-shadow(0 1px 2px rgba(14,16,19,.55))}
+.kopf__brand{position:relative}
+.kopf__logo{display:block;position:relative;height:36px;width:auto}
+/* Ueber dem Film: helle Fassung plus ein weicher dunkler Hof, damit Punkte
+   und Schrift auch vor hellem Himmel oder Warnweste lesbar bleiben. */
+.kopf__brand::before{
+  content:"";position:absolute;inset:-18px -34px -18px -26px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(14,16,19,.62),rgba(14,16,19,.38) 55%,rgba(14,16,19,0));
+  transition:opacity 200ms var(--ease-state);
+}
+.kopf.is-scrolled .kopf__brand::before,
+.kopf.is-open .kopf__brand::before{opacity:0}
+.kopf__logo--hell{filter:drop-shadow(0 1px 1.5px rgba(14,16,19,.8))}
 .kopf__logo--dunkel,
 .kopf.is-scrolled .kopf__logo--hell,
 .kopf.is-open .kopf__logo--hell{display:none}
@@ -684,7 +694,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .kopf.is-open .kopf__burger{box-shadow:inset 0 0 0 1px var(--line-strong)}
 }
 @media (max-width:760px){
-  .kopf__logo{height:38px}
+  .kopf__logo{height:32px}
 }
 
 /* ==========================================================================
