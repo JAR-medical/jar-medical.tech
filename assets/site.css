@@ -421,9 +421,20 @@ section[id],main[id],[id="team"]{scroll-margin-top:88px}
    10 — FUSS
    ========================================================================== */
 .fuss{background:var(--night-2);color:var(--hell-2);padding:var(--s5) 0 var(--s4);border-top:1px solid #2b3035}
+/* Hintergrund im Thema der Bildmarke: das Punktfeld fuellt den freien Raum unter dem Claim,
+   links kraeftig, nach rechts ausgeblendet. Rein dekorativ, erst ab 760 px (zweispaltiger Fuss). */
+@media (min-width:760px){
+  .fuss__grid>div:first-child{display:flex;flex-direction:column}
+  .fuss__grid>div:first-child::after{
+    content:"";flex:1 1 auto;min-height:120px;margin-top:28px;pointer-events:none;
+    background:url(logo/punktfeld-dark.svg) right center/auto 400px no-repeat;transform:scaleX(-1);
+    /* das Feld wird hier beschnitten: zu allen Raendern weich auslaufen lassen */
+    -webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);
+            mask-image:radial-gradient(closest-side,#000 40%,transparent);
+  }
+}
 .fuss__grid{display:grid;gap:var(--s4);grid-template-columns:1fr}
 @media (min-width:760px){.fuss__grid{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr);gap:var(--s4)}}
-.fuss__mark{display:block;width:56px;height:56px;margin-bottom:20px}
 .fuss__claim{font-size:var(--t-h2s);letter-spacing:-.025em;color:var(--paper);max-width:20ch;line-height:1.15;font-weight:600}
 .fuss h4{font-family:var(--mono);font-size:var(--t-mini);font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--hell-3);margin-bottom:10px}
 .fuss ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:var(--t-klein)}

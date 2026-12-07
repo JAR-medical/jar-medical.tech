@@ -120,11 +120,15 @@
   font-size:var(--t-h2s);font-weight:600;letter-spacing:-.02em;
   margin:0;flex:1 1 100%;
 }
-/* Punktfeld aus dem Logo: steht rechts neben der Ueberschrift, nur auf breiten Schirmen. */
-.toc__feld{display:none}
-@media (min-width:900px){
-  .toc__head{position:relative;padding-right:136px}
-  .toc__feld{display:block;position:absolute;right:0;bottom:0;width:96px;height:96px}
+/* Hintergrund im Thema der Bildmarke: das Wellen-Punktfeld, rechts kraeftig, nach links ausgeblendet.
+   Rein dekorativ (Pseudo-Element), erst ab 1200 px: darunter laeuft es in die Beschreibungen der Kapitel. */
+@media (min-width:1200px){
+  .toc{position:relative;overflow:hidden}
+  .toc::before{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:min(42%,640px);pointer-events:none;
+    background:url(logo/punktfeld.svg) right center/auto min(80%,560px) no-repeat;
+  }
+  .toc>.wrap{position:relative}
 }
 .toc__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .toc__item{border-bottom:1px solid var(--line)}
