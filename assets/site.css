@@ -539,17 +539,15 @@ html:not(.js) .reveal{opacity:1;transform:none}
 
 /* ---- Marke ---- */
 .kopf__brand{display:flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none}
-.kopf__mark{display:block;line-height:0;color:var(--paper)}
-.kopf.is-scrolled .kopf__mark{color:var(--ink)}
-.kopf__mark svg{transition:transform 240ms var(--ease-surface);filter:drop-shadow(0 1px 2px rgba(14,16,19,.55))}
-.kopf.is-scrolled .kopf__mark svg{filter:none}
-.kopf__brand:hover .kopf__mark svg{transform:rotate(-4deg) scale(1.05)}
-.kopf__wordmark{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
-.kopf__name{font-size:var(--t-body);font-weight:600;letter-spacing:-.02em;color:var(--paper)}
-.kopf__tag{
-  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.16em;
-  text-transform:uppercase;color:var(--hell-2);
-}
+/* Logo aus dem Markenpaket (03 Medien/Logo): hell ueber dem Film, dunkel auf
+   Papier, sobald die Leiste gescrollt oder das Menue offen ist. */
+.kopf__logo{display:block;height:44px;width:auto}
+.kopf__logo--hell{filter:drop-shadow(0 1px 2px rgba(14,16,19,.55))}
+.kopf__logo--dunkel,
+.kopf.is-scrolled .kopf__logo--hell,
+.kopf.is-open .kopf__logo--hell{display:none}
+.kopf.is-scrolled .kopf__logo--dunkel,
+.kopf.is-open .kopf__logo--dunkel{display:block}
 
 /* ---- Links ---- */
 .kopf__links{display:flex;align-items:center;gap:2px;margin-inline:auto}
@@ -641,8 +639,6 @@ html:not(.js) .reveal{opacity:1;transform:none}
   -webkit-backdrop-filter:saturate(160%) blur(18px);
   backdrop-filter:saturate(160%) blur(18px);
 }
-.kopf.is-scrolled .kopf__name{color:var(--ink)}
-.kopf.is-scrolled .kopf__tag{color:var(--muted)}
 .kopf.is-scrolled .kopf__links a{color:var(--text-2)}
 .kopf.is-scrolled .kopf__links a:hover{color:var(--ink);background:var(--surface)}
 .kopf.is-scrolled .kopf__links a.is-here{color:var(--ink)}
@@ -684,14 +680,11 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .kopf__cta{display:none}
   /* Offen liegt das Menue auf hellem Grund: Leiste muss dann hell sein. */
   .kopf.is-open{background:rgba(250,251,249,.98);border-bottom-color:var(--line)}
-  .kopf.is-open .kopf__name{color:var(--ink)}
-  .kopf.is-open .kopf__tag{color:var(--muted)}
   .kopf.is-open .kopf__burger span{background:var(--ink)}
   .kopf.is-open .kopf__burger{box-shadow:inset 0 0 0 1px var(--line-strong)}
 }
 @media (max-width:760px){
-  .kopf__tag{display:none}
-  .kopf__wordmark{gap:0}
+  .kopf__logo{height:38px}
 }
 
 /* ==========================================================================
