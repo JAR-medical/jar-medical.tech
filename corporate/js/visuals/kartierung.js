@@ -33,7 +33,7 @@ function tokens(node) {
   const cs = getComputedStyle(node);
   const v = (n, f) => cs.getPropertyValue(n).trim() || f;
   return {
-    mint: v("--brand-mint", "#8ec7b8"), teal: v("--brand-teal", "#317f71"), accent: v("--accent", "#8ec7b8"),
+    mint: v("--brand-mint", "#2443e8"), teal: v("--brand-teal", "#2443e8"), accent: v("--accent", "#2443e8"),
     red: v("--sig-red", "#f0776e"), amber: v("--sig-amber", "#f2b84b"), green: v("--sig-green", "#6fd38f"),
     ink: v("--ink", "#ffffff"), soft: v("--ink-soft", "#b9c0d4"), faint: v("--ink-faint", "#8b93ac"),
     bg: v("--bg-deep", "#14132f"), raise: v("--bg-raise-2", "#25244a"),

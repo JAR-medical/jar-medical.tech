@@ -210,7 +210,8 @@ function mountWave(canvas, reduced) {
       ctx.beginPath();
       ctx.lineWidth = i === 0 ? 2 : 1.25;
       const alpha = Math.max(0.1, (i === 0 ? 0.75 : 0.3 - i * 0.1) + Math.sin(time + i * Math.PI) * 0.1);
-      ctx.strokeStyle = `rgba(142, 199, 184, ${alpha.toFixed(3)})`;
+      // Kobalt statt Mint: auf Papier traegt Mint die Linie nicht.
+      ctx.strokeStyle = `rgba(36, 67, 232, ${alpha.toFixed(3)})`;
       const f = 0.015 + i * 0.005;
       const amp = height * 0.1 + (0.5 + Math.sin(time * 1.5) * 0.5) * (height * 0.3) * (1 - i * 0.2);
       const phase = time * 2.5 + i * (Math.PI / 3);

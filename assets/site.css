@@ -309,7 +309,10 @@ section[id],main[id],[id="team"]{scroll-margin-top:88px}
 .wende__grid{
   display:grid;gap:var(--s5);grid-template-columns:1fr;align-items:end;
 }
-@media (min-width:900px){.wende__grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--s5)}}
+/* 1.15fr liess der Ueberschrift nur 508 px; sie brach dann nach jedem Wort
+   („Was gesagt / wird, wird / mitgeschrieben.“). Ab 1.3fr stehen zwei volle
+   Zeilen, das Bild bleibt breit genug. */
+@media (min-width:900px){.wende__grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:var(--s5)}}
 
 .wende__text{max-width:34ch}
 /* Der Uebergang sitzt auf derselben Flucht wie die Kapitelkoepfe:
