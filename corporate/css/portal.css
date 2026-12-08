@@ -210,9 +210,9 @@ strong { font-weight: 600; color: var(--ink); }
   --btn-line: var(--sig-red);
 }
 .btn-danger:hover {
-  --btn-bg: var(--sig-red);
-  --btn-fg: var(--brand-navy);
-  --btn-line: var(--sig-red);
+  --btn-bg: #b3261e;
+  --btn-fg: #f4f4ee;
+  --btn-line: #b3261e;
 }
 
 .langswitch { position: relative; }
@@ -379,21 +379,21 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
   color: var(--ink-soft);
 }
 
-/* Buttons: the portal's class names on the site's pill. */
+/* Buttons: die Portal-Klassennamen auf dem Raster-Knopf (assets/site.css .btn) */
 .btn { margin: 0; text-align: center; }
 .btn-primary {
-  --btn-bg: var(--brand-mint);
-  --btn-fg: var(--brand-navy);
-  --btn-line: transparent;
+  --btn-bg: #2443e8;
+  --btn-fg: #f4f4ee;
+  --btn-line: #2443e8;
 }
-.btn-primary:hover { --btn-bg: #a3d5c8; box-shadow: var(--glow-mint); }
+.btn-primary:hover { --btn-bg: #1a34bd; --btn-line: #1a34bd; }
 .btn-outline, .btn-secondary {
   --btn-bg: transparent;
   --btn-fg: var(--ink);
   --btn-line: var(--line-strong);
 }
-.btn-outline:hover, .btn-secondary:hover { --btn-line: var(--brand-mint); background: rgba(255, 255, 255, 0.06); }
-.btn-small { padding: 0.55rem 1rem; font-size: 0.875rem; }
+.btn-outline:hover, .btn-secondary:hover { --btn-line: #0b0f0b; background: var(--bg-base); }
+.btn-small { padding: 0 14px; min-height: 34px; font-size: var(--t-micro); }
 .btn-block { display: flex; width: 100%; white-space: normal; margin-top: var(--sp-3); }
 .btn[disabled], .btn[aria-busy="true"] { opacity: 0.55; cursor: wait; transform: none; box-shadow: inset 0 0 0 1px var(--btn-line); }
 .button-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
@@ -743,7 +743,7 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
   border: 0;
   border-radius: 0;
   background: #fff;
-  box-shadow: inset 0 0 0 1px #8d8f88;
+  box-shadow: inset 0 0 0 1px #7d7f78;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--t-body);
@@ -776,7 +776,7 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
   margin: 0 auto;
   padding: var(--pad-x);
   background: var(--paper);
-  border: 1px solid #8d8f88;
+  border: 1px solid #7d7f78;
   box-shadow: none;
 }
 #signin, .anchor { scroll-margin-top: calc(var(--nav-h) + var(--sp-5)); }
@@ -785,8 +785,10 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
 .auth-card h2 { margin: var(--sp-6) 0 var(--sp-5); font-size: var(--t-h2s); font-weight: 600; letter-spacing: -0.02em; line-height: 1.06; }
 .auth-tabs { display: flex; flex-wrap: wrap; gap: 0; padding: 0; border-radius: 0; box-shadow: inset 0 0 0 1px var(--line); }
 .auth-tab {
-  flex: 1 1 auto;
-  padding: 11px var(--sp-3);
+  /* Gleiche Breite fuer alle drei Reiter: sonst sitzt die Beschriftung im
+     laengsten Reiter nicht mittig. */
+  flex: 1 1 0;
+  padding: 11px 6px;
   border-radius: 0;
   font-family: var(--font-mono);
   font-size: var(--t-micro);
@@ -868,22 +870,22 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
 .data-table { width: 100%; border-collapse: collapse; font-size: var(--t-small); }
 .data-table th, .data-table td { padding: var(--sp-3) var(--sp-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .data-table th {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-size: var(--t-micro);
+  font-weight: 400;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink-faint);
   white-space: nowrap;
   background: var(--bg-base);
 }
 .data-table tbody tr:last-child td { border-bottom: 0; }
-.data-table tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
-.data-table .btn-small { margin-top: var(--sp-2); padding: 0.4rem 0.85rem; font-size: 0.8rem; }
+.data-table tbody tr:hover td { background: #ecece6; }
+.data-table .btn-small { margin-top: var(--sp-2); padding: 0 14px; min-height: 34px; font-size: var(--t-micro); }
 .data-table .button-row .btn-small { margin-top: 0; }
 .data-table .break { overflow-wrap: anywhere; min-width: 140px; }
 .data-table .message-cell { min-width: 180px; max-width: 320px; white-space: pre-wrap; color: var(--ink-soft); }
 .cell-status { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1); min-width: 140px; }
-.cell-sub { font-size: 0.7rem; letter-spacing: 0.04em; color: var(--ink-faint); }
+.cell-sub { font-size: var(--t-micro); letter-spacing: .04em; color: var(--ink-faint); }
 
 .stat-tiles {
   display: grid;
@@ -1069,7 +1071,7 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
   .foot__top { grid-template-columns: 1fr; }
   .nav__inner { gap: var(--sp-3); }
   .nav__tag { display: none; }
-  .nav__cta { padding: 0.5rem 0.9rem; }
+  .nav__cta { padding: 0 12px; }
   .hero__actions .btn { flex: 1 1 100%; }
   .auth-tab { flex-basis: 100%; }
   .lesson-pager .btn { flex: 1 1 100%; }
