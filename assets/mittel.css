@@ -46,7 +46,7 @@
   font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.16em;text-transform:uppercase;
   color:var(--hell-3);
 }
-.logos__track{display:flex;width:max-content;animation:logoslauf 40s linear infinite}
+.logos__track{display:flex;width:max-content;animation:logoslauf 68s linear infinite}
 .logos__row{display:flex;align-items:center;flex-shrink:0;gap:clamp(48px,6vw,88px);padding-right:clamp(48px,6vw,88px)}
 .logos__item{
   display:flex;align-items:center;justify-content:center;
@@ -61,7 +61,8 @@
 }
 .logos__item:hover img{opacity:.95}
 /* Die Seitenverhaeltnisse liegen zwischen 8,7:1 (NVIDIA) und 1:1
-   (Johanniter). Jede Marke bekommt die Hoehe, die optisch gleich schwer
+   (Johanniter). Zwoelf Marken: die Laufzeit ist so gewaehlt, dass die Leiste
+   etwa so schnell wandert wie zuvor mit sieben. Jede Marke bekommt die Hoehe, die optisch gleich schwer
    wirkt. */
 .logos__item--nvidia img{height:27px}
 .logos__item--dlr img{height:44px}
@@ -70,10 +71,18 @@
 .logos__item--gymnasium img{height:36px}
 .logos__item--johanniter img{height:42px}
 .logos__item--lmu img{height:31px}
+.logos__item--bwki img{height:46px}
+.logos__item--jufo img{height:29px}
+.logos__item--unibw img{height:30px}
+.logos__item--brk img{height:34px}
+.logos__item--drk img{height:37px}
 /* Johanniter: weisses Kreuz auf rotem Kreis. Ein reiner Hell-Filter machte
    daraus eine leere Scheibe; Graustufen plus Umkehrung halten das Kreuz
    als dunkle Form in der hellen Scheibe. */
 .logos__item--johanniter img{filter:grayscale(1) invert(1) brightness(1.2)}
+/* Jugend forscht: weisser Stern im roten Kreis, gleiche Behandlung wie bei den
+   Johannitern, sonst wird der Kreis zur leeren Scheibe. */
+.logos__item--jufo img{filter:grayscale(1) invert(1) brightness(1.2)}
 
 @media (max-width:700px){
   .logos__fenster{
@@ -89,6 +98,11 @@
   .logos__item--gymnasium img{height:28px}
   .logos__item--johanniter img{height:31px}
   .logos__item--lmu img{height:24px}
+  .logos__item--bwki img{height:35px}
+  .logos__item--jufo img{height:22px}
+  .logos__item--unibw img{height:23px}
+  .logos__item--brk img{height:26px}
+  .logos__item--drk img{height:28px}
   .logos__label{font-size:var(--t-mini)}
 }
 @keyframes logoslauf{

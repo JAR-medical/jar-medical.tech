@@ -285,22 +285,38 @@ section[id],main[id],[id="team"]{scroll-margin-top:88px}
 .befund__item b{font-family:var(--mono);font-weight:400;font-size:var(--t-mini);color:var(--akzent);letter-spacing:.06em}
 .befund__item p{margin:0;color:var(--hell-2);max-width:46ch}
 
-.befund__figure{margin:0;position:relative}
-.befund__figure img{width:100%;border:1px solid #2b3035}
-.befund__figure figcaption{
+.befund__karte figcaption{
   font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.06em;color:var(--hell-3);
   padding-top:10px;border-top:1px solid #2b3035;margin-top:-1px;
 }
 
-/* Befundblatt: gezeichnete SVG-Grafik */
-.befund__sheet{border:1px solid #2b3035;background:var(--night-2);padding:20px}
-/* Auf kleinen Schirmen wird die Zeichnung beschnitten statt geschrumpft,
-   damit die Beschriftung lesbar bleibt. */
-.befund__sheet{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.befund__sheet svg{width:100%;min-width:300px;height:auto}
-.befund__sheet .s-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;fill:var(--hell-3)}
-.befund__sheet .s-txt{font-family:var(--mono);font-size:12px;fill:var(--hell-2)}
-.befund__sheet .s-gap{fill:var(--akzent)}
+/* Patientenanhaengekarte: Papier und Tinte wie auf einer echten Karte; Blau
+   markiert, was am Patienten gesagt, aber nicht notiert wurde. */
+.befund__karte{margin:0;max-width:440px;justify-self:center;width:100%}
+.befund__karte svg{display:block;width:100%;height:auto}
+.befund__karte .pak-papier{fill:#efece2}
+.befund__karte .pak-band{fill:none;stroke:#8d8a80;stroke-width:2;stroke-linecap:round}
+.befund__karte .pak-oese{fill:var(--night);stroke:#a7adb3;stroke-width:4}
+.befund__karte .pak-titel{font-family:var(--font);font-weight:600;font-size:17px;fill:#1d2125}
+.befund__karte .pak-klein,.befund__karte .pak-feld{font-family:var(--font);font-size:11px;fill:#6b6f68}
+.befund__karte .pak-nr{font-family:var(--mono);font-size:12px;fill:#1d2125}
+.befund__karte .pak-code{fill:#1d2125}
+.befund__karte .pak-linie{stroke:#cfcabc;stroke-width:1}
+.befund__karte .pak-hand{font-family:"Bradley Hand","Segoe Print","Ink Free",cursive;font-size:24px;font-weight:700;fill:#1d2125}
+.befund__karte .pak-kreis{fill:none;stroke:#1d2125;stroke-width:2.6;stroke-linecap:round}
+.befund__karte .pak-luecke{fill:none;stroke:#2443e8;stroke-dasharray:3 3}
+.befund__karte .pak-gesagt{font-family:var(--font);font-style:italic;font-size:13.5px;fill:#2443e8}
+.befund__karte .pak-perfo{stroke:#efece2;stroke-width:2;stroke-dasharray:4 4}
+.befund__karte .pak-sk1{fill:#d23a3a}.befund__karte .pak-sk2{fill:#f1c232}
+.befund__karte .pak-sk3{fill:#2f9a5a}.befund__karte .pak-sk4{fill:#2f68c8}
+.befund__karte .pak-sk-t{font-family:var(--font);font-weight:600;font-size:14px;fill:#fff}
+.befund__karte .pak-sk2-t{fill:#1d2125}
+.befund__legende{list-style:none;margin:var(--s3) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:var(--t-mini);color:var(--hell-2)}
+.befund__legende li{display:flex;align-items:center;gap:8px}
+.befund__probe{display:inline-block;padding:1px 8px;border-radius:3px;background:#efece2;color:#1d2125;line-height:1.5}
+.befund__probe--hand{font-family:"Bradley Hand","Segoe Print","Ink Free",cursive;font-weight:700}
+.befund__probe--gesagt{color:#2443e8;font-style:italic;outline:1px dashed #2443e8;outline-offset:-3px}
+
 
 /* ==========================================================================
    02 — WENDE
