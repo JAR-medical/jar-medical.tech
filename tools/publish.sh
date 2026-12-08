@@ -29,7 +29,9 @@ rsync -a \
 # 2) Vollstaendigkeit: jede lokal referenzierte Datei der Startseite und der
 #    neuen Unterseiten muss im Publish-Verzeichnis liegen.
 missing=0
-for page in index.html lagebild.html sprachmodell.html; do
+for page in index.html lagebild.html sprachmodell.html team.html \
+            katastrophenschutz.html rettungsdienst.html krankenhaus.html \
+            pflegedienst.html mitmachen.html; do
   [ -e "$PUB/$page" ] || { echo "FEHLT: $page"; missing=$((missing+1)); continue; }
   while read -r u; do
     case "$u" in http*|"#"*|mailto:*|tel:*|data:*) continue ;; esac
@@ -48,7 +50,9 @@ systemctl is-active --quiet caddy-jar-medical.service || { echo "Dienst nicht ak
 
 # 4) Kurzpruefung ueber beide Ports
 for port in 8081 8082; do
-  for p in / /lagebild.html /sprachmodell.html /presse.html \
+  for p in / /lagebild.html /sprachmodell.html /presse.html /team.html \
+           /katastrophenschutz.html /rettungsdienst.html /krankenhaus.html \
+           /pflegedienst.html /mitmachen.html \
            /assets/video/hero-1440.mp4 /assets/video/ablauf/1-sprechen-1920.mp4 \
            /assets/logos/unternehmertum.svg; do
     code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port$p")
