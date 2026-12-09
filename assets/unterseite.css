@@ -21,10 +21,8 @@
 .kopf--fest .kopf__links a,
 .kopf--fest .kopf__cta,
 .kopf--fest .kopf__droptoggle{text-shadow:none}
-.kopf--fest .kopf__mark{color:var(--ink)}
-.kopf--fest .kopf__mark svg{filter:none}
-.kopf--fest .kopf__name{color:var(--ink)}
-.kopf--fest .kopf__tag{color:var(--muted)}
+.kopf--fest .kopf__logo--dunkel{display:block}
+.kopf--fest .kopf__brand::before{opacity:0}
 .kopf--fest .kopf__links a{color:var(--text-2)}
 .kopf--fest .kopf__links a:hover{color:var(--ink);background:var(--surface)}
 .kopf--fest .kopf__links a.is-here{color:var(--ink)}

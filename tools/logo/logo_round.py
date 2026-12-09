@@ -3,6 +3,8 @@ almost complete letter J (the tail of the hook fades back into the field).
 
   python logo_round.py sheet <out.html> <site-dir>     comparison sheet of variants
   python logo_round.py build <site-dir> <variant>      write assets/logo/jar-mark-rund*.svg + lockups
+  python logo_round.py standard <site-dir> <variant>   make the round mark the site's logo: overwrite jar-logo*.svg,
+                                                       jar-icon.svg and favicon.svg (the files every page links to)
 """
 import math
 import sys
@@ -161,8 +163,25 @@ def build(site, v):
         print(f"assets/logo/{name}: {len(svg) // 1024} KB")
 
 
+def standard(site, v):
+    site = Path(site)
+    Lg = site / "assets/logo"
+    files = {
+        "jar-logo.svg": lockup(site, v, "light"),
+        "jar-logo-dark.svg": lockup(site, v, "dark"),
+        "jar-logo-film.svg": lockup(site, v, "film"),
+        "jar-logo-mono.svg": lockup(site, v, "ink"),
+        "jar-icon.svg": mark(v, "dark", "#0E1013", .1),
+    }
+    for name, svg in files.items():
+        (Lg / name).write_text(svg)
+        print(f"assets/logo/{name}: {len(svg) // 1024} KB")
+    (site / "assets/favicon.svg").write_text(mark(v, "light", "#FFFFFF", .08))
+    print("assets/favicon.svg")
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "sheet":
-        sheet(sys.argv[2], sys.argv[3])
-    else:
-        build(sys.argv[2], sys.argv[3])
+    cmd = {"sheet": sheet, "build": build, "standard": standard}.get(sys.argv[1])
+    if cmd is None:
+        sys.exit(f"unknown command {sys.argv[1]!r}: use sheet, build or standard")
+    cmd(sys.argv[2], sys.argv[3])
