@@ -53,7 +53,8 @@ for port in 8081 8082; do
   for p in / /lagebild.html /sprachmodell.html /presse.html /team.html \
            /katastrophenschutz.html /rettungsdienst.html /krankenhaus.html \
            /pflegedienst.html /mitmachen.html \
-           /assets/video/hero-1280.mp4 /assets/video/hero-1920.mp4 /assets/video/ablauf/1-sprechen-1920.mp4 \
+           /assets/video/hero-portrait-1152.mp4 /assets/video/hero-3840.mp4 \
+           /assets/video/hero-1920-hq.mp4 /assets/video/ablauf/1-sprechen-1920.mp4 \
            /assets/logos/unternehmertum.svg; do
     code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$port$p")
     printf '%-6s %-44s %s\n' ":$port" "$p" "$code"
