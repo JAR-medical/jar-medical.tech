@@ -22,13 +22,12 @@ test('preview redirects retain query parameters and anchors', async ({ page, bas
   await expect(page.locator('main h1').first()).toBeVisible();
 });
 
-// Die Startseite ist seit dem 05.12.2026 deutsch-only und hat einen eigenen
-// Kopfbereich; Sprachumschalter und Burger-Menue der alten Seite gibt es dort
-// nicht mehr. Geprueft wird das Verhalten jetzt auf einer Seite, die beides
-// noch traegt - dieselbe Mechanik, nur ohne die neue Startseite zu belasten.
+// Die Startseite (seit 05.12.2026) und die Einsatzgebiets-Unterseiten (seit 08.12.2026, Clinical Grid) sind
+// deutsch-only und haben den neuen Kopfbereich ohne Sprachumschalter. Sprachumschalter und altes Burger-Menue
+// traegt noch das Impressum; dort wird die Mechanik geprueft, das neue Kopf-Menue auf einer Unterseite.
 test('mobile navigation and the public language switch work', async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${baseURL}/pflegedienst.html`);
+  await page.goto(`${baseURL}/impressum.html`);
   await expect(page.locator('main h1').first()).toBeVisible();
   await page.locator('.langswitch__btn').click();
   await page.locator('[data-lang="en"]').click();
@@ -42,6 +41,17 @@ test('mobile navigation and the public language switch work', async ({ page, bas
   await page.locator('#navLinks a[href="pflegedienst.html"]').click();
   await expect(page).toHaveURL(`${baseURL}/pflegedienst.html`);
   await expect(page.locator('main h1').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('the mobile menu of the new subpage header opens', async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${baseURL}/pflegedienst.html`);
+  await expect(page.locator('.kopf__logo').first()).toBeVisible();
+  const burger = page.locator('.kopf__burger');
+  await burger.click();
+  await expect(burger).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#kopfLinks a').first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
