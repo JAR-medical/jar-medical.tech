@@ -1,7 +1,17 @@
+/* Clinic-Grid-Fassung: Farben, Schrift und Form folgen assets/site.css.
+   Die Variablennamen sind geblieben, damit portal.css und die Portal-Skripte
+   unveraendert weiterlaufen. */
 /* Copied verbatim from the css/tokens.css block that every page of the main
    site inlines (see ../index.html). Keep in sync when the site's tokens change.
    Portal styles live in portal.css and consume only these variables. */
 /* css/tokens.css */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400;font-display:swap;src:url('../../assets/fonts/Archivo-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:500;font-display:swap;src:url('../../assets/fonts/Archivo-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:600;font-display:swap;src:url('../../assets/fonts/Archivo-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:swap;src:url('../../assets/fonts/Archivo-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../../assets/fonts/SpaceMono-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;src:url('../../assets/fonts/SpaceMono-700-normal.woff2') format('woff2')}
+
 /* ==========================================================================
    J.A.R. Medical — Design tokens
    The single source of truth for colour, type, spacing, motion and elevation.
@@ -14,74 +24,75 @@
      sage-slate washes. --brand-mint is the logo's own mint and stays a
      decorative fill; on paper it is far too pale for text, so anything that
      has to be *read* uses --accent instead. */
-  --brand-navy: #19183b;        /* deck ink — headings, inverted surfaces    */
-  --brand-mint: #8ec7b8;        /* logo mint — decorative fills only         */
-  --brand-teal: #317f71;        /* logo teal                                 */
-  --accent: #2c7a6b;            /* accent text/rules, readable on paper      */
-  --accent-quiet: #6f9a92;      /* de-emphasised accent                      */
+  --brand-navy: #0b0f0b;        /* Tinte — Titel, dunkle Flaechen             */
+  --brand-mint: #2443e8;        /* Kobalt: der eine Akzent                    */
+  --brand-teal: #2443e8;
+  --accent: #2443e8;            /* Akzent auf Papier                         */
+  --accent-quiet: #646661;      /* zurueckgenommener Akzent = Meta-Grau      */
 
   /* ---- Canvas & surfaces ---------------------------------------------- */
-  --bg-abyss: #fafbfb;          /* page ground                               */
-  --bg-deep: #eef2f2;           /* hero stage ground                         */
-  --bg-base: #f1f4f4;           /* tinted section band                       */
-  --bg-raise: #ffffff;          /* cards, panels                             */
-  --bg-raise-2: #f7f9f9;        /* hovered / stacked cards                   */
-  --bg-light: #ffffff;          /* surface for light-background imagery      */
-  --bg-light-2: #e7edef;
-  --bg-invert: #19183b;         /* the deck's navy card                      */
+  --bg-abyss: #f4f4ee;          /* Papier — der Grund                        */
+  --bg-deep: #ecece6;           /* eingesenkte Flaeche                       */
+  --bg-base: #ecece6;           /* getoente Bandflaeche                      */
+  --bg-raise: #ecece6;          /* Karten sind Flaechen, nicht Schwebeobjects */
+  --bg-raise-2: #e2e2dc;
+  --bg-light: #ffffff;
+  --bg-light-2: #ecece6;
+  --bg-invert: #0e1013;         /* Nachtflaeche (Fuss, dunkle Bloecke)       */
 
   /* wash colours behind the soft background blooms */
-  --wash-mint: #e2edeb;
-  --wash-slate: #d9dfe2;
-  --wash-sage: #9cb5b6;
+  --wash-mint: #ecece6;
+  --wash-slate: #ecece6;
+  --wash-sage: #d6d6d0;
 
-  --surface-glass: rgba(255, 255, 255, 0.62);
-  --surface-glass-strong: rgba(250, 251, 251, 0.85);
-  --surface-tint: rgba(142, 199, 184, 0.16);
+  --surface-glass: rgba(244, 244, 238, 0.92);
+  --surface-glass-strong: rgba(244, 244, 238, 0.97);
+  --surface-tint: rgba(36, 67, 232, 0.06);
 
   /* ---- Lines ----------------------------------------------------------- */
-  --line: rgba(25, 24, 59, 0.10);
-  --line-strong: rgba(25, 24, 59, 0.20);
-  --line-mint: rgba(49, 127, 113, 0.28);
-  --line-dark: rgba(25, 24, 59, 0.12);
+  --line: #d6d6d0;
+  --line-strong: #b9b9b2;
+  --line-mint: #2443e8;
+  --line-dark: #d6d6d0;
 
   /* ---- Ink ------------------------------------------------------------- */
-  --ink: #19183b;               /* primary text                              */
-  --ink-soft: #4a5169;          /* secondary text                            */
-  --ink-faint: #7c8598;         /* meta, captions, credits                   */
-  --ink-invert: #ffffff;        /* text on the navy card                     */
-  --ink-invert-soft: #b9c0d4;
-  --ink-dark: #19183b;          /* kept: "text on a light surface"           */
-  --ink-dark-soft: #4a5169;
+  --ink: #0b0f0b;               /* Titel                                     */
+  --ink-soft: #33382f;          /* Fliesstext                                */
+  --ink-faint: #646661;         /* Meta, Quellen, Bildunterschriften         */
+  --ink-invert: #f4f4ee;        /* Text auf Nachtflaeche                     */
+  --ink-invert-soft: #c9cbc6;
+  --ink-dark: #0b0f0b;
+  --ink-dark-soft: #33382f;
 
   /* ---- Signal (triage colours — darkened for contrast on paper) -------- */
-  --sig-red: #c8382f;
-  --sig-amber: #a86c10;
-  --sig-green: #1f7a55;
+  --sig-red: #b3261e;
+  --sig-amber: #8a5a00;
+  --sig-green: #1f6b45;
 
   /* ---- Gradients ------------------------------------------------------- */
-  --grad-accent: linear-gradient(135deg, var(--brand-teal) 0%, #3f8f80 55%, var(--accent) 100%);
-  --grad-text: linear-gradient(100deg, var(--ink) 0%, #2f4a5c 46%, var(--brand-teal) 100%);
-  --grad-stage: radial-gradient(120% 92% at 76% 18%, var(--wash-mint) 0%, #f3f6f6 44%, var(--bg-abyss) 100%);
-  --grad-veil: linear-gradient(180deg, rgba(250, 251, 251, 0) 0%, rgba(250, 251, 251, 0.86) 68%, var(--bg-abyss) 100%);
+  --grad-accent: none;
+  --grad-text: none;
+  --grad-stage: none;
+  --grad-veil: none;
   /* Legibility scrims for copy set over the full-bleed stage render. The
      render is a dark object, so on paper these lighten rather than darken. */
-  --grad-scrim-x: linear-gradient(90deg, rgba(250, 251, 251, 0.97) 0%, rgba(250, 251, 251, 0.95) 30%, rgba(250, 251, 251, 0.66) 44%, rgba(250, 251, 251, 0) 62%);
-  --grad-scrim-y: linear-gradient(180deg, rgba(250, 251, 251, 0) 20%, rgba(250, 251, 251, 0.66) 42%, rgba(250, 251, 251, 0.95) 62%);
+  --grad-scrim-x: none;
+  --grad-scrim-y: none;
 
   /* ---- The halo ---------------------------------------------------------
      The product is called Heiligenschein — German for halo — and it is a ring
      worn on the head. A thin ring is therefore the one recurring graphic mark
      on this site. These tokens keep every instance of it identical. */
-  --ring-line: rgba(49, 127, 113, 0.30);
-  --ring-line-quiet: rgba(25, 24, 59, 0.12);
-  --ring-line-invert: rgba(142, 199, 184, 0.42);
+  --ring-line: rgba(11, 15, 11, 0.12);
+  --ring-line-quiet: rgba(11, 15, 11, 0.08);
+  --ring-line-invert: rgba(244, 244, 238, 0.28);
   --ring-w: 1px;
 
   /* ---- Elevation ------------------------------------------------------- */
-  --glow-mint: 0 0 0 1px rgba(49, 127, 113, 0.22), 0 16px 40px -14px rgba(49, 127, 113, 0.35);
-  --shadow-card: 0 1px 2px rgba(25, 24, 59, 0.05), 0 12px 32px -18px rgba(25, 24, 59, 0.22);
-  --shadow-lift: 0 2px 4px rgba(25, 24, 59, 0.06), 0 26px 56px -24px rgba(25, 24, 59, 0.3);
+  --glow-mint: none;
+  /* Kein Schweben: Tiefe entsteht hier aus Haarlinien. */
+  --shadow-card: none;
+  --shadow-lift: none;
 
   /* ---- Type ------------------------------------------------------------ */
   /* Platform UI faces only — nothing is fetched from a third party, which is
@@ -89,42 +100,39 @@
      stack so a self-hosted or locally installed copy is picked up if present;
      to adopt them properly, drop woff2 files in assets/font/ and @font-face
      them here. Same idea for the mono stack. */
-  --font-sans: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont,
-               "Segoe UI Variable Display", "Segoe UI", Roboto,
-               "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "JetBrains Mono",
-               Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* Fluid scale — clamp(min, preferred, max) */
-  --t-display: clamp(2.75rem, 1.2rem + 6.6vw, 7rem);
-  --t-h1: clamp(2.25rem, 1.2rem + 4.4vw, 4.5rem);
-  --t-h2: clamp(1.85rem, 1.2rem + 2.6vw, 3.25rem);
-  --t-h3: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
-  --t-lead: clamp(1.05rem, 0.98rem + 0.5vw, 1.375rem);
-  --t-body: clamp(1rem, 0.97rem + 0.16vw, 1.0625rem);
-  --t-small: 0.9375rem;
-  --t-micro: 0.75rem;
+  --t-display: clamp(2.1rem, 4.5vw, 4rem);
+  --t-h1: clamp(2.6rem, 7.2vw, 5.4rem);
+  --t-h2: clamp(1.9rem, 4.2vw, 3.4rem);
+  --t-h3: clamp(1.15rem, 1.6vw, 1.4rem);
+  --t-lead: clamp(1.05rem, 1.6vw, 1.3rem);
+  --t-body: 17px;
+  --t-small: 15.5px;
+  --t-micro: 11px;
 
   --lh-tight: 1.02;
-  --lh-head: 1.1;
-  --lh-body: 1.62;
+  --lh-head: 1.06;
+  --lh-body: 1.55;
 
-  --track-display: -0.035em;
-  --track-head: -0.022em;
-  --track-eyebrow: 0.16em;
+  --track-display: -0.045em;
+  --track-head: -0.03em;
+  --track-eyebrow: 0.12em;
 
   /* ---- Space ----------------------------------------------------------- */
-  --sp-1: 0.25rem;
-  --sp-2: 0.5rem;
-  --sp-3: 0.75rem;
-  --sp-4: 1rem;
-  --sp-5: 1.5rem;
-  --sp-6: 2rem;
-  --sp-7: 3rem;
-  --sp-8: 4rem;
-  --sp-9: 6rem;
-  --sp-10: 8rem;
-  --section-y: clamp(4.5rem, 2rem + 8vw, 9rem);
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-5: 32px;
+  --sp-6: 48px;
+  --sp-7: 64px;
+  --sp-8: 96px;
+  --sp-9: 120px;
+  --sp-10: 160px;
+  --section-y: clamp(64px, 9vh, 112px);
 
   /* ---- Measure --------------------------------------------------------- */
   --wrap: 1180px;
@@ -132,11 +140,12 @@
   --wrap-text: 68ch;
 
   /* ---- Radius ---------------------------------------------------------- */
-  --r-sm: 8px;
-  --r-md: 14px;
-  --r-lg: 22px;
-  --r-xl: 32px;
-  --r-pill: 999px;
+  /* Keine Rundungen: das Clinical Grid ist rechteckig. */
+  --r-sm: 0;
+  --r-md: 0;
+  --r-lg: 0;
+  --r-xl: 0;
+  --r-pill: 0;
 
   /* ---- Motion ---------------------------------------------------------- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -170,51 +179,37 @@
    visible — in the deepest part of the page.
    -------------------------------------------------------------------------- */
 .theme-dark {
-  --bg-abyss: #19183b;          /* page ground — the deck's navy              */
-  --bg-deep: #14132f;
-  --bg-base: #121130;           /* tint band: sunk, not raised                */
-  --bg-raise: #23224f;          /* cards, panels                              */
-  --bg-raise-2: #2b2a5c;        /* hovered / stacked cards                    */
+  /* Frueher die Navy-Fassung. Das Portal steht jetzt auf demselben Papier wie
+     die Website; die Klasse bleibt, weil die Seiten sie im <body> tragen und
+     die Portal-Skripte Farben aus dem berechneten Stil lesen. */
+  --bg-abyss: #f4f4ee;
+  --bg-deep: #ecece6;
+  --bg-base: #ecece6;
+  --bg-raise: #ecece6;
+  --bg-raise-2: #e2e2dc;
 
-  --ink: #ffffff;
-  --ink-soft: #b9c0d4;
-  --ink-faint: #8b93ac;
+  --ink: #0b0f0b;
+  --ink-soft: #33382f;
+  --ink-faint: #646661;
 
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.26);
-  --line-mint: rgba(142, 199, 184, 0.34);
+  --line: #d6d6d0;
+  --line-strong: #b9b9b2;
+  --line-mint: #2443e8;
 
-  /* On paper --accent is a darkened teal because the logo's mint is far too
-     pale to read; on navy that reverses exactly, and mint is the one thing
-     that carries small text well. */
-  --accent: var(--brand-mint);
-  --accent-quiet: #7fa79c;
+  --accent: #2443e8;
+  --accent-quiet: #646661;
 
-  --surface-tint: rgba(142, 199, 184, 0.12);
-  --ring-line: var(--ring-line-invert);
-  --ring-line-quiet: rgba(255, 255, 255, 0.14);
+  --surface-tint: rgba(36, 67, 232, 0.06);
+  --ring-line: rgba(11, 15, 11, 0.12);
+  --ring-line-quiet: rgba(11, 15, 11, 0.08);
 
-  /* The triage colours above were darkened to carry on paper, which makes them
-     nearly unreadable on navy — --sig-green (#1f7a55) on the raised surface is
-     close to invisible. These are the same three hues opened back up. Amber and
-     green are lifted straight from what the page already draws on dark: the HUD
-     mock's own amber, and the green of the pulse behind its log dot.
+  --sig-red: #b3261e;
+  --sig-amber: #8a5a00;
+  --sig-green: #1f6b45;
 
-     Red is one step lighter than the HUD's #ef6a60. It has to be: the triage
-     discs set it on their own red-tinted wash rather than on the HUD's near
-     black, and there #ef6a60 measures 4.22:1 — just under AA. #f0776e is the
-     same hue at +0.03 lightness and measures 4.63:1. */
-  --sig-red: #f0776e;
-  --sig-amber: #f0b45c;
-  --sig-green: #5cc08f;
+  --shadow-card: none;
+  --shadow-lift: none;
 
-  /* Both shadows are tinted with the navy itself, which makes them invisible
-     on a navy ground. Depth here has to come from black. */
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32), 0 12px 32px -18px rgba(0, 0, 0, 0.75);
-  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.34), 0 26px 56px -24px rgba(0, 0, 0, 0.8);
-
-  /* The wrapper paints the ground itself so the run is continuous even where
-     a child does not paint its own background. */
   background: var(--bg-abyss);
   color: var(--ink);
 }
@@ -248,9 +243,7 @@ body {
 }
 
 h1, h2, h3, h4 {
-  /* The deck sets its headings in a heavy grotesk; 700 matches it far better
-     than the 600 the dark theme used. */
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--lh-head);
   letter-spacing: var(--track-head);
   text-wrap: balance;
@@ -311,10 +304,10 @@ ul, ol { list-style: none; padding: 0; }
 }
 .eyebrow::before {
   content: "";
-  width: 26px;
-  height: 1px;
+  width: 6px;
+  height: 6px;
   background: currentColor;
-  opacity: 0.6;
+  opacity: 1;
 }
 
 /* The product name, set as a name rather than as a word: uppercase, widely
@@ -355,43 +348,43 @@ ul, ol { list-style: none; padding: 0; }
   align-items: center;
   justify-content: center;
   gap: var(--sp-3);
-  padding: 0.875rem 1.5rem;
-  border-radius: var(--r-pill);
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 0;
   background: var(--btn-bg);
   color: var(--btn-fg);
   box-shadow: inset 0 0 0 1px var(--btn-line);
-  font-size: var(--t-small);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   white-space: nowrap;
   transition: transform var(--dur-fast) var(--ease-out),
               box-shadow var(--dur) var(--ease-out),
               background-color var(--dur) var(--ease-out),
               color var(--dur) var(--ease-out);
 }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(0); }
+.btn:hover { }
+.btn:active { }
 
 /* The deck's primary action is a solid navy block, not a mint one — mint is
    a decorative fill here and cannot carry white or navy label text at size. */
 .btn--primary {
-  --btn-bg: var(--brand-navy);
-  --btn-fg: var(--ink-invert);
-  --btn-line: transparent;
+  --btn-bg: #2443e8;
+  --btn-fg: #f4f4ee;
+  --btn-line: #2443e8;
 }
-.btn--primary:hover {
-  --btn-bg: #23224f;
-  box-shadow: 0 10px 28px -12px rgba(25, 24, 59, 0.5);
-}
+.btn--primary:hover { --btn-bg: #1a34bd; --btn-line: #1a34bd; }
 
 .btn--ghost {
   --btn-fg: var(--ink);
   --btn-line: var(--line-strong);
-  background: var(--bg-raise);
+  background: transparent;
 }
 .btn--ghost:hover {
-  --btn-line: var(--line-mint);
-  background: var(--surface-tint);
+  --btn-line: #0b0f0b;
+  background: var(--bg-raise);
 }
 
 /* On the navy card, the roles invert. */
@@ -413,12 +406,12 @@ ul, ol { list-style: none; padding: 0; }
    shouts louder than it — the roles have to swap with the ground. */
 .is-invert .btn--primary,
 .theme-dark .btn--primary {
-  --btn-bg: var(--brand-mint);
-  --btn-fg: var(--brand-navy);
-  --btn-line: transparent;
+  --btn-bg: #2443e8;
+  --btn-fg: #f4f4ee;
+  --btn-line: #2443e8;
 }
 .is-invert .btn--primary:hover,
-.theme-dark .btn--primary:hover { --btn-bg: #a3d5c8; box-shadow: var(--glow-mint); }
+.theme-dark .btn--primary:hover { --btn-bg: #1a34bd; --btn-line: #1a34bd; }
 
 /* .btn--ghost sets `background` directly, which no amount of re-pointing
    --btn-bg can undo — on the navy ground that painted a white pill with white
@@ -426,14 +419,14 @@ ul, ol { list-style: none; padding: 0; }
 .is-invert .btn--ghost,
 .theme-dark .btn--ghost {
   --btn-bg: transparent;
-  --btn-fg: var(--ink-invert);
-  --btn-line: rgba(255, 255, 255, 0.34);
+  --btn-fg: var(--ink);
+  --btn-line: var(--line-strong);
   background: transparent;
 }
 .is-invert .btn--ghost:hover,
 .theme-dark .btn--ghost:hover {
-  --btn-line: var(--brand-mint);
-  background: rgba(255, 255, 255, 0.08);
+  --btn-line: #0b0f0b;
+  background: var(--bg-raise);
 }
 
 .btn__arrow { transition: transform var(--dur) var(--ease-out); }
@@ -497,15 +490,9 @@ ul, ol { list-style: none; padding: 0; }
    to re-blend the entire screen on every repaint of the stage canvas, which is
    the one thing on the page that repaints continuously — so this composites
    with plain alpha instead. On a dark ground the difference is invisible. */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image: var(--grain-url);
-  background-size: 180px 180px;
-}
+/* Kein Filmkorn mehr: das Clinical Grid ist flach. Die Klasse bleibt, damit
+   das Markup in allen fuenf Seiten unveraendert weiterlaeuft. */
+.grain { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

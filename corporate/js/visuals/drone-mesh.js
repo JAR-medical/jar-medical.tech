@@ -56,11 +56,11 @@ const CSS = `
 .vd-kicker { font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--sp-1); }
 .vd-title { font-size: 1.15rem; font-weight: 600; color: var(--ink); margin: 0 0 var(--sp-1); line-height: 1.3; }
 .vd-sub { color: var(--ink-soft); font-size: var(--t-small); margin: 0 0 var(--sp-4); line-height: 1.5; }
-.vd-stage { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: var(--bg-deep); border: 1px solid var(--line); }
+.vd-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 0; overflow: hidden; background: var(--bg-deep); border: 1px solid var(--line-strong); }
 .vd-stage video, .vd-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .vd-stage video { object-fit: cover; }
-.vd-tag { position: absolute; left: 10px; top: 10px; z-index: 2; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--ink); background: rgba(12, 11, 31, 0.72); border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 4px 10px; max-width: calc(100% - 20px); }
-.vd-phase { position: absolute; left: 10px; bottom: 10px; z-index: 2; font-family: var(--font-mono); font-size: 12px; color: var(--ink); background: rgba(12, 11, 31, 0.78); border: 1px solid var(--line-strong); border-radius: var(--r-md); padding: 6px 10px; max-width: calc(100% - 20px); line-height: 1.4; }
+.vd-tag { position: absolute; left: 0; top: 0; z-index: 2; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--ink); background: var(--paper); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); border-radius: 0; padding: 5px 10px; max-width: calc(100% - 20px); }
+.vd-phase { position: absolute; left: 0; bottom: 0; z-index: 2; font-family: var(--font-mono); font-size: 11px; color: var(--ink); background: var(--paper); border-right: 1px solid var(--line-strong); border-top: 1px solid var(--line-strong); border-radius: 0; padding: 6px 10px; max-width: calc(100% - 20px); line-height: 1.4; }
 .vd-missing { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; padding: var(--sp-5); color: var(--ink-soft); font-size: var(--t-small); background: var(--bg-deep); }
 .vd-bar { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
 .vd-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-3); }

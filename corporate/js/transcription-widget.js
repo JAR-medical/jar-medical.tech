@@ -8,7 +8,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const TARGET_RATE = 16000;
 
 const SPEAKER_COLORS = [
-  "#8ec7b8", // --brand-mint (Speaker 1)
+  "#2443e8", // Kobalt (Speaker 1)
   "#f0b45c", // --sig-amber  (Speaker 2)
   "#7aa8f8", // Sky blue     (Speaker 3)
   "#f0776e", // --sig-red    (Speaker 4)

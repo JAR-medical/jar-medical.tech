@@ -1179,7 +1179,7 @@ function renderRecorder(block, lang) {
     const { w, h } = cv.size();
     const ctx = cv.ctx;
     ctx.clearRect(0, 0, w, h);
-    const accent = cssVar(root, "--accent", "#8ec7b8");
+    const accent = cssVar(root, "--accent", "#2443e8");
     const faint = cssVar(root, "--line-strong", "rgba(127,127,127,0.3)");
     const red = cssVar(root, "--sig-red", "#f0776e");
     const ink = cssVar(root, "--ink", "#fff");

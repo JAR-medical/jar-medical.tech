@@ -33,7 +33,7 @@ function tokens(node) {
   const cs = getComputedStyle(node);
   const v = (n, f) => cs.getPropertyValue(n).trim() || f;
   return {
-    mint: v("--brand-mint", "#8ec7b8"), teal: v("--brand-teal", "#317f71"), accent: v("--accent", "#8ec7b8"),
+    mint: v("--brand-mint", "#2443e8"), teal: v("--brand-teal", "#2443e8"), accent: v("--accent", "#2443e8"),
     red: v("--sig-red", "#f0776e"), amber: v("--sig-amber", "#f2b84b"), green: v("--sig-green", "#6fd38f"),
     ink: v("--ink", "#ffffff"), soft: v("--ink-soft", "#b9c0d4"), faint: v("--ink-faint", "#8b93ac"),
     bg: v("--bg-deep", "#14132f"), raise: v("--bg-raise-2", "#25244a"),
@@ -107,16 +107,16 @@ const houseBase = ([x, z, w, d]) => Math.max(height(x, z), height(x + w, z), hei
 const HOUSE_ORDER = HOUSES.map((h, i) => i).sort((a, b) => (HOUSES[a][0] + HOUSES[a][1]) - (HOUSES[b][0] + HOUSES[b][1]));
 
 const CSS = `
-.vk-card { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-raise); padding: var(--sp-5); margin: var(--sp-5) 0; }
+.vk-card { border: 1px solid var(--line); border-radius: 0; background: var(--bg-base); padding: var(--sp-5); margin: var(--sp-5) 0; }
 .vk-kicker { font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--sp-1); }
 .vk-title { font-size: 1.15rem; font-weight: 600; color: var(--ink); margin: 0 0 var(--sp-1); line-height: 1.3; }
 .vk-sub { color: var(--ink-soft); font-size: var(--t-small); margin: 0 0 var(--sp-4); line-height: 1.5; }
-.vk-stage { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-md); overflow: hidden; background: var(--bg-deep); border: 1px solid var(--line); }
+.vk-stage { position: relative; aspect-ratio: 16 / 10; border-radius: 0; overflow: hidden; background: var(--bg-deep); border: 1px solid var(--line-strong); }
 .vk-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.vk-cap { position: absolute; left: 10px; top: 10px; z-index: 2; font-family: var(--font-mono); font-size: 12px; color: var(--ink); background: rgba(12, 11, 31, 0.78); border: 1px solid var(--line-strong); border-radius: var(--r-md); padding: 6px 10px; max-width: calc(100% - 20px); line-height: 1.4; }
+.vk-cap { position: absolute; left: 0; top: 0; z-index: 2; font-family: var(--font-mono); font-size: 11px; color: var(--ink); background: var(--paper); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); border-radius: 0; padding: 6px 10px; max-width: calc(100% - 20px); line-height: 1.4; }
 .vk-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: var(--sp-3); }
 .vk-tabs.is-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.vk-tab { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; font-size: 12px; line-height: 1.35; color: var(--ink-faint); background: transparent; text-align: left; cursor: pointer; font-family: inherit; }
+.vk-tab { border: 1px solid var(--line-strong); border-radius: 0; padding: 8px 10px; font-size: 12px; line-height: 1.35; color: var(--ink-faint); background: transparent; text-align: left; cursor: pointer; font-family: inherit; }
 .vk-tab b { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
 .vk-tab.is-on { color: var(--ink); border-color: var(--accent); background: var(--surface-tint); }
 .vk-info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-3); }

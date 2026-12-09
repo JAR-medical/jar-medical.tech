@@ -56,7 +56,9 @@
 .tk-crumbs a:hover{color:var(--paper);border-color:var(--paper)}
 .tk-hero .label{color:var(--hell-3);margin-bottom:var(--s3)}
 .tk-hero .label i{display:inline-block;width:6px;height:6px;background:var(--akzent);margin-right:10px;vertical-align:1px}
-.tk-hero h1{color:var(--paper);max-width:14ch;margin-bottom:.38em}
+/* 14ch hat die Zeile nach jedem Wort gebrochen (Vom / gesprochenen / Satz zum /
+   Befundvorschlag.). Bei 18ch stehen zwei volle Zeilen. */
+.tk-hero h1{color:var(--paper);max-width:18ch;margin-bottom:.38em}
 .tk-hero .lead{color:var(--hell-2);max-width:52ch}
 .tk-hero__facts{
   display:flex;flex-wrap:wrap;gap:0;margin:var(--s5) 0 0;padding:0;list-style:none;

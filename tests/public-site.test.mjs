@@ -4,7 +4,12 @@ import vm from 'node:vm';
 import { readText, exists, htmlFiles } from './lib/repo.mjs';
 import { i18nKeys } from './lib/html.mjs';
 
-export const PUBLIC_PAGES = ['index.html', 'krankenhaus.html', 'pflegedienst.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'mitmachen.html', 'mitmachen-aufnahme.html', 'impressum.html', 'datenschutz.html', 'nutzungsbedingungen.html'];
+export const PUBLIC_PAGES = ['index.html', 'krankenhaus.html', 'pflegedienst.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'mitmachen.html', 'team.html', 'mitmachen-aufnahme.html', 'impressum.html', 'datenschutz.html', 'nutzungsbedingungen.html'];
+
+// Die Seiten im Clinical-Grid-Design sind deutsch-only, wie die Startseite seit
+// dem 05.12.2026. Sie tragen kein data-i18n und keine Uebersetzungsdatei; die
+// uebrigen Seiten behalten ihren Sprachumschalter und werden weiter geprueft.
+export const DEUTSCH_ONLY = ['index.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'krankenhaus.html', 'pflegedienst.html', 'mitmachen.html', 'team.html'];
 
 test('every public page has parseable scripts and complete English translations', () => {
   for (const page of PUBLIC_PAGES) {
@@ -14,8 +19,8 @@ test('every public page has parseable scripts and complete English translations'
     // index.html wurde auf die neue Startseite umgestellt: sie ist deutsch-only
     // und traegt keine i18n-Datei mehr. Die uebrigen oeffentlichen Seiten sind
     // unveraendert und werden weiter auf vollstaendige Uebersetzungen geprueft.
-    if (page === 'index.html') {
-      assert.doesNotMatch(html, /data-i18n=/, 'index.html should not carry untranslated i18n keys');
+    if (DEUTSCH_ONLY.includes(page)) {
+      assert.doesNotMatch(html, /data-i18n=/, `${page} should not carry untranslated i18n keys`);
       continue;
     }
     const dictionaryScript = scripts.find(([, s]) => s.startsWith('/* js/i18n.js */'))[1];
