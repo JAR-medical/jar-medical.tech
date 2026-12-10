@@ -170,18 +170,6 @@ const EFFECTS = [
       };
     },
   },
-  // The hero halo drifts slower than the page as it scrolls away.
-  {
-    selector: ".hero__title",
-    make(el) {
-      return {
-        draw(r) {
-          const q = clamp(-r.top / Math.max(1, r.height));
-          el.style.setProperty("--fx-drift", (q * 90).toFixed(1) + "px");
-        },
-      };
-    },
-  },
 ];
 
 // ── The voice wave (js/waveform.js on the main site) ─────────────────────────

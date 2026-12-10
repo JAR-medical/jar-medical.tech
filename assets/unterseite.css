@@ -66,6 +66,9 @@
 }
 @media (min-width:1000px){
   .u-hero__inner{grid-template-columns:minmax(0,1.28fr) minmax(320px,.72fr);align-items:start;gap:clamp(32px,5vw,72px)}
+  /* Seiten ohne Faktenpanel (Team): eine Spalte, damit rechts kein Loch
+     stehen bleibt. Der Text behaelt seine eigenen ch-Deckel. */
+  .u-hero__inner--einspaltig{grid-template-columns:minmax(0,1fr)}
 }
 .u-kicker{
   display:inline-flex;align-items:center;gap:9px;

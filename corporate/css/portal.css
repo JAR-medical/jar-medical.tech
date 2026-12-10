@@ -511,18 +511,8 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
   padding: clamp(2.5rem, 5vw, 4.5rem) var(--pad-x);
   overflow: hidden;
 }
-/* Kein Heiligenschein mehr. Stattdessen die Ursprungslinie des Rasters:
-   eine senkrechte Haarlinie auf der Textkante. */
-.hero__title::before {
-  content: "";
-  position: absolute;
-  left: var(--pad-x);
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--line);
-  pointer-events: none;
-}
+/* Keine Haarlinie auf der Textkante mehr: Sie lief senkrecht direkt neben
+   der Hero-Ueberschrift und las sich wie ein Artefakt, nicht wie Raster. */
 /* 14ch hat „Schulungs- und Demoportal für unsere Partner“ nach jedem Wort
    umbrochen. Bei 18ch stehen zwei volle Zeilen. */
 .hero h1 {
@@ -1083,8 +1073,6 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
    (added by the script, never under reduced motion); load animations also
    sit under prefers-reduced-motion: no-preference.
    ========================================================================== */
-.hero__title::before { translate: 0 var(--fx-drift, 0px); }
-
 .fx-live #main { overflow-x: clip; }
 .fx-live .fx-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 .fx-live .fx-rise { display: inline-block; transform-origin: 0 100%; will-change: translate; }
@@ -1114,14 +1102,11 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
   pointer-events: none;
 }
 
-@property --fx-arc { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
-
 @media (prefers-reduced-motion: no-preference) {
   @keyframes fxFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   @keyframes fxDrawY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
   @keyframes fxDrawX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes fxGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes fxHalo { from { --fx-arc: 0deg; opacity: 0; } 12% { opacity: 1; } to { --fx-arc: 360deg; opacity: 1; } }
 
   .nav__inner { opacity: 0; animation: fxFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards; }
 
@@ -1129,11 +1114,6 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
      to right, then the halo as a ring — css/showcase.css's grid draw. */
   .hero::before { transform: scaleY(0); animation: fxDrawY 1s cubic-bezier(0.8, 0, 0.2, 1) 0.2s forwards; }
   .hero::after { transform: scaleX(0); animation: fxDrawX 1s cubic-bezier(0.8, 0, 0.2, 1) 0.5s forwards; }
-  .hero__title::before {
-    -webkit-mask: conic-gradient(from 210deg, #000 var(--fx-arc), transparent 0);
-    mask: conic-gradient(from 210deg, #000 var(--fx-arc), transparent 0);
-    animation: fxHalo 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.4s both;
-  }
   .hero__title > div > *, .hero__side > * { opacity: 0; animation: fxFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   .hero__title > div > .eyebrow { animation-delay: 0.7s; }
   .hero__title > div > h1 { animation-delay: 0.8s; }
