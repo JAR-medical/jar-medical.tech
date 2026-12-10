@@ -61,9 +61,16 @@ strong { font-weight: 600; color: var(--ink); }
 }
 .nav__inner { display: flex; align-items: center; gap: var(--sp-5); width: 100%; }
 .nav__brand { display: flex; align-items: center; gap: var(--sp-3); flex-shrink: 0; }
-.nav__mark { display: grid; place-items: center; width: 30px; height: 30px; color: var(--ink); }
-.nav__mark svg { width: 26px; height: 26px; }
-
+/* Das Logo ist das Querformat-Lockup aus dem Markenpaket (Punktfeld-J plus
+   Wortmarke, outlined). Der Zusatz "Corporate" steht als eigene Marke rechts
+   daneben, durch eine Haarlinie abgesetzt; das Lockup selbst traegt schon
+   "JAR medical" und wird nicht mehr aus Einzelteilen zusammengesetzt. */
+.nav__logo { display: block; width: 138px; height: 36px; }
+.nav__brand > .nav__tag {
+  padding-left: var(--sp-3);
+  border-left: 1px solid var(--line);
+  line-height: 1.1;
+}
 .nav__wordmark { display: flex; align-items: baseline; gap: var(--sp-2); }
 .nav__name { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.03em; color: var(--ink); }
 .nav__tag {
