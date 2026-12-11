@@ -7,10 +7,11 @@
 <title data-i18n="title_course">Kurs – J.A.R. Corporate</title>
 <meta name="description" content="J.A.R. Corporate – das Schulungs- und Demoportal von J.A.R. Medical für Partnerorganisationen im Katastrophenschutz.">
 <meta name="theme-color" content="#0c0b1f">
-<link rel="icon" href="../assets/favicon.svg">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon.svg?v=bb6fd714" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png?v=b6596cb6" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=867c3128">
 <link rel="stylesheet" href="css/tokens.css?v=0a7eb305">
-<link rel="stylesheet" href="css/portal.css?v=a1a85da2">
+<link rel="stylesheet" href="css/portal.css?v=b902812c">
 <script>
 // Fallback if the page modules cannot load at all (offline, blocked CDN, syntax
 // error): replace the loading line with an error and a reload button.
@@ -90,49 +91,52 @@ function portalFail() {
 </main>
 
 <!-- ============================== FOOTER ============================== -->
-<footer class="foot" id="kontakt">
+<!-- Fuss der Hauptseite (dort .fuss in index.html): Claim, Kontakt, zwei
+     Linkspalten, Schlusszeile mit Sozialverbindungen und Traegern. Die
+     Portalspalte steht zusaetzlich, weil ihre drei Ziele im Portal liegen.
+     Das Punktfeld unter dem Claim ist rein dekorativ (portal.css). -->
+<footer class="fuss" id="kontakt">
   <div class="wrap wrap--wide">
-    <div class="foot__top">
-      <div class="foot__brand">
-        <img src="../assets/logo/jar-logo-dark.svg" alt="J.A.R. Medical" width="196" height="51">
-        <p data-i18n="foot_blurb">J.A.R. Corporate ist das Schulungs- und Demoportal von J.A.R. Medical. Hier bereiten sich unsere Partnerorganisationen auf den Einsatz mit J.A.R. vor.</p>
+    <div class="fuss__grid">
+      <div>
+        <p class="fuss__claim" data-i18n="foot_claim">Sprechen statt schreiben. Die Lage folgt.</p>
       </div>
-
-      <nav class="foot__col" aria-labelledby="footNav1">
-        <h4 id="footNav1" data-i18n="foot_h_portal">Portal</h4>
+      <div>
+        <h4 data-i18n="foot_h_contact">Kontakt</h4>
+        <ul>
+          <li><a href="mailto:kontakt@jar-medical.tech">kontakt@jar-medical.tech</a></li>
+          <li><a href="tel:+491****5672">+49 176 34305672</a></li>
+          <li>Cramer-Klett-Straße 10<br>85579 Neubiberg</li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot_h_portal">Portal</h4>
         <ul>
           <li><a href="index.html" data-i18n="fw2_overview">Übersicht &amp; Anmeldung</a></li>
           <li><a href="dashboard.html" data-i18n="fw2_dashboard">Meine Kurse</a></li>
           <li><a href="index.html#register" data-i18n="fw2_register">Konto erstellen</a></li>
         </ul>
-      </nav>
-
-      <nav class="foot__col" aria-labelledby="footNav2">
-        <h4 id="footNav2" data-i18n="foot_h_site">Website</h4>
+      </div>
+      <div>
+        <h4 data-i18n="foot_h_site">Seiten</h4>
         <ul>
-          <li><a href="../index.html" data-i18n="fw2_home">J.A.R. Startseite</a></li>
+          <li><a href="../sprachmodell.html" data-i18n="foot_link_speech">Die Spracherkennung</a></li>
+          <li><a href="../lagebild.html" data-i18n="foot_link_map">Das Lagebild</a></li>
           <li><a href="../katastrophenschutz.html" data-i18n="nav_disaster">Katastrophenschutz</a></li>
-        </ul>
-      </nav>
-
-      <div class="foot__col" aria-labelledby="footNav3">
-        <h4 id="footNav3" data-i18n="foot_h_contact">Kontakt</h4>
-        <ul>
-          <li>Johannes&nbsp;Nirschl · Alexander&nbsp;Kluge · Jonas&nbsp;Kaindl</li>
-          <li>Cramer-Klett-Straße 10<br>85579 Neubiberg</li>
-          <li><a href="mailto:kontakt@jar-medical.tech">kontakt@jar-medical.tech</a></li>
-          <li><a href="tel:+4917634305672">+49 176 34305672</a></li>
+          <li><a href="../mitmachen.html" data-i18n="foot_link_join">Mitmachen</a></li>
+          <li><a href="../presse.html" data-i18n="foot_link_press">Presse</a></li>
+          <li><a href="../impressum.html" data-i18n="foot_imprint">Impressum</a></li>
+          <li><a href="../datenschutz.html" data-i18n="foot_privacy">Datenschutz</a></li>
         </ul>
       </div>
     </div>
-
-    <div class="foot__bottom">
-      <p data-i18n="foot_copy">© 2026 J.A.R. Medical</p>
-      <ul class="foot__legal">
-        <li><a href="../impressum.html" data-i18n="foot_imprint">Impressum</a></li>
-        <li><a href="../datenschutz.html" data-i18n="foot_privacy">Datenschutz</a></li>
-        <li><a href="../nutzungsbedingungen.html" data-i18n="foot_terms">Nutzungsbedingungen</a></li>
-      </ul>
+    <div class="fuss__bar">
+      <span data-i18n="foot_copy">© 2026 JAR medical UG (haftungsbeschränkt)</span>
+      <span class="fuss__social">
+        <a href="https://www.instagram.com/jar_medical/" rel="me noopener" target="_blank">Instagram</a>
+        <a href="https://www.linkedin.com/company/jar-med/" rel="me noopener" target="_blank">LinkedIn</a>
+      </span>
+      <span data-i18n="foot_partners">Gymnasium Neubiberg · UnternehmerTUM · LMU München</span>
     </div>
   </div>
 </footer>

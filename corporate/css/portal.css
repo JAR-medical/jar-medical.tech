@@ -305,48 +305,101 @@ strong { font-weight: 600; color: var(--ink); }
 .demo-reset:hover { background: rgba(240, 180, 92, 0.14); }
 
 /* ==========================================================================
-   Footer — wie auf der Website: Nachtflaeche, helle Schrift
+   Footer — der Fuss der Hauptseite (assets/site.css .fuss), auf die
+   Portal-Tokens gezogen: Nachtflaeche, Claim gross links, zwei Listen rechts,
+   eine Schlusszeile mit Sozialverbindungen. Ersetzt die frueheren
+   .foot__-Klassen; die Namen .fuss__* sind absichtlich dieselben wie dort.
    ========================================================================== */
-.foot {
-  position: relative;
-  padding-block: var(--sp-8) var(--sp-5);
-  background: #0e1013;
-  border-top: 0;
-  color: #f4f4ee;
+.fuss {
+  background: var(--bg-invert);
+  color: var(--ink-invert-soft);
+  /* Masse wie assets/site.css .fuss: 64/32 Innenabstand, kein Rahmen. */
+  padding: var(--sp-7) 0 var(--sp-5);
+  border-top: 1px solid var(--line);
 }
-.foot__top {
+.fuss__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
   gap: var(--sp-7);
-  padding-bottom: var(--sp-8);
+  grid-template-columns: 1fr;
 }
-.foot__brand img { width: 176px; height: auto; margin-bottom: var(--sp-5); filter: invert(1) brightness(1.9); }
-.foot__brand p { font-size: var(--t-small); color: #c9cbc6; max-width: 40ch; }
-.foot__col h4 {
-  margin-bottom: var(--sp-4);
+/* Hintergrund im Thema der Bildmarke: das Punktfeld fuellt den freien Raum
+   unter dem Claim, links kraeftig, zum Rand hin ausgeblendet. Rein
+   dekorativ, erst ab 760 px (zweispaltiger Fuss). */
+@media (min-width: 760px) {
+  .fuss__grid > div:first-child { display: flex; flex-direction: column; }
+  .fuss__grid > div:first-child::after {
+    content: "";
+    flex: 1 1 auto;
+    min-height: 120px;
+    margin-top: 28px;
+    pointer-events: none;
+    background: url(../../assets/logo/punktfeld-dark.svg) right center / auto 400px no-repeat;
+    transform: scaleX(-1);
+    -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+            mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  }
+}
+@media (min-width: 760px) {
+  /* Vier Bloecke: Claim, Kontakt, Portal, Seiten. Die Hauptseite hat drei;
+     im Portal kommt die Portalspalte dazu, deshalb ein repeat(3, …). */
+  .fuss__grid { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, .8fr)); gap: var(--sp-7); }
+}
+.fuss__claim {
+  /* Wie auf der Hauptseite: --t-h2s dort = clamp(1.4rem, 2.4vw, 1.9rem). */
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -.025em;
+  color: var(--ink-invert);
+  max-width: 20ch;
+  line-height: 1.15;
+  font-weight: 600;
+}
+.fuss h4 {
   font-family: var(--font-mono);
   font-size: var(--t-micro);
   font-weight: 400;
-  letter-spacing: .1em;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  color: #9aa09a;
+  color: var(--ink-invert-soft);
+  margin-bottom: var(--sp-3);
 }
-.foot__col li { margin-bottom: var(--sp-2); font-size: var(--t-small); color: #c9cbc6; }
-.foot__col a { color: #c9cbc6; transition: color var(--dur) var(--ease-out); }
-.foot__col a:hover { color: #f4f4ee; }
-.foot__bottom {
+.fuss ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--sp-2);
+  font-size: var(--t-small);
+}
+.fuss a {
+  text-decoration: none;
+  color: var(--ink-invert-soft);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.fuss a:hover,
+.fuss a:focus-visible { color: var(--ink-invert); text-decoration: underline; text-underline-offset: 3px; }
+.fuss__social { display: inline-flex; gap: var(--sp-4); flex-wrap: wrap; }
+.fuss__social a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 203, 198, .5);
+  padding-bottom: 1px;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.fuss__social a:hover,
+.fuss__social a:focus-visible { color: var(--ink-invert); border-color: var(--ink-invert); }
+.fuss__bar {
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-3);
+  border-top: 1px solid #2b3035;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--sp-4);
-  padding-top: var(--sp-4);
-  border-top: 1px solid #33372f;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
   font-size: var(--t-micro);
-  color: #9aa09a;
+  letter-spacing: .06em;
+  color: var(--ink-invert-soft);
 }
-.foot__legal { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
-.foot__legal a:hover { color: #f4f4ee; }
 
 /* ==========================================================================
    Primitives
@@ -1020,11 +1073,6 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
   .account-btn { padding: 0.5rem; }
 }
 
-@media (max-width: 1080px) {
-  .foot__top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); }
-  .foot__brand { grid-column: 1 / -1; }
-}
-
 /* The portal nav has four short links, so it collapses later than the
    site's (1180px there). Measured: an admin in English needs ~960px. */
 @media (max-width: 1024px) {
@@ -1068,7 +1116,6 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
 }
 
 @media (max-width: 560px) {
-  .foot__top { grid-template-columns: 1fr; }
   .nav__inner { gap: var(--sp-3); }
   .nav__tag { display: none; }
   .nav__cta { padding: 0 12px; }
@@ -1309,7 +1356,7 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
    Print
    ========================================================================== */
 @media print {
-  .nav, .demo-banner, .foot, .skip-link, .no-print, .lesson-nav, .lesson-pager { display: none !important; }
+  .nav, .demo-banner, .fuss, .skip-link, .no-print, .lesson-nav, .lesson-pager { display: none !important; }
   .fx-live * { translate: none !important; opacity: 1 !important; animation: none !important; }
   body, .page--dark { padding: 0; background: #fff !important; color: #000 !important; font-size: 12pt; }
   .section { padding: 0; border: 0; }
