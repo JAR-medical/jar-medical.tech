@@ -10,10 +10,15 @@ export const CONFIG = {
   SUPABASE_URL: "https://kocfxyrqajrleihfbevq.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_cJxJTjEmeBrrjnh9lu7ABA_Ps0wzLYz",
 
-  // OAuth providers enabled in the Supabase dashboard (Authentication → Providers).
-  // Each entry shows a "Continue with …" button on the sign-in page.
+  // OAuth buttons follow what is switched on in the Supabase dashboard
+  // (Authentication → Providers), read at runtime from /auth/v1/settings.
+  // This list is only the fallback when those settings cannot be read.
   // Supported ids: "google", "azure" (Microsoft), "github", "apple".
   OAUTH_PROVIDERS: [],
+
+  // Base URL of the public transcription API for API-key holders, shown in the
+  // API console on modell-testen.html. Empty until the API is live.
+  API_ENDPOINT: "",
 
   // Where clients send questions about access; shown in the dashboard.
   CONTACT_EMAIL: "kontakt@jar-medical.tech",

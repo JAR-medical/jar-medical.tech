@@ -15,7 +15,12 @@
 // signUp({email, password, fullName, organization})
 //                                        → {needsConfirmation: boolean}
 // signIn({email, password})              → {id, email}
-// signInWithOAuth(provider)              redirects away; resolves only on failure paths
+// getOAuthProviders()                    → string[] — providers switched on in the project (async)
+// signInWithOAuth(provider, {next})      redirects away; resolves only on failure paths
+// sendEmailCode({email, fullName, organization, createUser, next})
+//                                        → void; mails a one-time code. createUser=false
+//                                          rejects "no-account" for unknown addresses
+// verifyEmailCode(email, code)           → {id, email}; signs in (rejects "invalid-code")
 // sendPasswordReset(email)               → void (mail links to reset.html)
 // updatePassword(password)               → void (needs the recovery session from the mail link)
 // signOut()                              → void
@@ -32,6 +37,11 @@
 // cancelRequest(requestId)               → void     (own pending requests only)
 // listMyProgress(courseId)               → [{lesson_id, completed_at, quiz_score}]
 // saveProgress(courseId, lessonId, quizScore|null) → void (rejects "forbidden" if not enrolled)
+// listMyApiKeys()                        → [ApiKey]  newest first, revoked ones included
+// createApiKey(name)                     → ApiKey & {key}  — the only time the key is returned;
+//                                                    rejects "limit-reached" at 5 active keys
+// revokeApiKey(keyId)                    → void
+// apiEndpoint                            string — base URL of the API, "" until it is live
 //
 // ── Admin (rejects "forbidden" for non-admins) ───────────────────────────────
 // adminListClients()                     → [ClientRow]  every profile, newest first
@@ -45,6 +55,7 @@
 // Profile   {id, email, full_name, organization, role: "client"|"admin", created_at}
 // Request   {id, user_id, course_id, message, status: "pending"|"approved"|"declined",
 //            created_at, decided_at}
+// ApiKey    {id, name, prefix, created_at, last_used_at, revoked_at}
 // ClientRow Profile & {
 //             enrollments: [{course_id, granted_at}],
 //             pending: [course_id],                       // open requests
@@ -58,7 +69,8 @@ export class PortalError extends Error {
   // code: "invalid-credentials" | "email-not-confirmed" | "weak-password" |
   //       "user-exists" | "not-signed-in" | "forbidden" | "duplicate" |
   //       "invalid-input" | "profile-incomplete" | "rate-limited" | "network" |
-  //       "unsupported" | "unknown"
+  //       "unsupported" | "invalid-code" | "no-account" | "limit-reached" |
+  //       "unavailable" (database part not installed yet) | "unknown"
   constructor(code, message) {
     super(message || code);
     this.name = "PortalError";

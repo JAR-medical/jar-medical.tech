@@ -191,11 +191,47 @@ await test("anon can read nothing", async () => {
   }
 });
 
+let aliceKey;
+await test("API keys: created only by RPC, hash never readable, owner-only", async () => {
+  const [{ k }] = await as("alice", "select public.create_api_key('  Mein Server  ') as k");
+  assert.match(k.key, /^jar_sk_[0-9a-f]{64}$/);
+  assert.equal(k.name, "Mein Server");
+  assert.equal(k.prefix, k.key.slice(0, 14));
+  aliceKey = k;
+  const rows = await as("alice", "select id, name, prefix, revoked_at from public.api_keys");
+  assert.equal(rows.length, 1);
+  await rejects(as("alice", "select key_hash from public.api_keys"), /permission denied/, "hash hidden");
+  await rejects(as("alice", "insert into public.api_keys (user_id, prefix, key_hash) values (auth.uid(), 'jar_sk_x1234567', repeat('a', 64))"),
+    /permission denied/, "direct insert");
+  await rejects(as("alice", "update public.api_keys set revoked_at = null"), /permission denied/, "direct update");
+  assert.equal((await as("bob", "select id from public.api_keys")).length, 0);
+  assert.equal((await as("admin", "select id from public.api_keys")).length, 1);
+  await rejects(as("anon", "select public.create_api_key('x')"), /permission denied|not-signed-in/, "anon create");
+  await rejects(as("alice", "select public.create_api_key($1)", ["x".repeat(61)]), /invalid-input/, "long name");
+});
+
+await test("API keys: at most five active; revoke is owner/admin only; verify for the server", async () => {
+  for (let i = 0; i < 4; i++) await as("alice", "select public.create_api_key('k')");
+  await rejects(as("alice", "select public.create_api_key('sixth')"), /limit-reached/, "limit");
+  await rejects(as("bob", "select public.revoke_api_key($1)", [aliceKey.id]), /invalid-input/, "other user revoke");
+  await rejects(as("alice", "select public.verify_api_key($1)", [aliceKey.key]), /permission denied/, "verify not for clients");
+  const [{ u }] = await db.query("select public.verify_api_key($1) as u", [aliceKey.key]).then((r) => r.rows);
+  assert.equal(u, ids.alice);
+  const [{ used }] = await db.query("select last_used_at is not null as used from public.api_keys where id = $1", [aliceKey.id]).then((r) => r.rows);
+  assert.equal(used, true);
+  await as("alice", "select public.revoke_api_key($1)", [aliceKey.id]);
+  await rejects(as("alice", "select public.revoke_api_key($1)", [aliceKey.id]), /invalid-input/, "revoke twice");
+  const [{ u: gone }] = await db.query("select public.verify_api_key($1) as u", [aliceKey.key]).then((r) => r.rows);
+  assert.equal(gone, null);
+  await as("alice", "select public.create_api_key('replacement')"); // a slot is free again
+});
+
 await test("delete_my_account removes only the caller's user, profile and cascading records", async () => {
   await rejects(as("anon", "select public.delete_my_account()"), /permission denied|not-signed-in/, "anon delete");
   await as("alice", "select public.delete_my_account()");
   assert.equal((await as("admin", "select id from public.profiles where id = $1", [ids.alice])).length, 0);
   assert.equal((await as("admin", "select * from public.lesson_progress where user_id = $1", [ids.alice])).length, 0);
+  assert.equal((await as("admin", "select id from public.api_keys where user_id = $1", [ids.alice])).length, 0);
   assert.equal((await as("admin", "select id from public.profiles where id = $1", [ids.bob])).length, 1);
 });
 

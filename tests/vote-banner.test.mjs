@@ -91,7 +91,7 @@ test('all main public pages include the shared campaign assets', () => {
   // Abstimmung endete am 09.11.2026 und wurde dort nicht uebernommen.
   const neuesDesign = ['index.html', 'sprachmodell.html', 'lagebild.html',
     'team.html', 'katastrophenschutz.html', 'rettungsdienst.html',
-    'krankenhaus.html', 'pflegedienst.html', 'mitmachen.html'];
+    'krankenhaus.html', 'pflegedienst.html', 'modell-testen.html'];
   const mitBanner = pages.filter((page) => !neuesDesign.includes(page));
   assert.equal(mitBanner.length, 12);
   for (const page of mitBanner) {

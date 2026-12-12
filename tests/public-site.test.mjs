@@ -4,12 +4,12 @@ import vm from 'node:vm';
 import { readText, exists, htmlFiles } from './lib/repo.mjs';
 import { i18nKeys } from './lib/html.mjs';
 
-export const PUBLIC_PAGES = ['index.html', 'krankenhaus.html', 'pflegedienst.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'mitmachen.html', 'team.html', 'mitmachen-aufnahme.html', 'impressum.html', 'datenschutz.html', 'nutzungsbedingungen.html'];
+export const PUBLIC_PAGES = ['index.html', 'krankenhaus.html', 'pflegedienst.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'modell-testen.html', 'team.html', 'mitmachen-aufnahme.html', 'impressum.html', 'datenschutz.html', 'nutzungsbedingungen.html'];
 
 // Die Seiten im Clinical-Grid-Design sind deutsch-only, wie die Startseite seit
 // dem 05.12.2026. Sie tragen kein data-i18n und keine Uebersetzungsdatei; die
 // uebrigen Seiten behalten ihren Sprachumschalter und werden weiter geprueft.
-export const DEUTSCH_ONLY = ['index.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'krankenhaus.html', 'pflegedienst.html', 'mitmachen.html', 'team.html'];
+export const DEUTSCH_ONLY = ['index.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'krankenhaus.html', 'pflegedienst.html', 'modell-testen.html', 'team.html'];
 
 test('every public page has parseable scripts and complete English translations', () => {
   for (const page of PUBLIC_PAGES) {
@@ -34,13 +34,28 @@ test('every public page has parseable scripts and complete English translations'
   }
 });
 
+// Seit 12.12.2026 heisst "Mitmachen" (mitmachen.html) "Modell testen"
+// (modell-testen.html). Die alte Adresse und ihre Vorschau leiten dorthin weiter.
+const MOVED = { 'mitmachen.html': '/modell-testen.html' };
+const PREVIEW_PAGES = PUBLIC_PAGES.map(page => page === 'modell-testen.html' ? 'mitmachen.html' : page);
+
 test('all former preview pages redirect publicly and preserve URL suffixes', () => {
-  for (const page of PUBLIC_PAGES) {
+  for (const page of PREVIEW_PAGES) {
     const html = readText(`website-preview/${page}`);
-    const destination = page === 'index.html' ? '/' : `/${page}`;
+    const destination = MOVED[page] || (page === 'index.html' ? '/' : `/${page}`);
     assert.ok(html.includes(`url=${destination}`));
     assert.ok(html.includes('location.search + location.hash'));
   }
+});
+
+test('the old Mitmachen address forwards to Modell testen, and nothing links to it', () => {
+  const html = readText('mitmachen.html');
+  assert.match(html, /<meta http-equiv="refresh" content="0; url=\/modell-testen\.html">/);
+  assert.ok(html.includes("location.replace('/modell-testen.html' + location.search + location.hash)"));
+  assert.match(html, /<link rel="canonical" href="https:\/\/jar-medical\.tech\/modell-testen\.html">/);
+  const linking = htmlFiles().filter(page => !['mitmachen.html', 'website-preview/mitmachen.html'].includes(page)
+    && /href="[^"]*mitmachen\.html[^"]*"/.test(readText(page)));
+  assert.deepEqual(linking, [], 'link to modell-testen.html instead');
 });
 
 test('no deployed HTML page requires the old preview password', () => {

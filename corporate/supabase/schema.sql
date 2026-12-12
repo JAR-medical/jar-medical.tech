@@ -69,6 +69,21 @@ create table if not exists public.lesson_progress (
   foreign key (course_id, lesson_id) references public.course_lessons (course_id, lesson_id) on delete cascade
 );
 
+-- API keys for the transcription API (modell-testen.html → API console). Only
+-- the SHA-256 hash of a key is stored; create_api_key() returns the key once.
+-- prefix (the first 14 characters) is what the console shows to tell keys apart.
+create table if not exists public.api_keys (
+  id           uuid primary key default gen_random_uuid(),
+  user_id      uuid not null references public.profiles (id) on delete cascade,
+  name         text not null default '' check (char_length(name) <= 60),
+  prefix       text not null check (char_length(prefix) between 8 and 24),
+  key_hash     text not null unique check (key_hash ~ '^[0-9a-f]{64}$'),
+  created_at   timestamptz not null default now(),
+  last_used_at timestamptz,
+  revoked_at   timestamptz
+);
+create index if not exists api_keys_user on public.api_keys (user_id);
+
 -- ─── Helpers and triggers ───────────────────────────────────────────────────
 
 create or replace function public.is_admin()
@@ -219,6 +234,70 @@ begin
 end;
 $$;
 
+-- ─── API keys ──────────────────────────────────────────────────────────────
+-- Keys are created and revoked only through these functions. Error codes as
+-- above, plus limit-reached (at most five active keys per account).
+
+create or replace function public.create_api_key(p_name text default '')
+returns json language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_key text;
+  v_row public.api_keys;
+begin
+  if auth.uid() is null then
+    raise exception 'not-signed-in';
+  end if;
+  if char_length(btrim(coalesce(p_name, ''))) > 60 then
+    raise exception 'invalid-input';
+  end if;
+  if (select count(*) from public.api_keys where user_id = auth.uid() and revoked_at is null) >= 5 then
+    raise exception 'limit-reached';
+  end if;
+  -- Two v4 UUIDs: 244 random bits from the server's strong RNG, hex only.
+  v_key := 'jar_sk_' || replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', '');
+  insert into public.api_keys (user_id, name, prefix, key_hash)
+  values (auth.uid(), btrim(coalesce(p_name, '')), left(v_key, 14),
+          encode(sha256(convert_to(v_key, 'UTF8')), 'hex'))
+  returning * into v_row;
+  return json_build_object(
+    'id', v_row.id, 'name', v_row.name, 'prefix', v_row.prefix, 'created_at', v_row.created_at,
+    'last_used_at', v_row.last_used_at, 'revoked_at', v_row.revoked_at, 'key', v_key);
+end;
+$$;
+
+create or replace function public.revoke_api_key(p_key_id uuid)
+returns void language plpgsql security definer set search_path = ''
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'not-signed-in';
+  end if;
+  update public.api_keys set revoked_at = now()
+   where id = p_key_id and revoked_at is null
+     and (user_id = auth.uid() or public.is_admin());
+  if not found then
+    raise exception 'invalid-input';
+  end if;
+end;
+$$;
+
+-- For the API server only (service role): the account a key belongs to, or
+-- null for an unknown or revoked key. Marks the key as used.
+create or replace function public.verify_api_key(p_key text)
+returns uuid language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_user uuid;
+begin
+  update public.api_keys set last_used_at = now()
+   where key_hash = encode(sha256(convert_to(coalesce(p_key, ''), 'UTF8')), 'hex')
+     and revoked_at is null
+  returning user_id into v_user;
+  return v_user;
+end;
+$$;
+
 -- ─── Privileges ─────────────────────────────────────────────────────────────
 -- Supabase grants everything to anon/authenticated by default; RLS then
 -- filters rows. Column grants below additionally limit WHICH columns a
@@ -233,6 +312,20 @@ grant update (full_name, organization) on public.profiles to authenticated;
 grant insert (user_id, course_id), delete on public.enrollments to authenticated;
 grant delete on public.course_requests to authenticated;
 grant insert (course_id, lesson_id, quiz_score) on public.lesson_progress to authenticated;
+
+-- api_keys: readable (own rows, via RLS) except the hash; written only by the RPCs.
+revoke all on public.api_keys from anon, authenticated;
+grant select (id, user_id, name, prefix, created_at, last_used_at, revoked_at) on public.api_keys to authenticated;
+revoke execute on function public.create_api_key(text), public.revoke_api_key(uuid) from public, anon;
+grant execute on function public.create_api_key(text), public.revoke_api_key(uuid) to authenticated;
+revoke execute on function public.verify_api_key(text) from public, anon, authenticated;
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant execute on function public.verify_api_key(text) to service_role;
+  end if;
+end;
+$$;
 
 revoke execute on function public.is_admin(), public.request_course(text, text),
                            public.decide_request(uuid, text), public.delete_my_account(),
@@ -251,6 +344,7 @@ alter table public.course_lessons  enable row level security;
 alter table public.enrollments     enable row level security;
 alter table public.course_requests enable row level security;
 alter table public.lesson_progress enable row level security;
+alter table public.api_keys        enable row level security;
 
 drop policy if exists profiles_select on public.profiles;
 create policy profiles_select on public.profiles for select to authenticated
@@ -258,6 +352,10 @@ create policy profiles_select on public.profiles for select to authenticated
 drop policy if exists profiles_update_own on public.profiles;
 create policy profiles_update_own on public.profiles for update to authenticated
   using (id = auth.uid()) with check (id = auth.uid());
+
+drop policy if exists api_keys_select on public.api_keys;
+create policy api_keys_select on public.api_keys for select to authenticated
+  using (user_id = auth.uid() or public.is_admin());
 
 drop policy if exists courses_select on public.courses;
 create policy courses_select on public.courses for select to authenticated using (true);

@@ -13,6 +13,9 @@ const PANELS = { "#signin": "signin", "#register": "register", "#forgot": "forgo
 const OAUTH_NAMES = { google: "Google", azure: "Microsoft", github: "GitHub", apple: "Apple" };
 
 mountLayout({ active: "landing" });
+
+// OAuth buttons follow the providers switched on in Supabase (read at runtime).
+let providers = backend.oauthProviders.slice();
 try { initHeroScroll(); } catch (e) { console.warn("hero scroll: disabled", e); } // decoration only
 
 function nextTarget() {
@@ -35,7 +38,7 @@ function showPanel(scroll) {
     }
   }
   const oauth = byId("oauthBox");
-  if (oauth) oauth.hidden = backend.oauthProviders.length === 0 || active === "forgot";
+  if (oauth) oauth.hidden = providers.length === 0 || active === "forgot";
   if (scroll && PANELS[location.hash]) byId("signin")?.scrollIntoView({ block: "start" });
 }
 
@@ -43,7 +46,7 @@ function showPanel(scroll) {
 function renderOAuth() {
   const box = byId("oauthButtons");
   if (!box) return;
-  replace(box, backend.oauthProviders.map((provider) => {
+  replace(box, providers.map((provider) => {
     const button = el("button", { class: "btn btn-outline btn-block", type: "button" },
       t("oauth_continue", { provider: OAUTH_NAMES[provider] || provider }));
     button.addEventListener("click", async () => {
@@ -195,6 +198,13 @@ async function initAuth() {
 
 renderOAuth();
 showPanel(true);
+if (typeof backend.getOAuthProviders === "function") {
+  backend.getOAuthProviders().then((list) => {
+    providers = list;
+    renderOAuth();
+    showPanel(false);
+  }).catch(() => { /* keep the configured list */ });
+}
 wireSignIn();
 wireRegister();
 wireForgot();

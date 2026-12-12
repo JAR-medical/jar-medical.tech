@@ -11,6 +11,9 @@ const MAX_NAME = 120;
 const MAX_MESSAGE = 500;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DAY = 24 * 60 * 60 * 1000;
+// Demo mode sends no mail: every code it "sends" is this one.
+export const DEMO_CODE = "123456";
+const MAX_API_KEYS = 5;
 
 function uuid() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
@@ -224,10 +227,26 @@ export function createBackend(CONFIG, PortalError) {
     listeners.add((user) => { lastUserId = user?.id ?? null; });
   }
 
+  function randomHex(bytes) {
+    const a = new Uint8Array(bytes);
+    if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(a);
+    else for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 256) | 0;
+    return [...a].map((x) => x.toString(16).padStart(2, "0")).join("");
+  }
+  const keysOf = (s) => (Array.isArray(s.apiKeys) ? s.apiKeys : (s.apiKeys = []));
+  const publicKey = ({ id, name, prefix, created_at, last_used_at, revoked_at }) =>
+    ({ id, name, prefix, created_at, last_used_at, revoked_at });
+
   // ── Interface ────────────────────────────────────────────────────────────
   return {
     mode: "demo",
     oauthProviders: [],
+    apiEndpoint: String(CONFIG.API_ENDPOINT || "").trim(),
+
+    // Demo mode simulates Google so the button can be tried locally.
+    async getOAuthProviders() {
+      return ["google"];
+    },
 
     async getUser() {
       return clone(userOf(sessionProfile(load())));
@@ -265,8 +284,52 @@ export function createBackend(CONFIG, PortalError) {
       return clone(userOf(p));
     },
 
-    async signInWithOAuth() {
-      throw new PortalError("unsupported");
+    async signInWithOAuth(provider) {
+      if (provider !== "google") throw new PortalError("unsupported");
+      const s = load();
+      const mail = "demo.google@example.org";
+      let p = s.profiles.find((x) => x.email === mail);
+      if (!p) {
+        p = profile(mail, "Demo Google", "", "client", nowIso());
+        s.profiles.push(p);
+      }
+      s.session = { userId: p.id };
+      save(s);
+      emit(s);
+    },
+
+    async sendEmailCode({ email, fullName, organization, createUser } = {}) {
+      const s = load();
+      const mail = cleanEmail(email);
+      const exists = s.profiles.some((p) => p.email === mail);
+      if (!createUser && !exists) throw new PortalError("no-account");
+      let data = null;
+      if (createUser) {
+        const name = String(fullName ?? "").trim();
+        const org = String(organization ?? "").trim();
+        if (!name || name.length > MAX_NAME || org.length > MAX_NAME) throw new PortalError("invalid-input");
+        data = { name, org };
+      }
+      s.otp = { email: mail, data, sentAt: nowIso() };
+      save(s);
+    },
+
+    async verifyEmailCode(email, code) {
+      const s = load();
+      const mail = String(email ?? "").trim().toLowerCase();
+      const token = String(code ?? "").replace(/\s+/g, "");
+      if (!s.otp || s.otp.email !== mail || token !== DEMO_CODE) throw new PortalError("invalid-code");
+      let p = s.profiles.find((x) => x.email === mail);
+      if (!p) {
+        const d = s.otp.data || { name: "", org: "" };
+        p = profile(mail, d.name, d.org, mail === adminEmail ? "admin" : "client", nowIso());
+        s.profiles.push(p);
+      }
+      s.otp = null;
+      s.session = { userId: p.id };
+      save(s);
+      emit(s);
+      return clone(userOf(p));
     },
 
     async sendPasswordReset() {
@@ -313,9 +376,39 @@ export function createBackend(CONFIG, PortalError) {
       s.enrollments = s.enrollments.filter((x) => x.user_id !== p.id);
       s.requests = s.requests.filter((x) => x.user_id !== p.id);
       s.progress = s.progress.filter((x) => x.user_id !== p.id);
+      s.apiKeys = keysOf(s).filter((x) => x.user_id !== p.id);
       s.session = null;
       save(s);
       emit(s);
+    },
+
+    async listMyApiKeys() {
+      const s = load();
+      const p = me(s);
+      return clone(keysOf(s).filter((k) => k.user_id === p.id).sort(byNewest).map(publicKey));
+    },
+
+    async createApiKey(name) {
+      const s = load();
+      const p = me(s);
+      const n = String(name ?? "").trim();
+      if (n.length > 60) throw new PortalError("invalid-input");
+      const keys = keysOf(s);
+      if (keys.filter((k) => k.user_id === p.id && !k.revoked_at).length >= MAX_API_KEYS) throw new PortalError("limit-reached");
+      const key = "jar_sk_" + randomHex(32);
+      const row = { id: uuid(), user_id: p.id, name: n, prefix: key.slice(0, 14), created_at: nowIso(), last_used_at: null, revoked_at: null };
+      keys.push(row);
+      save(s);
+      return { ...publicKey(row), key };
+    },
+
+    async revokeApiKey(keyId) {
+      const s = load();
+      const p = me(s);
+      const row = keysOf(s).find((k) => k.id === keyId && !k.revoked_at && (k.user_id === p.id || p.role === "admin"));
+      if (!row) throw new PortalError("invalid-input");
+      row.revoked_at = nowIso();
+      save(s);
     },
 
     async listMyEnrollments() {
@@ -450,6 +543,7 @@ export function createBackend(CONFIG, PortalError) {
       s.enrollments = s.enrollments.filter((e) => e.user_id !== userId);
       s.requests = s.requests.filter((r) => r.user_id !== userId);
       s.progress = s.progress.filter((p) => p.user_id !== userId);
+      s.apiKeys = keysOf(s).filter((k) => k.user_id !== userId);
       save(s);
     },
   };
