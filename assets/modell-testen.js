@@ -6,7 +6,7 @@
       mitlaufendes Grundrauschen), Aufnahme zum Anhören. Gesendet wird nur,
       wenn data-endpoint an [data-mt-rec] gesetzt ist: dann geht die Aufnahme
       als multipart (audio, language) an {endpoint}/transcribe.
-   3. Konto und API: Registrierung und Anmeldung per E-Mail-Code oder Google
+   3. Konto und API: Registrierung und Anmeldung mit E-Mail und Passwort
       über das Kundenportal (corporate/js/backend.js, erst bei Bedarf
       geladen), danach API-Schlüssel erstellen und widerrufen.
    ========================================================================== */
@@ -417,10 +417,6 @@
     var BACKEND_URL = new URL('corporate/js/backend.js', document.baseURI).href;
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     var MAX_KEYS = 5;
-    var RETURN_FLAG = 'mtNachAnmeldung';
-    /* Eine Rückkehr von Google oder aus dem Link in der E-Mail bringt die
-       Sitzung im Adressteil mit. Merken, bevor Supabase ihn aufräumt. */
-    var fromAuthLink = /(^#|&)(access_token|error_description)=/.test(location.hash) || /[?&]code=/.test(location.search);
 
     var outBox = section.querySelector('[data-mt-out]');
     var inBox = section.querySelector('[data-mt-in]');
@@ -428,14 +424,15 @@
     var backendPromise = null, backend = null, user = null, keysFor = null;
 
     var ERR = {
-      'invalid-code': 'Dieser Code ist falsch oder abgelaufen. Fordern Sie bei Bedarf einen neuen an.',
-      'no-account': 'Zu dieser Adresse gibt es noch kein Konto. Wechseln Sie zu „Registrieren“.',
+      'invalid-credentials': 'E-Mail oder Passwort stimmt nicht.',
+      'email-not-confirmed': 'Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse über den Link in der Bestätigungsmail.',
+      'weak-password': 'Das Passwort braucht mindestens 8 Zeichen.',
+      'user-exists': 'Zu dieser Adresse gibt es schon ein Konto. Bitte melden Sie sich an.',
       'rate-limited': 'Zu viele Versuche. Bitte warten Sie einen Moment.',
       'network': 'Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.',
       'invalid-input': 'Bitte prüfen Sie Ihre Eingaben.',
-      'unsupported': 'Diese Anmeldeart ist noch nicht freigeschaltet. Bitte nutzen Sie den E-Mail-Code.',
       'limit-reached': 'Höchstens fünf aktive Schlüssel. Widerrufen Sie einen, um einen neuen zu erstellen.',
-      'unavailable': 'Die Schlüsselverwaltung wird gerade eingerichtet. Bitte versuchen Sie es in Kürze erneut.',
+      'unavailable': 'Die Schlüsselverwaltung wird gerade eingerichtet. Bitte versuchen Sie es später erneut.',
       'not-signed-in': 'Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an.',
       'unknown': 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.'
     };
@@ -455,7 +452,6 @@
     /* Portal (und Supabase) nur dann sofort laden, wenn es eine Sitzung
        geben kann. Sonst erst beim Klick auf "Konto erstellen". */
     function maybeSignedIn() {
-      if (fromAuthLink) return true;
       try {
         if (/(^|[?&])demo=1\b/.test(location.search) || sessionStorage.getItem('jarCorporatePreview') === '1') return true;
         for (var i = 0; i < localStorage.length; i++) {
@@ -488,9 +484,6 @@
       try {
         var b = await loadBackend();
         setUser(await b.getUser());
-        var back = false;
-        try { back = sessionStorage.getItem(RETURN_FLAG) === '1'; sessionStorage.removeItem(RETURN_FLAG); } catch (e) { /* egal */ }
-        if (user && (back || fromAuthLink)) goToConsole();
       } catch (e) { /* Portal nicht erreichbar: abgemeldet bleiben */ }
     }
 
@@ -644,36 +637,33 @@
       b.addEventListener('click', function () { open(b.getAttribute('data-mt-open')); });
     });
 
-    /* ---- Dialog ---- */
+    /* ---- Dialog: registrieren oder anmelden, mit E-Mail und Passwort ---- */
     var steps = {
       start: dialog.querySelector('[data-step="start"]'),
-      code: dialog.querySelector('[data-step="code"]'),
+      check: dialog.querySelector('[data-step="check"]'),
       done: dialog.querySelector('[data-step="done"]')
     };
     var titleEl = dialog.querySelector('[data-mt-title]');
     var leadEl = dialog.querySelector('[data-mt-lead]');
     var tabs = dialog.querySelectorAll('[data-mt-tab]');
     var regOnly = dialog.querySelectorAll('[data-reg-only]');
-    var googleBtn = dialog.querySelector('[data-mt-google]');
-    var oderEl = dialog.querySelector('[data-mt-oder]');
+    var signinOnly = dialog.querySelectorAll('[data-signin-only]');
     var demoNote = dialog.querySelector('[data-mt-demo]');
-    var startForm = steps.start.querySelector('form');
-    var codeForm = steps.code.querySelector('form');
+    var form = steps.start.querySelector('form');
+    var submitBtn = form.querySelector('button[type="submit"]');
     var f = {
       name: dialog.querySelector('#mtName'), org: dialog.querySelector('#mtOrg'),
-      email: dialog.querySelector('#mtEmail'), consent: dialog.querySelector('#mtConsent'),
-      code: dialog.querySelector('#mtCode')
+      email: dialog.querySelector('#mtEmail'), password: dialog.querySelector('#mtPassword'),
+      consent: dialog.querySelector('#mtConsent')
     };
-    var startMsg = steps.start.querySelector('[data-mt-msg]');
-    var codeMsg = steps.code.querySelector('[data-mt-msg]');
-    var resendBtn = dialog.querySelector('[data-mt-resend]');
-    var mode = 'register', step = 'start', pending = null, cooldown = 0, cdTimer = 0;
+    var formMsg = steps.start.querySelector('[data-mt-msg]');
+    var mode = 'register', step = 'start', sentTo = '';
 
     var COPY = {
-      register: ['Kostenlos registrieren', 'Mit Ihrem Konto erhalten Sie API-Schlüssel und mehr Nutzung. Bestätigt wird per Code aus Ihrer E-Mail.'],
-      signin: ['Anmelden', 'Wir senden Ihnen einen Anmeldecode per E-Mail. Ein Passwort brauchen Sie nicht.'],
-      code: ['Code eingeben', 'Wir haben einen Code an {email} gesendet. Er ist eine Stunde gültig. Sehen Sie bitte auch im Spam-Ordner nach.'],
-      done: ['Konto bestätigt', 'Sie sind angemeldet als {email}. In der API-Konsole erstellen Sie jetzt Ihren ersten Schlüssel.']
+      register: ['Konto erstellen', ''],
+      signin: ['Anmelden', ''],
+      check: ['E-Mail bestätigen', 'Wir haben einen Bestätigungslink an {email} geschickt. Danach melden Sie sich hier an.'],
+      done: ['Angemeldet', 'Sie sind angemeldet als {email}.']
     };
 
     function msg(node, text, kind) {
@@ -686,54 +676,38 @@
       if (err) err.textContent = text || '';
       return !text;
     }
-    function busy(button, on, label) {
-      if (on) { button.dataset.label = button.innerHTML; button.textContent = label || 'Bitte warten …'; button.disabled = true; }
-      else { if (button.dataset.label) button.innerHTML = button.dataset.label; button.disabled = false; }
+    function busy(on) {
+      submitBtn.disabled = on;
+      submitBtn.textContent = on ? 'Bitte warten …' : (mode === 'register' ? 'Konto erstellen' : 'Anmelden');
     }
 
     function render() {
       Object.keys(steps).forEach(function (k) { steps[k].hidden = k !== step; });
       tabs.forEach(function (tb) { tb.setAttribute('aria-selected', tb.getAttribute('data-mt-tab') === mode ? 'true' : 'false'); });
       regOnly.forEach(function (n) { n.hidden = mode !== 'register'; });
+      signinOnly.forEach(function (n) { n.hidden = mode !== 'signin'; });
+      f.password.setAttribute('autocomplete', mode === 'register' ? 'new-password' : 'current-password');
+      busy(false);
       var copy = step === 'start' ? COPY[mode] : COPY[step];
-      var email = step === 'done' && user ? user.email : (pending ? pending.email : '');
       titleEl.textContent = copy[0];
-      leadEl.textContent = fill(copy[1], { email: email });
-      if (step === 'done') demoNote.hidden = true;
-      renderResend();
-    }
-    function renderResend() {
-      resendBtn.disabled = cooldown > 0;
-      resendBtn.textContent = cooldown > 0 ? 'Erneut senden in ' + cooldown + ' s' : 'Code erneut senden';
-    }
-    function startCooldown() {
-      cooldown = 60;
-      clearInterval(cdTimer);
-      cdTimer = setInterval(function () {
-        cooldown--;
-        if (cooldown <= 0) { cooldown = 0; clearInterval(cdTimer); }
-        renderResend();
-      }, 1000);
-      renderResend();
+      leadEl.textContent = fill(copy[1], { email: step === 'done' && user ? user.email : sentTo });
+      leadEl.hidden = !copy[1];
+      if (step !== 'start') demoNote.hidden = true;
     }
 
     async function open(m) {
       mode = m === 'signin' ? 'signin' : 'register';
       step = user ? 'done' : 'start';
-      msg(startMsg, ''); msg(codeMsg, '');
+      msg(formMsg, '');
       render();
       if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
       (step === 'start' ? (mode === 'register' ? f.name : f.email) : steps.done.querySelector('.btn')).focus();
       try {
         var b = await loadBackend();
-        var providers = typeof b.getOAuthProviders === 'function' ? await b.getOAuthProviders() : (b.oauthProviders || []);
-        var google = providers.indexOf('google') !== -1;
-        googleBtn.hidden = !google;
-        oderEl.hidden = !google;
-        demoNote.hidden = b.mode !== 'demo' || step === 'done';
-        if (b.mode === 'demo') demoNote.textContent = 'Demo-Modus (lokale Vorschau): Es wird keine E-Mail verschickt. Der Code lautet 123456.';
+        demoNote.hidden = b.mode !== 'demo' || step !== 'start';
+        demoNote.textContent = b.mode === 'demo' ? 'Demo-Modus (lokale Vorschau): Das Konto wird nur in diesem Browser gespeichert.' : '';
       } catch (e) {
-        msg(startMsg, ERR.network, 'error');
+        msg(formMsg, ERR.network, 'error');
       }
     }
     function close() { if (dialog.open) dialog.close(); else dialog.removeAttribute('open'); }
@@ -744,12 +718,16 @@
       tb.addEventListener('click', function () {
         mode = tb.getAttribute('data-mt-tab');
         step = 'start';
-        msg(startMsg, '');
+        msg(formMsg, '');
         render();
       });
     });
-    dialog.querySelector('[data-mt-change]').addEventListener('click', function () {
-      step = 'start'; msg(codeMsg, ''); render(); f.email.focus();
+    dialog.querySelector('[data-mt-tosignin]').addEventListener('click', function () {
+      mode = 'signin'; step = 'start';
+      f.email.value = sentTo;
+      msg(formMsg, '');
+      render();
+      f.password.focus();
     });
     dialog.querySelector('[data-mt-toconsole]').addEventListener('click', function (e) {
       e.preventDefault();
@@ -758,95 +736,52 @@
       setTimeout(function () { keyName.focus({ preventScroll: true }); }, reduceMotion ? 0 : 500);
     });
 
-    googleBtn.addEventListener('click', async function () {
-      if (mode === 'register' && !fieldErr(f.consent, f.consent.checked ? '' : 'Bitte stimmen Sie zu, um ein Konto anzulegen.')) { f.consent.focus(); return; }
-      busy(googleBtn, true, 'Weiter zu Google …');
-      try {
-        var b = await loadBackend();
-        try { sessionStorage.setItem(RETURN_FLAG, '1'); } catch (e) { /* egal */ }
-        await b.signInWithOAuth('google', { next: '../modell-testen.html' }); /* verlässt die Seite */
-        if (b.mode === 'demo') { setUser(await b.getUser()); step = 'done'; render(); }
-      } catch (err) {
-        msg(startMsg, errText(err), 'error');
-      } finally {
-        busy(googleBtn, false);
-      }
-    });
-
-    startForm.addEventListener('submit', async function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
+      var email = f.email.value.trim(), pw = f.password.value;
+      var name = f.name.value.trim(), org = f.org.value.trim();
+      var reg = mode === 'register';
       var ok = true;
-      var email = f.email.value.trim();
-      ok = fieldErr(f.email, !email ? 'Bitte ausfüllen.' : !EMAIL_RE.test(email) ? 'Bitte eine gültige E-Mail-Adresse eingeben.' : '') && ok;
-      if (mode === 'register') {
-        var name = f.name.value.trim(), org = f.org.value.trim();
+      if (reg) {
         ok = fieldErr(f.name, !name ? 'Bitte ausfüllen.' : name.length > 120 ? 'Höchstens 120 Zeichen.' : '') && ok;
-        ok = fieldErr(f.org, org.length > 120 ? 'Höchstens 120 Zeichen.' : '') && ok;
-        ok = fieldErr(f.consent, f.consent.checked ? '' : 'Bitte stimmen Sie zu, um ein Konto anzulegen.') && ok;
+        ok = fieldErr(f.org, !org ? 'Bitte ausfüllen.' : org.length > 120 ? 'Höchstens 120 Zeichen.' : '') && ok;
       }
-      if (!ok) { var bad = startForm.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
-      var button = startForm.querySelector('button[type="submit"]');
-      msg(startMsg, '');
-      busy(button, true);
-      try {
-        var b = await loadBackend();
-        pending = mode === 'register'
-          ? { email: email, fullName: f.name.value.trim(), organization: f.org.value.trim(), createUser: true, next: '../modell-testen.html' }
-          : { email: email, createUser: false, next: '../modell-testen.html' };
-        await b.sendEmailCode(pending);
-        step = 'code';
-        f.code.value = '';
-        fieldErr(f.code, '');
-        startCooldown();
-        render();
-        f.code.focus();
-      } catch (err) {
-        msg(startMsg, errText(err), 'error');
-      } finally {
-        busy(button, false);
-      }
-    });
+      ok = fieldErr(f.email, !email ? 'Bitte ausfüllen.' : !EMAIL_RE.test(email) ? 'Bitte eine gültige E-Mail-Adresse eingeben.' : '') && ok;
+      ok = fieldErr(f.password, !pw ? 'Bitte ausfüllen.' : reg && pw.length < 8 ? 'Mindestens 8 Zeichen.' : pw.length > 72 ? 'Höchstens 72 Zeichen.' : '') && ok;
+      if (reg) ok = fieldErr(f.consent, f.consent.checked ? '' : 'Bitte stimmen Sie zu, um ein Konto anzulegen.') && ok;
+      if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
 
-    codeForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      var code = f.code.value.replace(/\s+/g, '');
-      if (!fieldErr(f.code, /^\d{6,10}$/.test(code) ? '' : 'Bitte den Code aus der E-Mail eingeben (6 bis 10 Ziffern).')) { f.code.focus(); return; }
-      var button = codeForm.querySelector('button[type="submit"]');
-      msg(codeMsg, '');
-      busy(button, true);
+      msg(formMsg, '');
+      busy(true);
       try {
         var b = await loadBackend();
-        setUser(await b.verifyEmailCode(pending.email, code));
+        if (reg) {
+          var res = await b.signUp({ email: email, password: pw, fullName: name, organization: org });
+          if (res && res.needsConfirmation) {
+            /* Supabase verlangt eine Bestätigung der Adresse per Link. */
+            sentTo = email;
+            f.password.value = '';
+            step = 'check';
+            render();
+            steps.check.querySelector('.btn').focus();
+            return;
+          }
+        } else {
+          await b.signIn({ email: email, password: pw });
+        }
+        f.password.value = '';
+        setUser(await b.getUser());
         step = 'done';
         render();
         steps.done.querySelector('.btn').focus();
       } catch (err) {
-        msg(codeMsg, errText(err), 'error');
-        f.code.select();
-      } finally {
-        busy(button, false);
+        msg(formMsg, errText(err), 'error');
+        busy(false);
       }
     });
 
-    resendBtn.addEventListener('click', async function () {
-      if (!pending || cooldown > 0) return;
-      resendBtn.disabled = true;
-      try {
-        var b = await loadBackend();
-        await b.sendEmailCode(pending);
-        msg(codeMsg, 'Ein neuer Code ist unterwegs.', 'ok');
-        startCooldown();
-      } catch (err) {
-        msg(codeMsg, errText(err), 'error');
-        renderResend();
-      }
-    });
-    f.code.addEventListener('input', function () {
-      var v = f.code.value.replace(/\D+/g, '').slice(0, 10);
-      if (v !== f.code.value) f.code.value = v;
-    });
     /* Ein Hinweis verschwindet, sobald das Feld bearbeitet wird. */
-    [f.name, f.org, f.email, f.consent, f.code].forEach(function (input) {
+    [f.name, f.org, f.email, f.password, f.consent].forEach(function (input) {
       input.addEventListener(input.type === 'checkbox' ? 'change' : 'input', function () {
         if (input.getAttribute('aria-invalid') === 'true') fieldErr(input, '');
       });

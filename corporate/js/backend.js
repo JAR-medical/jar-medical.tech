@@ -15,12 +15,7 @@
 // signUp({email, password, fullName, organization})
 //                                        → {needsConfirmation: boolean}
 // signIn({email, password})              → {id, email}
-// getOAuthProviders()                    → string[] — providers switched on in the project (async)
-// signInWithOAuth(provider, {next})      redirects away; resolves only on failure paths
-// sendEmailCode({email, fullName, organization, createUser, next})
-//                                        → void; mails a one-time code. createUser=false
-//                                          rejects "no-account" for unknown addresses
-// verifyEmailCode(email, code)           → {id, email}; signs in (rejects "invalid-code")
+// signInWithOAuth(provider)              redirects away; resolves only on failure paths
 // sendPasswordReset(email)               → void (mail links to reset.html)
 // updatePassword(password)               → void (needs the recovery session from the mail link)
 // signOut()                              → void
@@ -69,7 +64,7 @@ export class PortalError extends Error {
   // code: "invalid-credentials" | "email-not-confirmed" | "weak-password" |
   //       "user-exists" | "not-signed-in" | "forbidden" | "duplicate" |
   //       "invalid-input" | "profile-incomplete" | "rate-limited" | "network" |
-  //       "unsupported" | "invalid-code" | "no-account" | "limit-reached" |
+  //       "unsupported" | "limit-reached" |
   //       "unavailable" (database part not installed yet) | "unknown"
   constructor(code, message) {
     super(message || code);

@@ -6,12 +6,6 @@
 import { createClient } from "../vendor/supabase/supabase-js.js";
 
 const PORTAL_CODES = new Set(["forbidden", "not-signed-in", "invalid-input", "duplicate", "profile-incomplete", "limit-reached"]);
-const SUPPORTED_OAUTH = ["google", "azure", "github", "apple"];
-// Where a mail link or an OAuth sign-in may send the user back to. Paths are
-// relative to corporate/; each must also be listed under Supabase →
-// Authentication → URL Configuration → Redirect URLs.
-const RETURN_PAGES = new Set(["dashboard.html", "reset.html", "../modell-testen.html"]);
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function createBackend(CONFIG, PortalError) {
   const sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, {
@@ -22,29 +16,6 @@ export function createBackend(CONFIG, PortalError) {
   // Resolved against this module, so the portal pages and the main site's
   // modell-testen.html (which loads this backend too) get the same URLs.
   const pageUrl = (file) => new URL("../" + file, import.meta.url).href;
-  const returnUrl = (next, fallback) => pageUrl(RETURN_PAGES.has(next) ? next : fallback);
-
-  // Which OAuth buttons to offer: whatever the Supabase project has switched
-  // on (public GET /auth/v1/settings), so a provider enabled in the dashboard
-  // shows up without a code change. CONFIG.OAUTH_PROVIDERS is the fallback
-  // when the settings cannot be read.
-  let providersPromise = null;
-  function getOAuthProviders() {
-    if (!providersPromise) {
-      providersPromise = (async () => {
-        try {
-          const res = await fetch(`${CONFIG.SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: CONFIG.SUPABASE_ANON_KEY } });
-          if (!res.ok) throw new Error(String(res.status));
-          const settings = await res.json();
-          return SUPPORTED_OAUTH.filter((p) => settings?.external?.[p] === true);
-        } catch {
-          providersPromise = null; // try again next time
-          return oauthProviders.filter((p) => SUPPORTED_OAUTH.includes(p));
-        }
-      })();
-    }
-    return providersPromise;
-  }
 
   // Translate Supabase/PostgREST/Auth errors into PortalError codes.
   function fail(error) {
@@ -58,8 +29,6 @@ export function createBackend(CONFIG, PortalError) {
     else if (code === "email_not_confirmed" || /email not confirmed/i.test(msg)) mapped = "email-not-confirmed";
     else if (code === "weak_password" || /password should be/i.test(msg)) mapped = "weak-password";
     else if (code === "user_already_exists" || /already registered/i.test(msg)) mapped = "user-exists";
-    else if (code === "otp_expired" || /token has expired or is invalid/i.test(msg)) mapped = "invalid-code";
-    else if (code === "otp_disabled" || /signups not allowed for otp/i.test(msg)) mapped = "no-account";
     else if (code === "email_address_invalid") mapped = "invalid-input";
     else if (code === "PGRST202" || code === "PGRST205" || code === "42P01" || code === "42883") mapped = "unavailable"; // schema not installed yet
     else if (code.startsWith("over_") || status === 429) mapped = "rate-limited";
@@ -111,7 +80,6 @@ export function createBackend(CONFIG, PortalError) {
   return {
     mode: "supabase",
     oauthProviders,
-    getOAuthProviders,
     apiEndpoint: String(CONFIG.API_ENDPOINT || "").trim(),
 
     // ── Auth ──────────────────────────────────────────────────────────────
@@ -144,44 +112,9 @@ export function createBackend(CONFIG, PortalError) {
       return { id: data.user.id, email: data.user.email ?? "" };
     },
 
-    async signInWithOAuth(provider, { next } = {}) {
-      if (!(await getOAuthProviders()).includes(provider)) throw new PortalError("unsupported");
-      await run(sb.auth.signInWithOAuth({ provider, options: { redirectTo: returnUrl(next, "dashboard.html") } }));
-    },
-
-    // Passwordless: Supabase mails a one-time code (and a link). With
-    // createUser an unknown address gets a new account, filled from
-    // fullName/organization by the handle_new_user trigger; without it an
-    // unknown address is refused with "no-account". The "Confirm signup" and
-    // "Magic Link" mail templates must contain {{ .Token }} for the code.
-    async sendEmailCode({ email, fullName, organization, createUser, next } = {}) {
-      const addr = clean(email).toLowerCase();
-      if (!EMAIL_RE.test(addr) || addr.length > 254) throw new PortalError("invalid-input");
-      const options = { shouldCreateUser: !!createUser, emailRedirectTo: returnUrl(next, "dashboard.html") };
-      if (createUser) {
-        const name = clean(fullName), org = clean(organization);
-        if (!name || name.length > 120 || org.length > 120) throw new PortalError("invalid-input");
-        options.data = { full_name: name, organization: org };
-      }
-      await run(sb.auth.signInWithOtp({ email: addr, options }));
-    },
-
-    // Confirms the code from the mail. "email" covers sign-in codes and
-    // first-time confirmation; "signup" is the older type for the latter.
-    async verifyEmailCode(email, code) {
-      const addr = clean(email).toLowerCase();
-      const token = String(code ?? "").replace(/\s+/g, "");
-      if (!/^\d{6,10}$/.test(token)) throw new PortalError("invalid-code");
-      let data;
-      try {
-        data = await run(sb.auth.verifyOtp({ email: addr, token, type: "email" }));
-      } catch (e) {
-        if (e.code !== "invalid-code") throw e;
-        data = await run(sb.auth.verifyOtp({ email: addr, token, type: "signup" }));
-      }
-      const u = data?.user ?? data?.session?.user;
-      if (!u) throw new PortalError("invalid-code");
-      return { id: u.id, email: u.email ?? addr };
+    async signInWithOAuth(provider) {
+      if (!oauthProviders.includes(provider)) throw new PortalError("unsupported");
+      await run(sb.auth.signInWithOAuth({ provider, options: { redirectTo: pageUrl("dashboard.html") } }));
     },
 
     async sendPasswordReset(email) {
