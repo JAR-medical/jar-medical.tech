@@ -1,7 +1,8 @@
 /* ==========================================================================
    Modell testen (modell-testen.html)
-   1. Übungsfilm: Marke "Sprache erkannt", Transkript und Befund laufen
-      zeitgleich zu den gesprochenen Sätzen mit (CUES).
+   1. Übungsfilm: startet von selbst mit Ton (stumm, bis die Seite berührt
+      wird, wenn der Browser das verlangt), läuft einmal. Marke "Sprache
+      erkannt", Transkript und Befund laufen zu den Sätzen mit (CUES).
    2. Selbst sprechen: Mikrofon, Spracherkennung live (Pegel gegen ein
       mitlaufendes Grundrauschen), Aufnahme zum Anhören. Gesendet wird nur,
       wenn data-endpoint an [data-mt-rec] gesetzt ist: dann geht die Aufnahme
@@ -49,28 +50,24 @@
     var stateEl = stage.querySelector('[data-mt-state]');
     var sayEl = stage.querySelector('[data-mt-say]');
     var fieldEl = stage.querySelector('[data-mt-field]');
-    var soundBtn = stage.querySelector('[data-mt-sound]');
-    var pauseBtn = stage.querySelector('[data-mt-pause]');
     var playCover = stage.querySelector('[data-mt-play]');
+    var playTxt = stage.querySelector('[data-mt-play-txt]');
     var IDLE_FIELD = fieldEl ? fieldEl.textContent : '';
 
-    var visible = true, userPaused = false, raf = 0;
+    /* shouldRun: Der Film soll laufen, solange er zu sehen ist. Er startet von
+       selbst, läuft einmal durch und wartet dann auf "Noch einmal abspielen". */
+    var visible = true, shouldRun = !reduceMotion, raf = 0;
     var last = { say: null, cue: undefined, speech: null };
     var levels = bars.map(function () { return 0.15; });
 
     video.removeAttribute('controls'); /* ohne JavaScript bleiben die Bedienelemente */
-    video.muted = true;
+    video.loop = false;
 
     function labels() {
       var on = stage.dataset.speech === 'on';
-      var txt = on ? 'Sprache erkannt' : (video.paused ? 'Pausiert' : 'Hört zu');
+      var txt = video.ended ? 'Film zu Ende' : on ? 'Sprache erkannt' : (video.paused ? 'Pausiert' : 'Hört zu');
       if (liveEl) liveEl.textContent = txt;
       if (stateEl) stateEl.textContent = txt;
-      if (soundBtn) {
-        soundBtn.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
-        soundBtn.querySelector('span').textContent = video.muted ? 'Ton an' : 'Ton aus';
-      }
-      if (pauseBtn) pauseBtn.querySelector('span').textContent = video.paused ? 'Abspielen' : 'Pause';
     }
 
     function showField(cue) {
@@ -121,36 +118,79 @@
     }
     function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
-    function play() {
+    function showCover(text) {
+      if (!playCover) return;
+      if (playTxt) playTxt.textContent = text;
+      playCover.hidden = false;
+    }
+
+    /* Ton ist an. Browser lassen Ton erst nach einer Berührung der Seite zu:
+       Wird das abgelehnt, läuft der Film stumm weiter und der Ton kommt mit
+       dem ersten Klick, Tippen oder Tastendruck irgendwo auf der Seite. */
+    var gestureArmed = false;
+    function unmuteOnGesture() {
+      if (gestureArmed) return;
+      gestureArmed = true;
+      function go() {
+        ['click', 'touchend', 'keydown'].forEach(function (t) { document.removeEventListener(t, go, true); });
+        video.muted = false;
+      }
+      ['click', 'touchend', 'keydown'].forEach(function (t) { document.addEventListener(t, go, true); });
+    }
+    function play(fromUser) {
+      if (fromUser) video.muted = false;
       var pr = video.play();
-      if (pr && pr.catch) pr.catch(function () { if (playCover) playCover.hidden = false; labels(); });
+      if (!pr || !pr.catch) return;
+      pr.catch(function (err) {
+        if (err && err.name === 'AbortError') return; /* von pause() unterbrochen */
+        if (!video.muted) {
+          video.muted = true;
+          unmuteOnGesture();
+          video.play().catch(function (e) {
+            if (e && e.name === 'AbortError') return;
+            shouldRun = false;
+            showCover('Film abspielen');
+          });
+        } else {
+          shouldRun = false;
+          showCover('Film abspielen');
+        }
+      });
+    }
+    /* Läuft nur, solange der Film zu sehen ist (Bild im Fenster, Tab vorne). */
+    function sync() {
+      var shown = visible && !document.hidden;
+      if (shouldRun && shown && video.paused && !video.ended) play(false);
+      else if (!shown && !video.paused) video.pause();
     }
 
     video.addEventListener('play', function () { if (playCover) playCover.hidden = true; labels(); kick(); });
     video.addEventListener('pause', labels);
+    video.addEventListener('ended', function () {
+      shouldRun = false;
+      showCover('Noch einmal abspielen');
+      labels();
+      kick();
+    });
     video.addEventListener('seeked', kick);
     video.addEventListener('timeupdate', function () { if (!raf) frame(); });
+    document.addEventListener('visibilitychange', sync);
 
-    if (soundBtn) soundBtn.addEventListener('click', function () {
-      video.muted = !video.muted;
-      if (!video.muted && video.paused) { userPaused = false; play(); }
-      labels();
+    if (playCover) playCover.addEventListener('click', function () {
+      if (video.ended) video.currentTime = 0;
+      shouldRun = true;
+      play(true);
     });
-    if (pauseBtn) pauseBtn.addEventListener('click', function () {
-      if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); }
-      labels();
-    });
-    if (playCover) playCover.addEventListener('click', function () { userPaused = false; play(); });
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
-        if (!visible && !video.paused) video.pause();
-        else if (visible && !userPaused && video.paused) play();
+        sync();
       }, { threshold: 0.2 }).observe(stage);
+    } else {
+      sync();
     }
-    if (reduceMotion) { userPaused = true; if (playCover) playCover.hidden = false; }
-    else play();
+    if (reduceMotion) showCover('Film abspielen');
 
     stage.dataset.speech = 'off';
     labels();

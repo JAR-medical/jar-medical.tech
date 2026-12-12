@@ -91,7 +91,7 @@
          gesprochenen Sätzen (Zeitmarken: assets/modell-testen.js, CUES). -->
     <figure class="mt-stage" data-mt-stage data-speech="off">
       <div class="mt-stage__frame">
-        <video width="960" height="540" muted playsinline loop controls preload="metadata"
+        <video width="960" height="540" playsinline controls preload="auto"
                poster="assets/video/modell-testen-uebung.webp"
                aria-label="Sicht durch die Helmkamera des Sichters bei einer Übung: Er spricht mit einer liegenden Patientin, prüft Atemweg, Atmung und Puls. Die Einblendung der AR-Brille zeigt jeden Satz als Text und füllt die Patientenkarte.">
           <source src="assets/video/modell-testen-uebung.mp4" type="video/mp4">
@@ -102,7 +102,7 @@
           <span class="mt-live__txt" data-mt-live>Hört zu</span>
         </p>
         <button class="mt-stage__play" type="button" data-mt-play hidden>
-          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>Film abspielen
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg><span data-mt-play-txt>Film abspielen</span>
         </button>
       </div>
       <div class="mt-konsole">
@@ -117,14 +117,6 @@
         <div>
           <p class="mt-k__t">Erkannt</p>
           <p class="mt-field" data-mt-field>Wartet auf einen Befund</p>
-        </div>
-        <div class="mt-k--ctrl">
-          <button class="mt-knopf" type="button" data-mt-sound aria-pressed="false">
-            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4.2h2.2L6.8 1.6v8.8L3.7 7.8H1.5z" fill="currentColor"/><path d="M8.6 3.6c.8.7.8 4.1 0 4.8M10 2.4c1.6 1.4 1.6 5.8 0 7.2" fill="none" stroke="currentColor" stroke-width="1"/></svg><span>Ton aus</span>
-          </button>
-          <button class="mt-knopf" type="button" data-mt-pause>
-            <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" fill="currentColor"/></svg><span>Pause</span>
-          </button>
         </div>
       </div>
       <figcaption class="mt-stage__cap">Übung mit den Johannitern, 16.11.2026 · Helmkamera des
