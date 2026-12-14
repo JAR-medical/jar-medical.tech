@@ -92,6 +92,21 @@
 }
 
 /* ---- Fuer Redaktionen ---------------------------------------------------- */
+/* Elevator Pitch: Film links, Text rechts, auf derselben 1-px-Fuge wie die
+   Zellen darunter. */
+.p-pitch{
+  display:grid;gap:1px;margin-top:var(--s4);
+  background:var(--line);border:1px solid var(--line);
+}
+@media (min-width:940px){.p-pitch{grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr)}}
+.p-pitch__film{background:var(--night);display:grid;align-items:center}
+.p-pitch__film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--night)}
+.p-pitch__text{background:var(--paper);padding:clamp(18px,2.4vw,28px);display:grid;gap:10px;align-content:start}
+.p-pitch__text h3{font-size:var(--t-h2s);letter-spacing:-.025em;margin:0}
+.p-pitch__text p{margin:0;color:var(--text-2);font-size:var(--t-text)}
+.p-pitch__text .p-links{margin-top:6px;border-top:1px solid var(--line);padding-top:4px}
+.p-pitch + .u-zellen{margin-top:var(--s3)}
+
 .p-logos{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
 .p-logos span{display:grid;place-items:center;padding:22px 12px;background:var(--paper)}
 .p-logos span.p-logos--nacht{background:var(--night)}
