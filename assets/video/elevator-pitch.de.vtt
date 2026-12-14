@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:00.210 --> 00:00:02.990
+Im Katastrophenfall zählt jede Sekunde.
+
+00:00:04.030 --> 00:00:06.230
+Im Krisenfall kann es für Einsatzleiter
+
+00:00:06.240 --> 00:00:08.700
+schnell sehr unübersichtlich werden.
+
+00:00:09.620 --> 00:00:12.180
+Aber Sanitäter haben alle Hände voll zu tun.
+
+00:00:12.510 --> 00:00:15.220
+Aber für dieses Problem
+gibt’s bereits eine Lösung.
+
+00:00:15.250 --> 00:00:16.860
+Und die sieht so aus.
+
+00:00:18.240 --> 00:00:21.640
+Es gibt einen weiteren Vorteil
+im Workflow von Sanitätern.
+
+00:00:21.820 --> 00:00:24.560
+Und das ist, dass sie alles,
+was sie tun und sehen,
+
+00:00:24.600 --> 00:00:25.800
+artikulieren.
+
+00:00:25.930 --> 00:00:29.250
+Das heißt, am besten transkribieren wir
+alles mit unserem Mikrofon.
+
+00:00:29.550 --> 00:00:31.950
+Und dann können wir
+den Dokumentationsprozess
+
+00:00:31.960 --> 00:00:34.360
+so deutlich vereinfachen.
+
+00:00:34.930 --> 00:00:37.400
+Hierfür trainierten wir ein
+State-of-the-Art-Transkriptionsmodell
+
+00:00:37.400 --> 00:00:38.940
+mit einer neuen Architektur.
+
+00:00:40.920 --> 00:00:42.520
+Und Einsatzleiter bekommen eine
+
+00:00:42.530 --> 00:00:44.790
+interaktive, hochgenaue Karte.
+
+00:00:46.370 --> 00:00:48.360
+Dort sehen wir die Patienten,
+
+00:00:48.370 --> 00:00:50.430
+Einsatzwagen, Sanitäter
+
+00:00:50.680 --> 00:00:52.850
+und interaktive Karten.
+
+00:00:53.140 --> 00:00:56.580
+So können wir größere Flächen
+schneller erfassen.

@@ -7,6 +7,11 @@ The static site served at https://jar-medical.tech/ by GitHub Pages from the
 project, preserving the article's `?reduced=true` parameter. A meta refresh
 and clickable article link provide fallbacks when JavaScript is disabled.
 
+`/demo-video/` (also `/demo-video`) shows only the one-minute demo video
+(elevator pitch), the same `assets/video/elevator-pitch.mp4` as the press page,
+with a JPEG poster and German/English subtitles taken from the source file.
+The source is in the team Nextcloud under Marketing Material.
+
 `/info/` introduces the project through photographs, with transcription as the
 focus, early partner logos and live-demo links, and links to the sector pages.
 German content works without JavaScript; English, mobile navigation and the
