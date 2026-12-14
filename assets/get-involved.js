@@ -25,7 +25,7 @@
     },
     linux: {
       label: 'Für Linux herunterladen (.AppImage)',
-      href: DL_BASE + 'JAR-Compute-Linux-x64.AppImage',
+      href: DL_BASE + 'JAR-Compute-Linux-x86_64.AppImage',
     },
   };
 
