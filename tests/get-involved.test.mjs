@@ -31,10 +31,9 @@ test('get-involved.html exists, parses cleanly, and covers macOS, Windows, and L
   assert.equal(app.name, 'J.A.R. Compute');
 });
 
-test('main Clinical-Grid pages link to get-involved.html in navigation and footer', () => {
+test('get-involved.html stays unlisted from the main landing page and other nav bars for now', () => {
   for (const page of ['index.html', 'modell-testen.html', 'team.html', 'katastrophenschutz.html']) {
     const html = readText(page);
-    const matches = html.match(/href="get-involved\.html"/g) || [];
-    assert.ok(matches.length >= 2, `${page} should link to get-involved.html in header and footer`);
+    assert.doesNotMatch(html, /href="get-involved\.html"/, `${page} should not link to get-involved.html while unlisted`);
   }
 });
