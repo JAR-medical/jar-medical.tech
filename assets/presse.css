@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Presse / Medienraum im Clinical-Grid-Design (Design 103)
+   Setzt assets/site.css und assets/unterseite.css voraus und nutzt nur deren
+   Tokens. Ergaenzt, was nur der Medienraum braucht: Fotostrecke, Liste der
+   Berichte, Logo-Vorschau und den Bildbetrachter.
+   ========================================================================== */
+
+/* ---- Auszeichnung: Text links, Fakten rechts ----------------------------- */
+.p-preis{display:grid;gap:var(--s4)}
+@media (min-width:940px){.p-preis{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:clamp(32px,5vw,72px)}}
+.p-preis .lead{margin:0;max-width:56ch}
+.p-preis dl{margin:0}
+
+/* ---- Fotos: ein Anlass pro Zeile, Titel links, Bilder rechts ------------- */
+.p-anlass{
+  display:grid;gap:var(--s3);
+  padding:clamp(20px,3vh,28px) 0;border-top:1px solid var(--line);
+}
+.p-anlass:first-of-type{margin-top:var(--s4)}
+@media (min-width:900px){.p-anlass{grid-template-columns:minmax(200px,.32fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}}
+.p-anlass__kopf{display:grid;gap:6px;align-content:start}
+.p-anlass__kopf h3{font-size:var(--t-h3);margin:0;max-width:22ch}
+.p-anlass__kopf time{
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+}
+.p-bilder{display:grid;gap:clamp(12px,1.6vw,18px)}
+@media (min-width:620px){.p-bilder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.p-bild{margin:0;display:grid;align-content:start}
+.p-bild__link{
+  position:relative;display:block;overflow:hidden;
+  border:1px solid var(--line);background:var(--surface);
+}
+.p-bild__link img{
+  display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
+  transition:transform 900ms var(--ease-surface);
+}
+.p-bild--oben .p-bild__link img{object-position:50% 0}
+/* Kleine Mono-Marke in der Ecke: zeigt, dass sich das Bild vergroessern laesst. */
+.p-bild__link::after{
+  content:"+";position:absolute;right:0;bottom:0;
+  width:30px;height:30px;display:grid;place-items:center;
+  background:var(--paper);border-top:1px solid var(--line);border-left:1px solid var(--line);
+  font-family:var(--mono);font-size:15px;color:var(--ink);
+  transition:background 200ms var(--ease-state),color 200ms var(--ease-state);
+}
+.p-bild__link:hover img,.p-bild__link:focus-visible img{transform:scale(1.025)}
+.p-bild__link:hover::after,.p-bild__link:focus-visible::after{background:var(--cobalt);color:var(--paper)}
+.p-bild figcaption{
+  display:grid;gap:4px;padding-top:10px;margin-top:10px;border-top:1px solid var(--line-strong);
+}
+.p-bild__text{font-size:var(--t-klein);line-height:1.45;color:var(--text-2);text-wrap:pretty}
+.p-bild__quelle{font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.05em;color:var(--muted)}
+
+/* ---- Berichte: Datum, Quelle, Titel als Zeilen im Raster ----------------- */
+.p-berichte{list-style:none;margin:var(--s4) 0 0;padding:0;border-top:1px solid var(--ink)}
+.p-bericht{
+  position:relative;display:grid;gap:6px 24px;
+  padding:clamp(16px,2.4vh,22px) 0;border-bottom:1px solid var(--line);
+}
+@media (min-width:860px){
+  .p-bericht{grid-template-columns:96px minmax(150px,.3fr) minmax(0,1fr) 24px;align-items:baseline}
+}
+.p-bericht time{font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.08em;color:var(--muted)}
+.p-bericht__quelle{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.p-bericht__quelle b{font-size:var(--t-text);font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.p-bericht__art{
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);
+}
+.p-bericht__abo{
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line-strong);padding:1px 6px;
+}
+.p-bericht__inhalt{display:grid;gap:6px}
+.p-bericht h3{font-size:clamp(1.05rem,1.5vw,1.25rem);letter-spacing:-.015em;line-height:1.25;margin:0;max-width:52ch}
+.p-bericht h3 a{color:var(--ink);text-decoration:none;transition:color 180ms var(--ease-state)}
+/* Die ganze Zeile ist klickbar; der Titel bleibt der eine Link fuer Screenreader. */
+.p-bericht h3 a::after{content:"";position:absolute;inset:0}
+.p-bericht p{margin:0;font-size:var(--t-klein);line-height:1.5;color:var(--text-2);max-width:64ch}
+.p-bericht__auch{font-size:var(--t-klein);color:var(--muted)}
+.p-bericht__auch a{position:relative;z-index:1;color:var(--text-2);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.p-bericht__auch a:hover{color:var(--cobalt);border-color:var(--cobalt)}
+.p-bericht__pfeil{
+  font-family:var(--font);color:var(--cobalt);justify-self:end;
+  transition:transform 200ms var(--ease-state);
+}
+.p-bericht:hover h3 a,.p-bericht h3 a:focus-visible{color:var(--cobalt)}
+.p-bericht:hover .p-bericht__pfeil{transform:translate(2px,-2px)}
+@media (max-width:859px){
+  .p-bericht__pfeil{position:absolute;right:0;top:clamp(16px,2.4vh,22px)}
+  .p-bericht time{padding-right:28px}
+}
+
+/* ---- Fuer Redaktionen ---------------------------------------------------- */
+.p-logos{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.p-logos span{display:grid;place-items:center;padding:22px 12px;background:var(--paper)}
+.p-logos span.p-logos--nacht{background:var(--night)}
+.p-logos img{width:100%;max-width:150px;height:auto}
+.p-links{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.p-links li{padding:9px 0;border-top:1px solid var(--line);font-size:var(--t-klein)}
+.p-links li:first-child{border-top:0}
+.p-links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong);transition:color 180ms var(--ease-state),border-color 180ms var(--ease-state)}
+.p-links a:hover{color:var(--cobalt);border-color:var(--cobalt)}
+
+/* ---- Bildbetrachter ------------------------------------------------------
+   Nacht als Grund, Linien statt Schatten, Mono fuer Bildzeile und Quelle.
+   Ohne JavaScript oeffnen die Links einfach die grosse Datei. */
+.p-lb{
+  width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;
+  background:var(--night);color:var(--paper);
+}
+.p-lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.p-lb::backdrop{background:rgba(14,16,19,.92)}
+.p-lb__leiste{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:10px var(--pad);border-bottom:1px solid #2b3035;
+  font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.12em;text-transform:uppercase;color:var(--hell-3);
+}
+/* Das Bild liegt absolut in der Buehne: so bestimmt die Grid-Zeile die Hoehe,
+   nicht das Bild, und Hochformate laufen nicht ueber die Bildzeile. */
+.p-lb__buehne{position:relative;min-height:0;--lb-y:clamp(12px,3vh,28px);--lb-x:clamp(56px,8vw,96px)}
+.p-lb__buehne img{
+  position:absolute;inset:var(--lb-y) var(--lb-x);margin:auto;
+  max-width:calc(100% - 2 * var(--lb-x));max-height:calc(100% - 2 * var(--lb-y));
+  object-fit:contain;border:1px solid #2b3035;
+}
+.p-lb button{
+  width:44px;height:44px;display:grid;place-items:center;padding:0;cursor:pointer;
+  background:transparent;color:var(--paper);border:1px solid #3a4044;
+  font-family:var(--mono);font-size:18px;line-height:1;
+  transition:background 180ms var(--ease-state),color 180ms var(--ease-state),border-color 180ms var(--ease-state);
+}
+.p-lb button:hover,.p-lb button:focus-visible{background:var(--paper);color:var(--night);border-color:var(--paper)}
+.p-lb__prev,.p-lb__next{position:absolute;top:50%;transform:translateY(-50%)}
+.p-lb__prev{left:clamp(6px,2vw,24px)}
+.p-lb__next{right:clamp(6px,2vw,24px)}
+.p-lb__text{
+  margin:0;padding:12px var(--pad) 16px;border-top:1px solid #2b3035;
+  display:grid;gap:4px;max-width:none;
+}
+.p-lb__text b{font-weight:400;font-size:var(--t-klein);color:var(--paper);max-width:90ch}
+.p-lb__text span{font-family:var(--mono);font-size:var(--t-mini);letter-spacing:.05em;color:var(--hell-3)}
+.p-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

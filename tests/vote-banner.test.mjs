@@ -87,14 +87,15 @@ test('all main public pages include the shared campaign assets', () => {
     return !page.includes('/') && page !== '404.html' && !/http-equiv="refresh"/i.test(readText(page));
   });
   // Die Seiten im neuen Design (Startseite seit 05.12.2026, Technik-Seiten und
-  // Unterseiten seit 07./08.12.2026) tragen das Kampagnen-Banner nicht: die
-  // Abstimmung endete am 09.11.2026 und wurde dort nicht uebernommen.
+  // Unterseiten seit 07./08.12.2026, Presse seit 14.12.2026) tragen das
+  // Kampagnen-Banner nicht: die Abstimmung endete am 09.11.2026 und wurde dort
+  // nicht uebernommen.
   const neuesDesign = ['index.html', 'sprachmodell.html', 'lagebild.html',
     'team.html', 'katastrophenschutz.html', 'rettungsdienst.html',
     'krankenhaus.html', 'pflegedienst.html', 'modell-testen.html',
-    'get-involved.html'];
+    'get-involved.html', 'presse.html'];
   const mitBanner = pages.filter((page) => !neuesDesign.includes(page));
-  assert.equal(mitBanner.length, 12);
+  assert.equal(mitBanner.length, 11);
   for (const page of mitBanner) {
     assert.match(readText(page), /assets\/vote-banner\.css\?v=1/, page);
     assert.match(readText(page), /assets\/vote-banner\.js\?v=1" defer/, page);
