@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch Deck: J.A.R. Medical (English)</title>
+<meta name="description" content="The J.A.R. Medical investor presentation: offline clinical speech AI and command software for mass casualty incidents.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1013">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jar-medical.tech/Pitch-Deck-en/">
+<meta property="og:title" content="Pitch Deck: J.A.R. Medical (English)">
+<meta property="og:description" content="The J.A.R. Medical investor presentation: offline clinical speech AI and command software for mass casualty incidents.">
+<meta property="og:image" content="https://jar-medical.tech/assets/pitch-deck/en/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png?v=b4c849a5" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=3d13811c">
+<link rel="preload" href="../assets/fonts/Archivo-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:500;font-display:swap;src:url('../assets/fonts/Archivo-500-normal.woff2') format('woff2')}
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+    background:#0e1013;color:#f4f4ee;
+    font:500 15px/1.5 'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  header{padding:clamp(16px,3vw,28px) clamp(16px,4vw,40px)}
+  header a{display:inline-block;line-height:0}
+  header img{height:30px;width:auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  header a.pdf{line-height:1.5;color:#f4f4ee;text-underline-offset:3px}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vw,24px);
+    padding:0 clamp(0px,4vw,40px)}
+  h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  main img{display:block;width:100%;max-width:1280px;height:auto;aspect-ratio:16/9;background:#f4f4ee;
+    border-radius:clamp(0px,1vw,10px)}
+  footer{display:flex;justify-content:center;gap:20px;padding:20px 16px 24px;font-size:13px}
+  footer a{color:#9aa09a;text-decoration:none}
+  footer a:hover,footer a:focus-visible{color:#f4f4ee;text-decoration:underline}
+  a:focus-visible{outline:2px solid #7b90ff;outline-offset:3px;border-radius:2px}
+</style>
+</head>
+<body>
+<header>
+  <a href="/" aria-label="J.A.R. Medical – home page"><img src="../assets/logo/jar-logo-dark.svg" alt="J.A.R. Medical" width="122" height="30"></a>
+  <a class="pdf" href="../assets/pitch-deck/JAR-Medical-Investor-Pitch-Deck-EN.pdf" download>Download PDF</a>
+</header>
+<main>
+  <h1>J.A.R. Medical investor presentation, Q4 2026</h1>
+  <img src="../assets/pitch-deck/en/01.webp" width="1920" height="1080" fetchpriority="high" alt="Slide 1: Speak, don’t type. The situation map follows. Offline clinical speech AI and command software for mass casualty incidents, built to scale into nursing and hospital care. 1st place, BWKI 2026 German national AI competition 4–5× higher recall of rare clinical terms, also under sirens Tested in live exercises with Johanniter and BRK Investor presentation, Q4 2026">
+  <img src="../assets/pitch-deck/en/02.webp" width="1920" height="1080" loading="lazy" alt="Slide 2: Problem Critical care is spoken. Documentation is broken. Exercise with Johanniter Munich, Neubiberg, 16 November 2026 At the patient 5 findings spoken in 12 seconds On the paper triage tag “Resp. distress, SK II” At command, 12–20 minutes later 2 of 5 findings arrive Nurses and hospital staff lose hours after every shift to the same gap. Cloud scribes cannot help: they need internet, fail under emergency noise and conflict with EU data rules. 02 / 11">
+  <img src="../assets/pitch-deck/en/03.webp" width="1920" height="1080" loading="lazy" alt="Slide 3: Solution Two views, one live patient record. Fully offline. At the patient. Paramedics speak as usual into the JAR leaf headset or AR glasses. Hands stay on the patient. In command. Transcripts become suggested patients, log entries and tasks. An operator accepts or rejects each one. 1 Speak into the JAR leaf, AR glasses or iPhone 2 Encrypted over the J.A.R. network to the stem, no internet needed 3 Transcribe with JAR Scribe, structure with a local LLM 4 An operator confirms every suggestion; the system never assigns a triage category 03 / 11">
+  <img src="../assets/pitch-deck/en/04.webp" width="1920" height="1080" loading="lazy" alt="Slide 4: System (DLR demo, November 2026) The whole chain runs today, on one local network. JAR leaf Body-worn node (Infineon PSoC Edge E84) with headset microphone. Sends 2-second audio blocks, AES-GCM encrypted. JAR stem Hub on an Arduino Ventuno Q: own Wi-Fi network, encrypted storage, signed receipts. No internet needed. Speech and AI JAR Scribe transcribes; a local Qwen2.5-7B drafts patients, log entries and tasks. J.A.R. Lagezentrum One web app for command: map, speech, aerial images, 3D, flood forecast, deployment, system. Verified end to end with the real JAR leaf on 29 November 2026. For the DLR demo the AI runs on a MacBook connected to the stem. 04 / 11">
+  <img src="../assets/pitch-deck/en/05.webp" width="1920" height="1080" loading="lazy" alt="Slide 5: Speech AI: JAR Scribe JAR Scribe catches the terms other models miss. Recall of rare clinical terms, with 5,000 terms loaded Clean speech 20.0% Qwen3-ASR as is 85.8% with JAR Scribe Sirens and diesel noise 11.7% 59.2% Drug name with dose, e.g. “2 mg” 0.0% 85.0% Measured locally on an RTX 5090 across 1,748 held-out German, medical and mass-casualty utterances. New words in 10 ms A hospital’s drug list or local street names load as plain text. No retraining, and zero false alarms in our tests. Made for noise and medicine Trained against sirens, diesel and 8 kHz radio. Beats Whisper large-v3 on medical speech (9.2% vs 11.6% WER), fire radio (24.2% vs 26.8%) and noisy radio (47.5% vs 55.9%). Runs on site Two commercial MIT/Apache-2.0 tiers: JAR Scribe Superfast at 20× real time on one GPU, JAR Scribe at 4.3% clean WER. No audio leaves the site. 05 / 11">
+  <img src="../assets/pitch-deck/en/06.webp" width="1920" height="1080" loading="lazy" alt="Slide 6: J.A.R. Lagezentrum One app for the whole incident. Demo mode: the Reizgas exercise of 16 November 2026, recorded camera and GPS data. Situation map one map, switchable layers, triage per section Speech transcripts and AI suggestions to accept or reject Aerial drone live view and photo analysis 3D Live3D map from drone and bodycam Flood forecast Neubiberg and Bavaria Incident sections, triage, log book (ETB) export System nodes, microphone level, AI status 06 / 11">
+  <img src="../assets/pitch-deck/en/07.webp" width="1920" height="1080" loading="lazy" alt="Slide 7: Spatial AI Drone, bodycam and terrain data become one 3D picture. Live3D: detection, depth and visual odometry on Bavarian 3D terrain (DGM1, LoD2, DOP20); a 3D tracker counts each vehicle once. Flood forecast for Neubiberg, computed locally with LISFLOOD-FP. 76% mAP@0.5 of our 8-class detector; uniformed responders: 91% 1 m terrain grid (DGM1) for the flood model, plus official LfU maps, DWD rain forecast and river gauges 1 timeline: every voice report placed on the map and in time 07 / 11">
+  <img src="../assets/pitch-deck/en/08.webp" width="1920" height="1080" loading="lazy" alt="Slide 8: Market Start where it is hardest. Then move into everyday care. Now Emergency services and civil protection 15,000+ ambulances and civil protection units in Germany, Austria and Switzerland Urgent need, public budgets, no offline competitor. 2027 Outpatient nursing 16,000+ nursing services in Germany JAR Scribe for iPhone is prototyped: speak the vitals, get a NEWS2 handover. 2028+ Hospitals 1,850+ hospitals in Germany with 1.7 million clinical staff Quiet rooms, dense vocabulary and on-premise rules favour local AI. Business model Emergency services: field kit (hardware) plus an annual software licence. Nursing and hospitals: monthly subscription per user. 08 / 11">
+  <img src="../assets/pitch-deck/en/09.webp" width="1920" height="1080" loading="lazy" alt="Slide 9: Competition No one else covers the whole chain. J.A.R. US cloud scribes Abridge, Nuance DAX Speech APIs Whisper, Deepgram, ElevenLabs Paper and radio Triage tags, tablets Works without a network Robust to sirens and radio noise Custom drugs and doses without retraining Patient data stays on site (GDPR, BSI) From the patient to command in one system yes partly no 09 / 11">
+  <img src="../assets/pitch-deck/en/10.webp" width="1920" height="1080" loading="lazy" alt="Slide 10: Traction 2026: from prototype to national prize and live exercise. 19 Sep Accepted into NVIDIA Inception Oct Sponsorpool Bayern grant and UnternehmerTUM scholarships 13 Nov 1st place at BWKI 2026, the German national AI competition, Tübingen 16 Nov Live mass-casualty exercise with Johanniter Munich and BRK: AR glasses, drone, live dashboard Nov ARD Brisant and Süddeutsche Zeitung; exchange with AssemblyAI and Princeton 29 Nov DLR demo: the whole system on one local network, verified end to end with the real JAR leaf Dec Public demo of the J.A.R. Lagezentrum at demo.jar-medical.tech (access on request) Award ceremony, BWKI 2026 10 / 11">
+  <img src="../assets/pitch-deck/en/11.webp" width="1920" height="1080" loading="lazy" alt="Slide 11: Team Three founders building AI, hardware and software in-house. Johannes Nirschl Speech AI and system architecture 1st place, BWKI 2026 Winner, Infineon Chips@School Early-entry student, LMU Munich TUM-XR Spatial Intelligence Team Alexander Kluge Edge hardware and applied research 1st place, BWKI 2026 1st prize, Jugend forscht federal final, chemistry 2026 Early-entry student, LMU Munich TUM-XR Spatial Intelligence Team Jonas Kaindl Command software and product 1st place, BWKI 2026 Leads the J.A.R. dashboard and mobile UX Co-designed the human-in-the-loop DV 100 workflow All three are UnternehmerTUM Makerspace scholars. Supported by JAR medical UG (haftungsbeschränkt), Neubiberg 11 / 11">
+</main>
+<footer>
+  <a href="/">jar-medical.tech</a>
+  <a href="/impressum.html">Legal notice</a>
+  <a href="/datenschutz.html">Privacy</a>
+</footer>
+</body>
+</html>

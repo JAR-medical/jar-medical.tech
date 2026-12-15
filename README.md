@@ -11,6 +11,13 @@ and clickable article link provide fallbacks when JavaScript is disabled.
 (elevator pitch), the same `assets/video/elevator-pitch.mp4` as the press page,
 with a JPEG poster and German/English subtitles taken from the source file.
 The source is in the team Nextcloud under Marketing Material.
+`/demo-video-de-60/` is the German address of the same page and the same video file.
+
+`/Pitch-Deck-en/` and `/Pitch-Deck-de/` show the investor pitch deck as slide
+images with a PDF download (files in `assets/pitch-deck/`, exported from the
+PDFs in the team Nextcloud under Decks/Pitch Deck). These addresses are
+case-sensitive. The deck pages and `/demo-video-de-60/` are `noindex` and
+therefore not in the sitemap.
 
 `/info/` introduces the project through photographs, with transcription as the
 focus, early partner logos and live-demo links, and links to the sector pages.
