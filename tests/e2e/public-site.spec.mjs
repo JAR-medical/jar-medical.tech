@@ -9,7 +9,10 @@ for (const filename of pages) {
     const response = await page.goto(`${baseURL}/${filename}`);
     expect(response.status()).toBe(200);
     await expect(page.locator('main h1').first()).toBeVisible();
-    await expect(page.locator('input[type="password"]')).toHaveCount(0);
+    // No visible password field on load: that is what the old preview gate showed.
+    // modell-testen.html has an account dialog with a password field, but the dialog
+    // stays closed until someone asks for an account, so it does not count.
+    await expect(page.locator('input[type="password"]:visible')).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 }
