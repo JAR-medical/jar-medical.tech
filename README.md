@@ -7,8 +7,9 @@ The static site served at https://jar-medical.tech/ by GitHub Pages from the
 project, preserving the article's `?reduced=true` parameter. A meta refresh
 and clickable article link provide fallbacks when JavaScript is disabled.
 
-`/demo-video/` (also `/demo-video`) plays the 60-second English pitch
-with English audio and selectable English subtitles. The German pitch is at
+`/demo-video/` plays the 60-second English pitch. `/demo-video-en-180/`
+plays the three-minute English pitch with chapter markers. Both include
+selectable English subtitles. The 60-second German pitch is at
 `/demo-video-de-60/`. The source videos are in the team Nextcloud under
 Marketing Material.
 
