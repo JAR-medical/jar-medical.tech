@@ -1,0 +1,88 @@
+WEBVTT
+
+1
+00:00:00.220 --> 00:00:02.640
+A paramedic says a drug name, a dose,
+
+2
+00:00:02.730 --> 00:00:04.300
+and a patient’s vital signs.
+
+3
+00:00:04.510 --> 00:00:07.770
+Somewhere between the patient,
+the radio and the command vehicle,
+
+4
+00:00:07.940 --> 00:00:10.200
+those words have to become a record
+
+5
+00:00:10.420 --> 00:00:11.990
+someone can act on.
+
+6
+00:00:12.200 --> 00:00:14.690
+We built JAR Medical
+to make that happen
+
+7
+00:00:14.720 --> 00:00:16.840
+while the responder keeps on working.
+
+8
+00:00:17.210 --> 00:00:19.980
+The body-worn JAR leaf captures the audio
+
+9
+00:00:20.080 --> 00:00:23.010
+and sends it over
+an encrypted local connection.
+
+10
+00:00:23.430 --> 00:00:25.890
+At the center of that workflow
+is JAR Scribe,
+
+11
+00:00:25.950 --> 00:00:27.470
+a speech recognition system
+
+12
+00:00:27.510 --> 00:00:29.840
+with an architecture we built ourselves.
+
+13
+00:00:30.070 --> 00:00:33.360
+The reviewer can compare the draft
+with the original words,
+
+14
+00:00:33.540 --> 00:00:36.150
+correct any field and confirm the record.
+
+15
+00:00:36.380 --> 00:00:39.790
+JAR Scribe recovered 59.2% of rare terms
+
+16
+00:00:39.820 --> 00:00:42.130
+against siren and diesel engine noise.
+
+17
+00:00:42.510 --> 00:00:44.730
+Aerial imagery adds the wider view.
+
+18
+00:00:45.230 --> 00:00:47.560
+The command map shows where the patients,
+
+19
+00:00:47.650 --> 00:00:50.490
+the responders
+and the response vehicles are.
+
+20
+00:00:54.080 --> 00:00:56.670
+That’s a workflow we’re building
+with JAR Medical.

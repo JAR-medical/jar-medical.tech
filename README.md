@@ -7,11 +7,10 @@ The static site served at https://jar-medical.tech/ by GitHub Pages from the
 project, preserving the article's `?reduced=true` parameter. A meta refresh
 and clickable article link provide fallbacks when JavaScript is disabled.
 
-`/demo-video/` (also `/demo-video`) shows only the one-minute demo video
-(elevator pitch), the same `assets/video/elevator-pitch.mp4` as the press page,
-with a JPEG poster and German/English subtitles taken from the source file.
-The source is in the team Nextcloud under Marketing Material.
-`/demo-video-de-60/` is the German address of the same page and the same video file.
+`/demo-video/` (also `/demo-video`) plays the 60-second English pitch
+with English audio and selectable English subtitles. The German pitch is at
+`/demo-video-de-60/`. The source videos are in the team Nextcloud under
+Marketing Material.
 
 `/Pitch-Deck-en/` and `/Pitch-Deck-de/` show the investor pitch deck as slide
 images with a PDF download (files in `assets/pitch-deck/`, exported from the
