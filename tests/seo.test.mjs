@@ -45,7 +45,7 @@ test('every sitemap entry carries a real lastmod date', () => {
   assert.equal(entries.length, locs.length);
   for (const entry of entries) {
     const date = (entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/) || [])[1];
-    assert.ok(date && !Number.isNaN(Date.parse(date)) && Date.parse(date) <= Date.now(), entry);
+    assert.ok(date && !Number.isNaN(Date.parse(date)) && date <= new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin' }), entry);
   }
 });
 

@@ -1,0 +1,187 @@
+WEBVTT
+
+00:00.210 --> 00:02.990
+Im Katastrophenfall zählt jede Sekunde.
+
+00:04.030 --> 00:06.230
+Im Krisenfall kann es für Einsatzleiter
+
+00:06.240 --> 00:08.700
+schnell sehr unübersichtlich werden.
+
+00:09.620 --> 00:12.180
+Aber Sanitäter haben alle Hände voll zu tun.
+
+00:12.510 --> 00:15.220
+Aber für dieses Problem
+gibt’s bereits eine Lösung.
+
+00:15.250 --> 00:16.860
+Und die sieht so aus.
+
+00:22.760 --> 00:26.160
+Es gibt einen weiteren Vorteil
+im Workflow von Sanitätern.
+
+00:26.340 --> 00:29.080
+Und das ist, dass sie alles,
+was sie tun und sehen,
+
+00:29.120 --> 00:30.320
+artikulieren.
+
+00:30.450 --> 00:33.770
+Das heißt, am besten transkribieren wir
+alles mit unserem Mikrofon.
+
+00:34.070 --> 00:36.470
+Und dann können wir
+den Dokumentationsprozess
+
+00:36.480 --> 00:38.880
+so deutlich vereinfachen.
+
+00:46.430 --> 00:49.290
+Wir haben alle Frontiermodelle getestet,
+die es zurzeit gibt.
+
+00:49.520 --> 00:52.270
+Und keine konnten die Abkürzungen
+
+00:52.290 --> 00:55.880
+oder die komplexen medizinischen
+Fachbegriffe richtig übersetzen.
+
+00:56.240 --> 00:58.560
+Also haben wir selber angefangen
+zu finetunen.
+
+00:58.680 --> 01:01.200
+Erst auf einem Cluster
+von alten Schulcomputern
+
+01:01.210 --> 01:03.250
+und mittlerweile auf gescheiter Hardware.
+
+01:03.870 --> 01:06.090
+Das Schwierigste war aber der Datensatz.
+
+01:06.340 --> 01:09.010
+Es gab nicht mal closed source
+genügend Daten,
+
+01:09.020 --> 01:11.250
+um ein sinnvolles Finetuning zu betreiben.
+
+01:11.590 --> 01:13.940
+Also haben wir angefangen
+mit Crowdsourcing.
+
+01:14.130 --> 01:16.160
+Wir haben unser eigenes Spiel gebaut,
+
+01:16.170 --> 01:18.490
+wir haben unsere eigene Website aufgesetzt
+
+01:18.500 --> 01:21.890
+und viele Sanitäter aus verschiedensten
+Hilfsorganisationen
+
+01:21.900 --> 01:25.680
+dazu motiviert, einzelne Phrasen
+einzusprechen,
+
+01:25.830 --> 01:29.070
+die täglichen Gebrauch
+im Katastrophenschutz haben.
+
+01:29.360 --> 01:32.780
+Und haben das dann als Trainingsdaten
+noch etwas modifiziert,
+
+01:32.800 --> 01:35.680
+mit Hintergrundgeräuschen,
+Sirenen et cetera,
+
+01:35.820 --> 01:38.310
+und hatten so einen
+ausreichenden Trainingssatz,
+
+01:38.320 --> 01:41.260
+mit dem wir dann anschließend
+auch benchmarken konnten.
+
+01:41.690 --> 01:44.160
+Hierfür trainierten wir ein
+State-of-the-Art-Transkriptionsmodell
+
+01:44.160 --> 01:45.700
+mit einer neuen Architektur.
+
+01:50.560 --> 01:53.500
+Mit dieser Brille können wir ganz viele
+verschiedene Sachen machen,
+
+01:53.520 --> 01:56.290
+vor allem, weil sie uns auch
+etwas Rechenleistung gibt.
+
+01:56.820 --> 01:59.030
+Deswegen nutzen wir diese Brillen,
+
+01:59.040 --> 02:02.910
+welche automatisch bereits eine 3D-Karte
+ihrer Umgebung erstellen,
+
+02:03.180 --> 02:06.820
+und nehmen dann die 3D-Karten
+aller anderen Sanitäter
+
+02:06.830 --> 02:09.220
+und fügen diese zu einer großen zusammen.
+
+02:09.570 --> 02:12.090
+Dadurch können präzise Patienten
+
+02:12.100 --> 02:14.890
+auf dieser Karte vermerkt werden.
+
+02:15.880 --> 02:18.120
+Das 3D-Mapping entsteht
+nicht nur durch die Brille,
+
+02:18.240 --> 02:20.220
+sondern auch über ein Fixed-Wing-System,
+
+02:20.290 --> 02:22.580
+welches einen Überblick von oben erschafft.
+
+02:23.370 --> 02:26.400
+Zurzeit nutzen wir noch
+eine normale Kamera.
+
+02:26.530 --> 02:29.640
+In der Zukunft wollen wir
+eine Wärmebildkamera benutzen,
+
+02:29.650 --> 02:31.750
+um Betroffene besser zu finden.
+
+02:33.120 --> 02:34.720
+Und Einsatzleiter bekommen eine
+
+02:34.730 --> 02:36.990
+interaktive, hochgenaue Karte.
+
+02:38.570 --> 02:40.560
+Dort sehen wir die Patienten,
+
+02:40.570 --> 02:42.630
+Einsatzwagen, Sanitäter
+
+02:42.880 --> 02:45.050
+und interaktive Karten.
+
+02:48.890 --> 02:52.330
+So können wir größere Flächen
+schneller erfassen.

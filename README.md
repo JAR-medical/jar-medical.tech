@@ -9,8 +9,9 @@ and clickable article link provide fallbacks when JavaScript is disabled.
 
 `/demo-video/` plays the 60-second English pitch. `/demo-video-en-180/`
 plays the three-minute English pitch with chapter markers. Both include
-selectable English subtitles. The 60-second German pitch is at
-`/demo-video-de-60/`. The source videos are in the team Nextcloud under
+selectable English subtitles. The German pitches are at `/demo-video-de-60/`
+and `/demo-video-de-180/`. The three-minute version includes German and
+English subtitles and chapter markers. The source videos are in the team Nextcloud under
 Marketing Material.
 
 `/Pitch-Deck-en/` and `/Pitch-Deck-de/` show the investor pitch deck as slide

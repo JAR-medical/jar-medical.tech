@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00.210 --> 00:02.990
+In a disaster, every second counts.
+
+00:04.030 --> 00:06.230
+In a crisis, incident commanders
+
+00:06.240 --> 00:08.700
+can quickly lose sight of the big picture.
+
+00:09.620 --> 00:12.180
+But paramedics have their hands full.
+
+00:12.510 --> 00:15.220
+There’s already a solution to this problem.
+
+00:15.250 --> 00:16.860
+And here’s what it looks like.
+
+00:22.760 --> 00:26.160
+There’s another advantage
+to the way paramedics work.
+
+00:26.340 --> 00:29.080
+They describe everything
+they do and see
+
+00:29.120 --> 00:30.320
+out loud.
+
+00:30.450 --> 00:33.770
+So we can use our microphone
+to transcribe everything.
+
+00:34.070 --> 00:36.470
+That makes the documentation process
+
+00:36.480 --> 00:38.880
+much simpler.
+
+00:46.430 --> 00:49.290
+We tested all the leading models
+available at the time.
+
+00:49.520 --> 00:52.270
+None could correctly transcribe
+the abbreviations
+
+00:52.290 --> 00:55.880
+or the complex medical terminology.
+
+00:56.240 --> 00:58.560
+So we started fine-tuning
+a model ourselves.
+
+00:58.680 --> 01:01.200
+We started on a cluster
+of old school computers.
+
+01:01.210 --> 01:03.250
+Now we have more powerful hardware.
+
+01:03.870 --> 01:06.090
+The hardest part was the dataset.
+
+01:06.340 --> 01:09.010
+Even proprietary datasets
+didn’t have enough data
+
+01:09.020 --> 01:11.250
+to fine-tune the model effectively.
+
+01:11.590 --> 01:13.940
+So we started crowdsourcing.
+
+01:14.130 --> 01:16.160
+We built our own game
+
+01:16.170 --> 01:18.490
+and set up our own website.
+
+01:18.500 --> 01:21.890
+We recruited paramedics from
+a range of relief organizations
+
+01:21.900 --> 01:25.680
+to record individual phrases
+
+01:25.830 --> 01:29.070
+they use every day
+in disaster response.
+
+01:29.360 --> 01:32.780
+We then adapted those recordings
+for training
+
+01:32.800 --> 01:35.680
+by adding background noise,
+sirens and other sounds.
+
+01:35.820 --> 01:38.310
+That gave us a large enough training set
+
+01:38.320 --> 01:41.260
+to benchmark the model as well.
+
+01:41.690 --> 01:44.160
+For this, we trained a state-of-the-art
+transcription model
+
+01:44.160 --> 01:45.700
+with a new architecture.
+
+01:50.560 --> 01:53.500
+There’s a lot we can do with this headset,
+
+01:53.520 --> 01:56.290
+especially since it has
+onboard computing power.
+
+01:56.820 --> 01:59.030
+That’s why we use these headsets.
+
+01:59.040 --> 02:02.910
+They automatically build a 3D map
+of their surroundings.
+
+02:03.180 --> 02:06.820
+We take the 3D maps
+from all the other paramedics
+
+02:06.830 --> 02:09.220
+and combine them into one large map.
+
+02:09.570 --> 02:12.090
+That lets us mark each patient’s
+
+02:12.100 --> 02:14.890
+precise location on the map.
+
+02:15.880 --> 02:18.120
+The headset is one source
+of our 3D mapping data.
+
+02:18.240 --> 02:20.220
+We also use a fixed-wing aircraft
+
+02:20.290 --> 02:22.580
+to get a view from above.
+
+02:23.370 --> 02:26.400
+We currently use a standard camera.
+
+02:26.530 --> 02:29.640
+In the future, we want
+to use a thermal camera
+
+02:29.650 --> 02:31.750
+to help locate people who need assistance.
+
+02:33.120 --> 02:34.720
+And incident commanders get
+
+02:34.730 --> 02:36.990
+a highly accurate, interactive map.
+
+02:38.570 --> 02:40.560
+We can see the patients,
+
+02:40.570 --> 02:42.630
+emergency vehicles, paramedics
+
+02:42.880 --> 02:45.050
+and interactive maps.
+
+02:48.890 --> 02:52.330
+That lets us cover larger areas faster.
