@@ -13,7 +13,8 @@ test('get-involved.html exists, parses cleanly, and covers macOS, Windows, and L
   assert.match(html, /data-gi-os="win"/);
   assert.match(html, /data-gi-os="linux"/);
   assert.match(html, /Stop Current Process/);
-  assert.match(html, /Postpone/);
+  assert.match(html, /Pause 4h/);
+  assert.match(html, /Uninstall App/);
   assert.match(html, /Ed25519/);
 
   // Parse inline scripts and external get-involved.js

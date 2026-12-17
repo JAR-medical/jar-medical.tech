@@ -98,7 +98,7 @@
       </div>
 
       <aside class="u-fakten" aria-label="Eckdaten">
-        <p class="u-fakten__t">J.A.R. Compute · v1.0</p>
+        <p class="u-fakten__t">J.A.R. Compute · v1.1</p>
         <dl>
           <div class="u-fakt">
             <dt>Plattformen</dt>
@@ -109,12 +109,12 @@
             <dd>OS-Kernel-Sandbox (Seatbelt / AppContainer / Landlock) + WebAssembly WASI — kein Zugriff auf Ihre Dateien</dd>
           </div>
           <div class="u-fakt">
-            <dt>Verbindung</dt>
-            <dd>Nur ausgehendes HTTPS — keine offenen Ports, kein Konto, kein Docker oder VPN nötig</dd>
+            <dt>Leerlauf &amp; Sichtbarkeit</dt>
+            <dd>Nahezu 0 % CPU im Standby ohne laufendes Projekt · Live-Panel für CPU, RAM &amp; aktives Forschungsprojekt</dd>
           </div>
           <div class="u-fakt">
             <dt>Kontrolle</dt>
-            <dd>Zustimmung beim ersten Start · Autostart abschaltbar · 1-Klick Stopp &amp; Verschieben</dd>
+            <dd>Zustimmung beim Start · Autostart · Stopp, Pause (4h / 12h / eigene Stunden) &amp; 1-Klick-Deinstallation</dd>
           </div>
         </dl>
         <div class="u-fakten__stand">
@@ -260,37 +260,37 @@
       </article>
       <article class="u-zelle">
         <span class="u-zelle__nr">03 · Steuern</span>
-        <h3>Stoppen oder Verschieben</h3>
-        <p>Über die Menüleiste, das System-Tray oder das Kontrollfenster können Sie jederzeit mit einem Klick den laufenden Prozess sofort abbrechen oder das Training für 30 Min., 2 Std., 4 Std. oder bis morgen verschieben.</p>
+        <h3>Live-Panel, Pause oder Deinstallation</h3>
+        <p>Ohne aktives Projekt bleibt die App im stromsparenden Standby. Läuft ein Forschungsprojekt, zeigt das Dashboard live CPU-, RAM-Auslastung und Projektfortschritt — mit 1-Klick-Stopp, Pause für 4 Std., 12 Std. oder eigene Stunden sowie direkter Deinstallation.</p>
       </article>
     </div>
 
     <div class="gi-control-preview">
       <div>
-        <p class="label" style="color:var(--cobalt-hell)">Direkte Steuerung in Menüleiste &amp; Fenster</p>
-        <h3 style="font-size:var(--t-h2s);color:var(--paper);margin:6px 0 10px">Zwei Knöpfe, sofortige Wirkung.</h3>
+        <p class="label" style="color:var(--cobalt-hell)">Direkte Steuerung in Menüleiste &amp; Dashboard</p>
+        <h3 style="font-size:var(--t-h2s);color:var(--paper);margin:6px 0 10px">Volle Transparenz, sofortige Kontrolle.</h3>
         <p>
-          <strong>Stop Current Process</strong> beendet den isolierten Rechenprozess sofort,
-          löscht den temporären Job-Ordner und pausiert bis zur manuellen Freigabe.
-          <strong>Postpone</strong> stoppt ebenfalls sofort und startet nach Ablauf Ihres
-          gewählten Zeitfensters automatisch wieder.
+          <strong>Stop Current Process</strong> beendet den isolierten Rechenprozess sofort
+          und löscht den temporären Job-Ordner. Mit <strong>Pause 4h / 12h</strong> oder einer
+          eigenen Stundenzahl pausiert die App automatisch und nimmt danach wieder auf — und
+          über <strong>Uninstall App</strong> entfernen Sie Autostart, Sandbox und App sauber.
         </p>
       </div>
       <div class="gi-control-preview__mock" aria-label="Vorschau der Bedienelemente in J.A.R. Compute">
         <div class="gi-mock__top">
-          <span>J.A.R. Compute · Kontrollfenster</span>
+          <span>J.A.R. Compute · Dashboard</span>
           <span class="gi-mock__dot"><i aria-hidden="true"></i>Sandbox aktiv</span>
         </div>
         <div class="gi-mock__btns">
           <div class="gi-mock__btn gi-mock__btn--stop">Stop Current Process</div>
-          <div class="gi-mock__btn gi-mock__btn--snooze">Postpone (2h)</div>
+          <div class="gi-mock__btn gi-mock__btn--snooze">Pause 4h / 12h</div>
         </div>
         <div class="gi-mock__chips">
-          <span>30 min</span>
-          <span>1 hour</span>
-          <span>2 hours</span>
           <span>4 hours</span>
-          <span>Until tomorrow</span>
+          <span>12 hours</span>
+          <span>Custom hours</span>
+          <span>Live CPU &amp; RAM</span>
+          <span>Uninstall App</span>
         </div>
       </div>
     </div>
