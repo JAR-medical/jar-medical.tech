@@ -1,45 +1,37 @@
 WEBVTT
 
-1
-00:00:00.000 --> 00:00:16.880
-The reporting problem
+00:00:00.000 --> 00:00:17.000
+Patient 1 at the training exercise
 
-2
-00:00:16.880 --> 00:00:29.360
-Patient identification
+00:00:17.000 --> 00:00:29.360
+The paramedic scans the tag
 
-3
-00:00:29.360 --> 00:00:40.320
-On-site processing
+00:00:29.360 --> 00:00:43.320
+Breathing, pulse and warmth
 
-4
-00:00:40.320 --> 00:00:56.160
-JAR Scribe and human review
+00:00:43.320 --> 00:00:54.280
+From microphone to local hub
 
-5
-00:00:56.160 --> 00:01:36.800
-Learning emergency terminology
+00:00:54.280 --> 00:01:01.080
+JAR Scribe drafts the report
 
-6
-00:01:36.800 --> 00:01:57.600
-Testing speech recognition
+00:01:01.080 --> 00:01:12.680
+The paramedic checks the recording
 
-7
-00:01:57.600 --> 00:02:11.320
-The Neubiberg exercise
+00:01:12.680 --> 00:01:30.640
+The operator finds Patient 1
 
-8
-00:02:11.320 --> 00:02:21.880
-Mapping from the air
+00:01:30.640 --> 00:01:52.960
+Recognizing words in noise
 
-9
-00:02:21.880 --> 00:02:33.480
-The command map
+00:01:52.960 --> 00:02:13.760
+Testing rare medical terms
 
-10
+00:02:13.760 --> 00:02:33.480
+How the map is built
+
 00:02:33.480 --> 00:02:43.120
-Terrain and flood simulation
+The flood simulation
 
-11
 00:02:43.120 --> 00:03:00.000
-From bedside to command
+One report, three perspectives

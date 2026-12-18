@@ -1,294 +1,218 @@
 WEBVTT
 
-1
-00:00:00.220 --> 00:00:02.640
-A paramedic says a drug name, a dose,
+00:00:00.120 --> 00:00:03.800 line:3% position:74% size:50%
+[Training exercise. Patient coughs.]
+Paramedic: Hello, can you hear me?
 
-2
-00:00:02.730 --> 00:00:04.300
-and a patient’s vital signs.
-
-3
-00:00:04.510 --> 00:00:07.770 line:5%
+00:00:04.175 --> 00:00:07.435 line:2%
 Somewhere between the patient,
 the radio and the command vehicle,
 
-4
-00:00:07.940 --> 00:00:10.200 line:5%
+00:00:07.605 --> 00:00:09.865 line:2%
 those words have to become a record
 
-5
-00:00:10.420 --> 00:00:11.990 line:5%
+00:00:10.085 --> 00:00:11.655 line:2%
 someone can act on.
 
-6
-00:00:12.200 --> 00:00:14.690
+00:00:11.865 --> 00:00:14.355 line:2%
 We built JAR Medical
 to make that happen
 
-7
-00:00:14.720 --> 00:00:16.840
+00:00:14.385 --> 00:00:16.505
 while the responder keeps on working.
 
-8
 00:00:17.250 --> 00:00:18.530
 Here’s how it works.
 
-9
 00:00:18.570 --> 00:00:21.230
 A responder scans the patient’s NFC tag
 
-10
-00:00:21.300 --> 00:00:23.080 line:5%
+00:00:21.300 --> 00:00:23.080 line:2%
 and speaks the findings aloud.
 
-11
-00:00:23.320 --> 00:00:25.950 line:5%
+00:00:23.320 --> 00:00:25.950 line:2%
 It gives the report a patient ID
 from the start,
 
-12
 00:00:26.040 --> 00:00:29.090
 so the team can see which patient
 the findings belong to.
 
-13
-00:00:29.600 --> 00:00:32.490
+00:00:29.480 --> 00:00:31.430 line:3% position:74% size:50%
+How’s your breathing?
+Is it hard to breathe?
+
+00:00:31.440 --> 00:00:33.180 line:3% position:74% size:50%
+– Yes.
+– Very hard?
+
+00:00:33.640 --> 00:00:35.880 line:3% position:74% size:50%
+Can I check your pulse?
+
+00:00:36.440 --> 00:00:39.120 line:3% position:74% size:50%
+Circulation. The pulse is regular
+and easy to feel.
+
+00:00:39.270 --> 00:00:41.080 line:3% position:74% size:50%
+Are you warm enough now?
+
+00:00:41.110 --> 00:00:42.840 line:3% position:74% size:50%
+Yes, the blanket helps.
+
+00:00:43.560 --> 00:00:46.450
 The body-worn JAR leaf captures the audio
 
-14
-00:00:32.530 --> 00:00:35.400
+00:00:46.490 --> 00:00:49.360
 and sends it over
 an encrypted local connection.
 
-15
-00:00:35.760 --> 00:00:38.050
+00:00:49.720 --> 00:00:52.010
 The hub processes it on site,
 
-16
-00:00:38.120 --> 00:00:40.180
+00:00:52.080 --> 00:00:54.140
 even when there’s no internet connection.
 
-17
-00:00:40.560 --> 00:00:43.060
+00:00:54.520 --> 00:00:57.020 line:2%
 At the center of that workflow
 is JAR Scribe,
 
-18
-00:00:43.120 --> 00:00:44.650
+00:00:57.080 --> 00:00:58.610 line:2%
 a speech recognition system
 
-19
-00:00:44.680 --> 00:00:46.960 line:5%
+00:00:58.640 --> 00:01:00.920 line:2%
 with an architecture we built ourselves.
 
-20
-00:00:47.330 --> 00:00:50.720
+00:01:01.280 --> 00:01:04.670 line:2%
 The reviewer can compare the draft
 with the original words,
 
-21
-00:00:50.820 --> 00:00:53.550
+00:01:04.900 --> 00:01:07.180 line:2%
+[Replay] The pulse is regular
+and easy to feel.
+
+00:01:07.350 --> 00:01:10.080 line:2%
 correct any field and confirm the record.
 
-22
-00:00:53.860 --> 00:00:55.960
+00:01:10.390 --> 00:01:12.490 line:2%
 The team makes the triage decision.
 
-23
-00:00:56.420 --> 00:00:58.140
-When we tested existing models,
-
-24
-00:00:58.180 --> 00:01:00.160
-they could get most of a sentence right
-
-25
-00:01:00.200 --> 00:01:01.820
-and still miss the drug name,
-
-26
-00:01:01.860 --> 00:01:03.910
-the abbreviation or the street name.
-
-27
-00:01:04.300 --> 00:01:07.520
-We started fine-tuning on a cluster
-of old school computers.
-
-28
-00:01:07.850 --> 00:01:09.980
-The hardest part was finding
-useful examples
-
-29
-00:01:10.020 --> 00:01:12.080
-of the language responders actually use.
-
-30
-00:01:12.120 --> 00:01:14.380
-So we built a game
-and a recording website,
-
-31
-00:01:14.420 --> 00:01:16.940
-and invited paramedics
-from several aid organizations
-
-32
-00:01:16.980 --> 00:01:19.100
-to record phrases from their work.
-
-33
-00:01:19.560 --> 00:01:21.870
-Our first stage predicts phonemes,
-
-34
-00:01:21.940 --> 00:01:24.290
-the individual sounds
-that make up a word.
-
-35
-00:01:24.530 --> 00:01:27.490
-We compare that sound sequence
-with the pronunciations
-
-36
-00:01:27.560 --> 00:01:29.310
-in a specialized lexicon.
-
-37
-00:01:29.740 --> 00:01:33.020
-We added sounds like sirens
-to training examples
-
-38
-00:01:33.060 --> 00:01:36.390
-and kept a separate set of
-German utterances for testing.
-
-39
-00:01:37.120 --> 00:01:40.590 line:5%
-In that internal benchmark,
-with 5,000 terms loaded,
-
-40
-00:01:40.630 --> 00:01:44.120 line:5%
-JAR Scribe recovered 59.2% of rare terms
-
-41
-00:01:44.160 --> 00:01:46.460 line:5%
-against siren and diesel engine noise.
-
-42
-00:01:46.550 --> 00:01:49.130 line:5%
-ElevenLabs Scribe v3 Medical recovered
-
-43
-00:01:49.170 --> 00:01:51.650 line:5%
-11.7% in the same test.
-
-44
-00:01:52.460 --> 00:01:55.610
-We won first place at Germany’s
-national AI competition,
-
-45
-00:01:55.720 --> 00:01:57.220
-the Bundeswettbewerb KI.
-
-46
-00:01:57.960 --> 00:02:01.020 line:5%
-We’ve already put the system
-into a training exercise
-
-47
-00:02:01.060 --> 00:02:03.400
-with Johanniter at Gymnasium Neubiberg.
-
-48
-00:02:03.750 --> 00:02:06.080
-The headset adds a view from the ground.
-
-49
-00:02:06.160 --> 00:02:08.620
-It can build a local
-three-dimensional map,
-
-50
-00:02:08.690 --> 00:02:11.040
-and we’re working on combining those views.
-
-51
-00:02:11.640 --> 00:02:13.930
-Aerial imagery adds the wider view.
-
-52
-00:02:14.080 --> 00:02:16.880
-We’re working with the German
-Aerospace Center, DLR,
-
-53
-00:02:17.100 --> 00:02:19.190
-to explore how information from the air
-
-54
-00:02:19.260 --> 00:02:21.530
-can be linked to the reports
-from the ground.
-
-55
-00:02:22.120 --> 00:02:24.550 line:5%
+00:01:18.360 --> 00:01:20.790 line:2%
 The command map shows where the patients,
 
-56
-00:02:24.600 --> 00:02:27.450 line:5%
+00:01:20.840 --> 00:01:23.690 line:2%
 the responders and the response vehicles are.
 
-57
-00:02:27.770 --> 00:02:29.310 line:5%
+00:01:24.010 --> 00:01:25.550 line:2%
 When a report comes in,
 
-58
-00:02:29.380 --> 00:02:31.570 line:5%
+00:01:25.620 --> 00:01:27.810 line:2%
 the team can see which patient
 it belongs to
 
-59
-00:02:31.610 --> 00:02:33.220 line:5%
+00:01:27.850 --> 00:01:29.460 line:2%
 and where it was recorded.
 
-60
-00:02:33.730 --> 00:02:37.020 line:5%
+00:01:30.900 --> 00:01:32.620
+When we tested existing models,
+
+00:01:32.660 --> 00:01:34.640
+they could get most of a sentence right
+
+00:01:34.680 --> 00:01:36.300
+and still miss the drug name,
+
+00:01:36.340 --> 00:01:38.390
+the abbreviation or the street name.
+
+00:01:38.610 --> 00:01:40.870
+So we built a game
+and a recording website,
+
+00:01:40.910 --> 00:01:43.430
+and invited paramedics
+from several aid organizations
+
+00:01:43.470 --> 00:01:45.590
+to record phrases from their work.
+
+00:01:45.900 --> 00:01:49.180
+We added sounds like sirens
+to training examples
+
+00:01:49.220 --> 00:01:52.550
+and kept a separate set of
+German utterances for testing.
+
+00:01:53.280 --> 00:01:56.750 line:2%
+In that internal benchmark,
+with 5,000 terms loaded,
+
+00:01:56.790 --> 00:02:00.280 line:2%
+JAR Scribe recovered 59.2% of rare terms
+
+00:02:00.320 --> 00:02:02.620 line:2%
+against siren and diesel engine noise.
+
+00:02:02.710 --> 00:02:05.290 line:2%
+ElevenLabs Scribe v3 Medical recovered
+
+00:02:05.330 --> 00:02:07.810 line:2%
+11.7% in the same test.
+
+00:02:08.620 --> 00:02:11.770
+We won first place at Germany’s
+national AI competition,
+
+00:02:11.880 --> 00:02:13.380
+the Bundeswettbewerb KI.
+
+00:02:15.750 --> 00:02:18.080
+The headset adds a view from the ground.
+
+00:02:18.160 --> 00:02:20.620
+It can build a local
+three-dimensional map,
+
+00:02:20.690 --> 00:02:23.040
+and we’re working on combining those views.
+
+00:02:23.640 --> 00:02:25.930
+Aerial imagery adds the wider view.
+
+00:02:26.080 --> 00:02:28.880
+We’re working with the German
+Aerospace Center, DLR,
+
+00:02:29.100 --> 00:02:31.190
+to explore how information from the air
+
+00:02:31.260 --> 00:02:33.530 line:2%
+can be linked to the reports
+from the ground.
+
+00:02:33.730 --> 00:02:37.020 line:2%
 Command can also switch
 to a terrain elevation model
 
-61
-00:02:37.090 --> 00:02:39.440 line:5%
+00:02:37.090 --> 00:02:39.440 line:2%
 or our Neubiberg flood simulation
 
-62
-00:02:39.490 --> 00:02:42.610 line:5%
+00:02:39.490 --> 00:02:42.610 line:2%
 to see how the modeled water
 spreads across the area.
 
-63
-00:02:43.410 --> 00:02:46.030
+00:02:43.410 --> 00:02:46.030 line:1% position:69% size:60%
 A finding spoken at the patient’s side
 
-64
-00:02:46.180 --> 00:02:48.230
+00:02:46.180 --> 00:02:48.230 line:1% position:69% size:60%
 has to reach the people who need it,
 
-65
-00:02:48.320 --> 00:02:50.230
+00:02:48.320 --> 00:02:50.230 line:1% position:69% size:60%
 with the right patient attached
 
-66
-00:02:50.340 --> 00:02:53.490
+00:02:50.340 --> 00:02:53.490 line:1% position:69% size:60%
 and the original words available to check.
 
-67
 00:02:53.750 --> 00:02:56.410
 That’s a workflow we’re building
 with JAR Medical.

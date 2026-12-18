@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.800 line:3% position:74% size:50%
+[Übung. Die Patientin hustet.]
+Sanitäter: Hallo, verstehen Sie mich?
+
+00:00:04.175 --> 00:00:07.435 line:2%
+Irgendwo zwischen Patient, Funkgerät
+und Einsatzleitwagen
+
+00:00:07.605 --> 00:00:09.865 line:2%
+muss aus diesen Worten
+ein Bericht werden,
+
+00:00:10.085 --> 00:00:11.655 line:2%
+mit dem jemand arbeiten kann.
+
+00:00:11.865 --> 00:00:14.355 line:2%
+Dafür haben wir JAR Medical entwickelt.
+
+00:00:14.385 --> 00:00:16.505
+Die Einsatzkraft kann dabei weiterarbeiten.
+
+00:00:17.250 --> 00:00:18.530
+So funktioniert es.
+
+00:00:18.570 --> 00:00:21.230
+Eine Einsatzkraft scannt
+die NFC-Karte der Patientin
+
+00:00:21.300 --> 00:00:23.080 line:2%
+und spricht die Befunde laut aus.
+
+00:00:23.320 --> 00:00:25.950 line:2%
+So erhält der Bericht von Anfang an
+eine Patienten-ID.
+
+00:00:26.040 --> 00:00:29.090
+Das Team sieht sofort,
+zu wem die Befunde gehören.
+
+00:00:29.480 --> 00:00:31.430 line:3% position:74% size:50%
+Wie ist es mit der Luft?
+Kriegen Sie schwer Luft?
+
+00:00:31.440 --> 00:00:33.180 line:3% position:74% size:50%
+– Ja.
+– Sehr schwer?
+
+00:00:33.640 --> 00:00:35.880 line:3% position:74% size:50%
+Kann ich mal kurz Ihren Puls fühlen?
+
+00:00:36.440 --> 00:00:39.120 line:3% position:74% size:50%
+C, also Puls ist regelmäßig
+und gut tastbar.
+
+00:00:39.270 --> 00:00:41.080 line:3% position:74% size:50%
+Und von der Wärme geht’s jetzt bei Ihnen?
+
+00:00:41.110 --> 00:00:42.840 line:3% position:74% size:50%
+Ja, die Decke tut gut.
+
+00:00:43.560 --> 00:00:46.450
+Das am Körper getragene JAR leaf
+nimmt den Ton auf
+
+00:00:46.490 --> 00:00:49.360
+und überträgt ihn verschlüsselt
+über eine lokale Verbindung.
+
+00:00:49.720 --> 00:00:52.010
+Die Basisstation verarbeitet ihn vor Ort,
+
+00:00:52.080 --> 00:00:54.140
+auch ohne Internet.
+
+00:00:54.520 --> 00:00:57.020 line:2%
+Im Mittelpunkt steht JAR Scribe,
+
+00:00:57.080 --> 00:00:58.610 line:2%
+ein Spracherkennungssystem,
+
+00:00:58.640 --> 00:01:00.920 line:2%
+dessen Architektur wir entwickelt haben.
+
+00:01:01.280 --> 00:01:04.670 line:2%
+Der Sanitäter kann den Entwurf
+mit der Aufnahme vergleichen,
+
+00:01:04.900 --> 00:01:07.180 line:2%
+[Wiedergabe] Puls ist regelmäßig
+und gut tastbar.
+
+00:01:07.350 --> 00:01:10.080 line:2%
+jeden Eintrag korrigieren
+und den Bericht bestätigen.
+
+00:01:10.390 --> 00:01:12.490 line:2%
+Das Team entscheidet über die Dringlichkeit.
+
+00:01:18.360 --> 00:01:20.790 line:2%
+Die Lagekarte zeigt, wo sich Patienten,
+
+00:01:20.840 --> 00:01:23.690 line:2%
+Einsatzkräfte und Fahrzeuge befinden.
+
+00:01:24.010 --> 00:01:25.550 line:2%
+Wenn eine Meldung eingeht,
+
+00:01:25.620 --> 00:01:27.810 line:2%
+sieht das Team, zu wem sie gehört
+
+00:01:27.850 --> 00:01:29.460 line:2%
+und wo sie aufgenommen wurde.
+
+00:01:30.900 --> 00:01:32.620
+Bei unseren Tests mit anderen Modellen
+
+00:01:32.660 --> 00:01:34.640
+stimmte oft fast der ganze Satz,
+
+00:01:34.680 --> 00:01:36.300
+aber ausgerechnet der Medikamentenname,
+
+00:01:36.340 --> 00:01:38.390
+die Abkürzung oder der Straßenname fehlte.
+
+00:01:38.610 --> 00:01:40.870
+Also entwickelten wir ein Spiel
+und eine Website für Sprachaufnahmen.
+
+00:01:40.910 --> 00:01:43.430
+Wir luden Sanitäter
+verschiedener Hilfsorganisationen ein,
+
+00:01:43.470 --> 00:01:45.590
+Sätze aus ihrem Alltag einzusprechen.
+
+00:01:45.900 --> 00:01:49.180
+Wir ergänzten die Trainingsbeispiele
+um Geräusche wie Sirenen.
+
+00:01:49.220 --> 00:01:52.550
+Für den Test nutzten wir separate
+deutsche Sprachaufnahmen.
+
+00:01:53.280 --> 00:01:56.750 line:2%
+In diesem internen Vergleich
+mit 5.000 geladenen Begriffen
+
+00:01:56.790 --> 00:02:00.280 line:2%
+erkannte JAR Scribe 59,2 %
+der seltenen Begriffe
+
+00:02:00.320 --> 00:02:02.620 line:2%
+bei Sirenen- und Dieselmotorlärm.
+
+00:02:02.710 --> 00:02:05.290 line:2%
+ElevenLabs Scribe v3 Medical erkannte
+
+00:02:05.330 --> 00:02:07.810 line:2%
+im selben Test 11,7 %.
+
+00:02:08.620 --> 00:02:11.770
+Wir gewannen den ersten Platz
+beim deutschen KI-Wettbewerb,
+
+00:02:11.880 --> 00:02:13.380
+dem Bundeswettbewerb KI.
+
+00:02:15.750 --> 00:02:18.080
+Die Datenbrille zeigt die Sicht vom Boden.
+
+00:02:18.160 --> 00:02:20.620
+Sie kann vor Ort
+eine dreidimensionale Karte erstellen.
+
+00:02:20.690 --> 00:02:23.040
+Wir arbeiten daran, diese Ansichten
+zu einer Karte zu verbinden.
+
+00:02:23.640 --> 00:02:25.930
+Luftbilder schaffen Überblick.
+
+00:02:26.080 --> 00:02:28.880
+Mit dem Deutschen Zentrum für Luft-
+und Raumfahrt, dem DLR,
+
+00:02:29.100 --> 00:02:31.190
+untersuchen wir, wie sich Luftbilder
+
+00:02:31.260 --> 00:02:33.530 line:2%
+mit Meldungen vom Boden verknüpfen lassen.
+
+00:02:33.730 --> 00:02:37.020 line:2%
+Die Einsatzleitung kann auch
+ein digitales Höhenmodell aufrufen
+
+00:02:37.090 --> 00:02:39.440 line:2%
+oder unsere Hochwassersimulation
+für Neubiberg.
+
+00:02:39.490 --> 00:02:42.610 line:2%
+Dort sieht sie, wie sich das Wasser
+im Modell ausbreitet.
+
+00:02:43.410 --> 00:02:46.030 line:1% position:69% size:60%
+Ein Befund, den jemand
+bei der Patientin ausspricht,
+
+00:02:46.180 --> 00:02:48.230 line:1% position:69% size:60%
+muss die richtigen Menschen erreichen.
+
+00:02:48.320 --> 00:02:50.230 line:1% position:69% size:60%
+Er muss der richtigen Person
+zugeordnet sein.
+
+00:02:50.340 --> 00:02:53.490 line:1% position:69% size:60%
+Und der Originalton muss sich
+jederzeit überprüfen lassen.
+
+00:02:53.750 --> 00:02:56.410
+Genau daran arbeiten wir bei JAR Medical.
