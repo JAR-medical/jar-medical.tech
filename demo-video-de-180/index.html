@@ -38,24 +38,11 @@
   main{width:min(92%,1280px,max(720px,calc((100dvh - 284px) * 16 / 9)));margin:auto 0}
   h1{margin:0 0 16px;font-weight:500;letter-spacing:-.036em;font-size:clamp(25px,2.4vw,38px);line-height:1.13}
   video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000;border-radius:8px}
-  .timeline{display:grid;grid-template-columns:repeat(5,1fr);margin:18px 0 0;gap:6px}
-  .timeline[hidden]{display:none}
-  button{--accent:#92caff;cursor:pointer;background:none;font:inherit;color:inherit;
-    display:grid;gap:2px;text-align:left;align-content:start;padding:9px 4px 6px 0;
-    border:0;border-top:2px solid #393f48}
-  button:first-child{--accent:#ffcf45}
-  button:nth-child(4){--accent:#86e2bd}
-  button:last-child{--accent:#bbc4ff}
-  button:is(:hover,:focus-visible,[aria-current]){border-color:var(--accent)}
-  button:is(:hover,:focus-visible,[aria-current]) .time{color:var(--accent)}
-  .time{font:12px var(--mono);color:var(--muted)}
-  .role{font-size:clamp(16px,1.3vw,20px)}
-  .action{color:var(--muted);font-size:clamp(13px,1vw,15px);line-height:1.38}
   footer{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;
     padding:20px 16px;font-size:13px}
   footer a{color:var(--muted);text-decoration:none}
   footer a:hover,footer a:focus-visible{color:#f4f4ee;text-decoration:underline}
-  :is(a,button):focus-visible{outline:2px solid #92caff;outline-offset:3px;border-radius:2px}
+  a:focus-visible{outline:2px solid #92caff;outline-offset:3px;border-radius:2px}
   @media(max-width:780px){
     main{width:100%}
     header{padding:18px}
@@ -63,11 +50,6 @@
     header img{height:22px}
     h1{padding:0 18px;font-size:clamp(26px,6.6vw,32px);max-width:22em;text-wrap:balance}
     video{border-radius:0}
-    .timeline{margin:16px 18px 0;grid-template-columns:1fr;gap:0}
-    button{min-height:48px;align-items:center;align-content:center;
-      grid-template-columns:52px minmax(84px,25%) 1fr;border-top-width:1px;padding:8px 0}
-    .role{font-size:15px}
-    .action{font-size:13px}
   }
   @media(orientation:landscape) and (max-height:620px){
     header{padding:9px 16px}
@@ -92,41 +74,11 @@
     <track kind="chapters" src="../assets/video/pitch-german-180s.chapters.vtt?v=ac3f4785" srclang="de" label="Kapitel">
     <p>Ihr Browser kann das Video nicht abspielen. <a href="../assets/video/pitch-german-180s.mp4?v=4f95ab3c">Video herunterladen (MP4)</a></p>
   </video>
-  <nav class="timeline" aria-label="Zu einem Abschnitt im Video springen" hidden>
-    <button type="button" data-start="0"><span class="time">00:00</span><span class="role">Patientin</span><span class="action">Sie bekommt schwer Luft.</span></button>
-    <button type="button" data-start="20.60"><span class="time">00:20</span><span class="role">Sanitäter</span><span class="action">Er fühlt ihren Puls.</span></button>
-    <button type="button" data-start="56.64"><span class="time">00:56</span><span class="role">Prüfung</span><span class="action">Er bestätigt den Befund.</span></button>
-    <button type="button" data-start="69.64"><span class="time">01:09</span><span class="role">Operator</span><span class="action">Er sieht, wo sie liegt.</span></button>
-    <button type="button" data-start="88.52"><span class="time">01:28</span><span class="role">Technik</span><span class="action">So funktioniert JAR.</span></button>
-  </nav>
 </main>
 <footer>
   <a href="/demo-video-en-180/" lang="en" hreflang="en">English version</a>
   <a href="/impressum.html">Impressum</a>
   <a href="/datenschutz.html">Datenschutz</a>
 </footer>
-<script>
-  const video = document.querySelector('video');
-  const timeline = document.querySelector('.timeline');
-  const sections = [...timeline.querySelectorAll('button')];
-  let active;
-  function showSection() {
-    const current = sections.filter(button => Number(button.dataset.start) <= video.currentTime).pop();
-    if (current === active) return;
-    active?.removeAttribute('aria-current');
-    current?.setAttribute('aria-current', 'step');
-    active = current;
-  }
-  for (const button of sections) {
-    button.addEventListener('click', () => {
-      video.currentTime = Number(button.dataset.start);
-      video.play().catch(() => { /* The native controls remain available. */ });
-    });
-  }
-  video.addEventListener('timeupdate', showSection);
-  video.addEventListener('seeking', showSection);
-  showSection();
-  timeline.hidden = false;
-</script>
 </body>
 </html>
