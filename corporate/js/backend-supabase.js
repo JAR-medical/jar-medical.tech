@@ -7,12 +7,31 @@ import { createClient } from "../vendor/supabase/supabase-js.js";
 
 const PORTAL_CODES = new Set(["forbidden", "not-signed-in", "invalid-input", "duplicate", "profile-incomplete", "limit-reached"]);
 
+const OAUTH_ORDER = ["google", "azure", "github", "apple"];
+
+/** Providers switched on in a Supabase /auth/v1/settings response, in fixed order. */
+export function enabledProviders(settings) {
+  const ext = settings && typeof settings === "object" ? settings.external : null;
+  if (!ext || typeof ext !== "object") return [];
+  return OAUTH_ORDER.filter((p) => ext[p] === true);
+}
+
 export function createBackend(CONFIG, PortalError) {
   const sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
   });
 
-  const oauthProviders = Array.isArray(CONFIG.OAUTH_PROVIDERS) ? CONFIG.OAUTH_PROVIDERS.slice() : [];
+  const oauthProviders = Array.isArray(CONFIG.OAUTH_PROVIDERS) ? CONFIG.OAUTH_PROVIDERS.filter((p) => OAUTH_ORDER.includes(p)) : [];
+  // "auto": fill the list from the project's public auth settings. Fails quietly to "no buttons".
+  const oauthReady = CONFIG.OAUTH_PROVIDERS !== "auto" ? Promise.resolve() : (async () => {
+    try {
+      const res = await fetch(CONFIG.SUPABASE_URL + "/auth/v1/settings", {
+        headers: { apikey: CONFIG.SUPABASE_ANON_KEY },
+        signal: AbortSignal.timeout(5000),
+      });
+      if (res.ok) oauthProviders.push(...enabledProviders(await res.json()));
+    } catch { /* offline or blocked: email sign-in only */ }
+  })();
   // Resolved against this module, so the portal pages and the main site's
   // modell-testen.html (which loads this backend too) get the same URLs.
   const pageUrl = (file) => new URL("../" + file, import.meta.url).href;
@@ -80,6 +99,7 @@ export function createBackend(CONFIG, PortalError) {
   return {
     mode: "supabase",
     oauthProviders,
+    oauthReady,
     apiEndpoint: String(CONFIG.API_ENDPOINT || "").trim(),
 
     // ── Auth ──────────────────────────────────────────────────────────────

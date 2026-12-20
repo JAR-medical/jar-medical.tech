@@ -203,6 +203,7 @@ wireForgot();
 document.querySelectorAll('.auth-panel button[type="submit"]').forEach((b) => { b.disabled = false; });
 initAuth();
 window.addEventListener("hashchange", () => showPanel(true));
+backend.oauthReady?.then(() => { renderOAuth(); showPanel(false); });
 onLangChange(() => {
   renderOAuth();
   renderAuthState();

@@ -239,6 +239,7 @@ export function createBackend(CONFIG, PortalError) {
   return {
     mode: "demo",
     oauthProviders: [],
+    oauthReady: Promise.resolve(),
     apiEndpoint: String(CONFIG.API_ENDPOINT || "").trim(),
 
     async getUser() {

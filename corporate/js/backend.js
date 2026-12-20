@@ -10,6 +10,7 @@
 // ── Auth ─────────────────────────────────────────────────────────────────────
 // mode                                   "supabase" | "demo" (plain property)
 // oauthProviders                         string[] — buttons to offer (plain property)
+// oauthReady                             Promise — resolves once oauthProviders is final
 // getUser()                              → {id, email} | null
 // onAuthChange(cb)                       cb(user|null) on sign-in/out; returns unsubscribe fn
 // signUp({email, password, fullName, organization})
