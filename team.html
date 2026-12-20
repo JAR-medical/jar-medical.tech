@@ -16,8 +16,9 @@
 <link rel="icon" href="assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=b4c849a5" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3d13811c">
-<link rel="stylesheet" href="assets/site.css?v=ff1ddd8b">
+<link rel="stylesheet" href="assets/site.css?v=ddd19802">
 <link rel="stylesheet" href="assets/unterseite.css">
+<script src="assets/sprache.js?v=d2a0b33a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jar-medical.tech/#organization","name":"J.A.R. Medical","url":"https://jar-medical.tech/"},{"@type":"WebSite","@id":"https://jar-medical.tech/#website","url":"https://jar-medical.tech/","name":"J.A.R. Medical","inLanguage":"de-DE","publisher":{"@id":"https://jar-medical.tech/#organization"}},{"@type":"WebPage","@id":"https://jar-medical.tech/team.html#webpage","url":"https://jar-medical.tech/team.html","name":"Team: drei Schüler, ein Projekt | J.A.R. Medical","description":"Jonas Kaindl, Johannes Nirschl und Alexander Kluge bauen J.A.R. am Gymnasium Neubiberg: Spracherkennung, Hardware und Lagebild für Einsatzkräfte.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/team.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/team.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Team","item":"https://jar-medical.tech/team.html"}]}]}</script>
 </head>
 <body>
@@ -49,6 +50,13 @@
             <a href="team.html" class="is-here" aria-current="page">Team</a>
             <a href="modell-testen.html">Modell testen</a>
             <a href="https://research.jar-medical.tech/">Research</a>
+      <div class="kopf__sprache" role="group" aria-label="Sprache">
+        <span class="kopf__sprachtitel">Sprache</span>
+        <span class="kopf__sprachwahl">
+          <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+          <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+        </span>
+      </div>
     </nav>
 
     <div class="kopf__actions">
@@ -331,6 +339,122 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 </script>
-<script src="assets/kopf.js" defer></script>
-</body>
+<script src="assets/kopf.js?v=eba7d54d" defer></script>
+<!-- Englisch (assets/sprache.js) -->
+<!-- Englische Fassung dieser Seite: deutscher Text -> englischer Text. Wer hier
+     auf der Seite deutschen Text aendert, passt den Schluessel unten mit an. -->
+<script>
+window.JAR_WOERTER_EN = {
+  /* Kopfleiste */
+  'Zum Inhalt springen': 'Skip to content',
+  'Hauptnavigation': 'Main navigation',
+  'Technologie': 'Technology',
+  'Einsatzgebiete': 'Use cases',
+  'Katastrophenschutz': 'Disaster response',
+  'Sichtung und Lagebild im MANV': 'Triage and situation map in mass casualties',
+  'Rettungsdienst': 'Emergency services',
+  'Protokoll am Patienten': 'Patient report at the scene',
+  'Krankenhaus': 'Hospital',
+  'Dokumentation am Bett': 'Documentation at the bedside',
+  'Pflegedienst': 'Home care',
+  'Pflegebericht beim Hausbesuch': 'Care notes during home visits',
+  'Team': 'Team',
+  'Modell testen': 'Try the model',
+  'Research': 'Research',
+  'Sprache': 'Language',
+  'Demo anfragen': 'Request a demo',
+  'Menü': 'Menu',
+  /* Diese Seite */
+  'Team: drei Schüler, ein Projekt | J.A.R. Medical': 'Team: three students, one project | J.A.R. Medical',
+  'Jonas Kaindl, Johannes Nirschl und Alexander Kluge bauen J.A.R. am Gymnasium Neubiberg: Spracherkennung, Hardware und Lagebild für Einsatzkräfte.': 'Jonas Kaindl, Johannes Nirschl and Alexander Kluge are building J.A.R. at Gymnasium Neubiberg: speech recognition, hardware and a situation picture for responders.',
+  'Wer dahintersteht': 'Who is behind it',
+  'Drei Schüler, ein Projekt, das uns nicht loslässt.': 'Three students, one project we can’t let go of.',
+  'J.A.R. ist am Gymnasium Neubiberg entstanden. Seitdem bauen wir zu dritt an einer Spracherkennung, die im Einsatz mitschreibt, ohne dass jemand ein Gerät bedienen muss.': 'J.A.R. started at Gymnasium Neubiberg. Since then the three of us have been building speech recognition that takes notes in the field without anyone having to operate a device.',
+  'Mit uns sprechen': 'Talk to us',
+  'Die drei': 'The three of us',
+  'Der Weg': 'The journey',
+  'Wo wir Hilfe brauchen': 'Where we need help',
+  'Wer was macht, und warum.': 'Who does what, and why.',
+  'Alle drei haben J.A.R. am Gymnasium Neubiberg angefangen und tragen dieselbe Auszeichnung. Was sie unterscheidet, ist der Teil des Systems, an dem sie hängen geblieben sind.': 'All three started J.A.R. at Gymnasium Neubiberg and share the same award. What sets them apart is the part of the system each of them got hooked on.',
+  'Porträt von Jonas Kaindl in einem dunklen Hemd vor hellem Hintergrund.': 'Portrait of Jonas Kaindl in a dark shirt against a light background.',
+  'Jonas Kaindl': 'Jonas Kaindl',
+  'Spracherkennung · JAR Scribe': 'Speech recognition · JAR Scribe',
+  'Jonas arbeitet am Weg vom gesprochenen Satz zum strukturierten Eintrag: Erkennung auf dem Gerät, Umgang mit Lärm und die Frage, was ein Modell melden darf und was nicht.': 'Jonas works on the path from spoken sentence to structured entry: on-device recognition, handling noise and the question of what a model may report and what it may not.',
+  'BWKI-Hauptpreis 2026': 'BWKI main prize 2026',
+  'UnternehmerTUM-Stipendiat': 'UnternehmerTUM scholarship holder',
+  'Schwerpunkt Sprache und App': 'Focus: speech and the app',
+  'Porträt von Johannes Nirschl in einem hellgrauen Sweatshirt vor unscharfem herbstlichem Hintergrund.': 'Portrait of Johannes Nirschl in a light grey sweatshirt against a blurred autumn background.',
+  'Johannes Nirschl': 'Johannes Nirschl',
+  'Chips@School · Infineon': 'Chips@School · Infineon',
+  'Johannes kommt über die Hardware zur Sprache: Mikrofone, Verarbeitung im Gerät und die Frage, wie viel Rechenleistung wirklich nötig ist, wenn kein Netz da ist.': 'Johannes comes to speech through hardware: microphones, on-device processing and the question of how much computing power is really needed when there is no network.',
+  'Chips@School, Infineon': 'Chips@School, Infineon',
+  'Frühstudent LMU München': 'Early-entry student at LMU Munich',
+  'Porträt von Alexander Kluge in olivgrünem Polohemd und brauner Jacke vor unscharfem Hintergrund.': 'Portrait of Alexander Kluge in an olive-green polo shirt and brown jacket against a blurred background.',
+  'Alexander Kluge': 'Alexander Kluge',
+  'Spatial Intelligence · TUM-XR': 'Spatial Intelligence · TUM-XR',
+  'Alexander arbeitet an der räumlichen Seite: Wie kommt die Angabe zum richtigen Patienten, und wie bleibt sichtbar, woher sie stammt.': 'Alexander works on the spatial side: how an entry reaches the right patient, and how it stays visible where it came from.',
+  'Bundesfinale Jugend forscht, Chemie': 'Jugend forscht national final, chemistry',
+  'TUM-XR, Spatial Intelligence': 'TUM-XR, Spatial Intelligence',
+  'Porträts mit Einverständnis der Abgebildeten. Keine Aufnahmen aus Einsätzen, keine Patienten.': 'Portraits published with the consent of those shown. No footage from real operations, no patients.',
+  'Was bisher passiert ist.': 'What has happened so far.',
+  'NVIDIA Inception nimmt das Projekt auf.': '<b>NVIDIA Inception</b> accepts the project.',
+  'Die Süddeutsche Zeitung berichtet über J.A.R.': 'The <b>Süddeutsche Zeitung</b> reports on J.A.R.',
+  'Preis': 'Prize',
+  'Hauptpreis Bundeswettbewerb Künstliche Intelligenz, Finale in Tübingen.': '<b>Main prize at the German National AI Competition</b>, final in Tübingen.',
+  'MANV-Übung „Gasaustritt Schule“ mit den Johannitern München-Land, Sportpark Neubiberg.': 'MCI exercise “gas leak at a school” with the <b>Johanniter München-Land</b>, Sportpark Neubiberg.',
+  'insideBW und die Universität Tübingen berichten über den Preis.': '<b>insideBW</b> and the University of Tübingen report on the prize.',
+  'ARD Brisant zeigt einen Beitrag über das Projekt.': '<b>ARD Brisant</b> broadcasts a feature on the project.',
+  'Vollständige Berichte und Bilder: Presse.': 'Full coverage and photos: <a href="presse.html">Press</a>.',
+  'Was uns im Moment am meisten fehlt.': 'What we need most right now.',
+  'Wir suchen': 'We are looking for',
+  'Übungen zum Mitlaufen, bei Johannitern, BRK, ASB, Malteser, DRK, THW oder Feuerwehr': 'Exercises we can join, with the Johanniter, BRK, ASB, Malteser, DRK, THW or fire services',
+  'Stimmen für die Spracherkennung: Funksprüche, Dialekt, Lärm': 'Voices for the speech recognition: radio calls, dialect, noise',
+  'Feedback von Menschen, die im Einsatz dokumentieren müssen': 'Feedback from people who have to document in the field',
+  'Was wir dafür geben': 'What we offer in return',
+  'Eine Vorführung am laufenden System, ohne Zusage': 'A demonstration on the running system, no commitment',
+  'Ehrliche Auskunft darüber, was noch nicht funktioniert': 'Honest answers about what does not work yet',
+  'Die Erkenntnisse aus der Übung, zurück an Ihre Ausbildungsleitung': 'The findings from the exercise, back to your training lead',
+  'Übung anbieten': 'Offer an exercise',
+  'Wo es anfängt': 'Where it starts',
+  'Vom gesprochenen Satz zum prüfbaren Befundvorschlag.': 'From spoken sentence to verifiable suggested finding.',
+  'Ohne Vorkenntnisse': 'No prior knowledge needed',
+  'Selbst sprechen und sehen, was das Modell erkennt.': 'Speak yourself and see what the model recognises.',
+  'Fragen, Kritik oder eine Übung, bei der wir mitlaufen dürfen?': 'Questions, criticism or an exercise we could join?',
+  'Wir antworten selbst, meist am selben Tag. Ein Gespräch ist uns lieber als eine Präsentation.': 'We reply ourselves, usually the same day. We prefer a conversation to a presentation.',
+  'JAR Medical: zur Startseite': 'JAR Medical: to the home page',
+  'Brotkrumen': 'Breadcrumb',
+  'Startseite': 'Home',
+  'Auf dieser Seite': 'On this page',
+  'Weiter': 'Next',
+  'Dieselbe Sprache, ein anderer Ort.': 'The same speech, a different place.',
+  'Sichtung und Lagebild bei großen Verletzungslagen.': 'Triage and situation picture at major casualty incidents.',
+  'Schreiben': 'Write to us',
+  'Forschungsprototyp für Übungen, kein zugelassenes Medizinprodukt. Vorschläge ersetzen keine ärztliche Entscheidung.': 'Research prototype for exercises, not an approved medical device. Suggestions do not replace a medical decision.',
+  'NVIDIA Inception': 'NVIDIA Inception',
+  'Bundeswettbewerb Künstliche Intelligenz': 'German National AI Competition (BWKI)',
+  'Technik': 'Technology',
+  'Förderung': 'Funding',
+  'Presse': 'Press',
+  'Süddeutsche Zeitung': 'Süddeutsche Zeitung',
+  'Übung': 'Exercise',
+  'insideBW': 'insideBW',
+  'Fernsehen': 'Television',
+  'ARD Brisant': 'ARD Brisant',
+  /* Fusszeile */
+  'Sprechen statt schreiben. Die Lage folgt.': 'Speak instead of writing. The situation picture follows.',
+  'Kontakt': 'Contact',
+  'kontakt@jar-medical.tech': 'kontakt@jar-medical.tech',
+  'Cramer-Klett-Straße 1085579 Neubiberg': 'Cramer-Klett-Straße 10<br>85579 Neubiberg, Germany',
+  'Seiten': 'Pages',
+  'Die Spracherkennung': 'Speech recognition',
+  'Das Lagebild': 'Situation picture',
+  'Impressum': 'Imprint',
+  'Datenschutz': 'Privacy',
+  '© 2026 JAR medical UG (haftungsbeschränkt)': '© 2026 JAR medical UG (haftungsbeschränkt)',
+  'Instagram': 'Instagram',
+  'LinkedIn': 'LinkedIn',
+  'Gymnasium Neubiberg · UnternehmerTUM · LMU München': 'Gymnasium Neubiberg · UnternehmerTUM · LMU Munich',
+};
+</script>
+<!-- /Englisch --></body>
 </html>

@@ -17,9 +17,10 @@
 <link rel="icon" href="assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=b4c849a5" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3d13811c">
-<link rel="stylesheet" href="assets/site.css?v=ff1ddd8b">
+<link rel="stylesheet" href="assets/site.css?v=ddd19802">
 <link rel="stylesheet" href="assets/unterseite.css">
 <link rel="stylesheet" href="assets/get-involved.css">
+<script src="assets/sprache.js?v=d2a0b33a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jar-medical.tech/#organization","name":"J.A.R. Medical","url":"https://jar-medical.tech/"},{"@type":"WebSite","@id":"https://jar-medical.tech/#website","url":"https://jar-medical.tech/","name":"J.A.R. Medical","inLanguage":"de-DE","publisher":{"@id":"https://jar-medical.tech/#organization"}},{"@type":"WebPage","@id":"https://jar-medical.tech/get-involved.html#webpage","url":"https://jar-medical.tech/get-involved.html","name":"Get Involved: Rechenleistung für Forschung spenden | J.A.R.","description":"Laden Sie J.A.R. Compute für macOS, Windows und Linux herunter und spenden Sie isolierte Rechenleistung für medizinische KI-Forschung.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/get-involved.html#breadcrumb"}},{"@type":"SoftwareApplication","@id":"https://jar-medical.tech/get-involved.html#app","name":"J.A.R. Compute","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","softwareVersion":"1.0.0","isAccessibleForFree":true,"publisher":{"@id":"https://jar-medical.tech/#organization"},"downloadUrl":"https://github.com/JAR-medical/jar-compute/releases/latest"},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/get-involved.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Get Involved","item":"https://jar-medical.tech/get-involved.html"}]}]}</script>
 </head>
 <body>
@@ -50,6 +51,13 @@
       <a href="modell-testen.html">Modell testen</a>
       <a href="get-involved.html" class="is-here" aria-current="page">Get Involved</a>
       <a href="https://research.jar-medical.tech/">Research</a>
+      <div class="kopf__sprache" role="group" aria-label="Sprache">
+        <span class="kopf__sprachtitel">Sprache</span>
+        <span class="kopf__sprachwahl">
+          <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+          <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+        </span>
+      </div>
     </nav>
 
     <div class="kopf__actions">
@@ -471,7 +479,184 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 </script>
-<script src="assets/kopf.js" defer></script>
-<script src="assets/get-involved.js" defer></script>
-</body>
+<script src="assets/kopf.js?v=eba7d54d" defer></script>
+<script src="assets/get-involved.js?v=e1cf2777" defer></script>
+<!-- Englisch (assets/sprache.js) -->
+<!-- Englische Fassung dieser Seite: deutscher Text -> englischer Text. Wer hier
+     auf der Seite deutschen Text aendert, passt den Schluessel unten mit an. -->
+<script>
+window.JAR_WOERTER_EN = {
+  /* Kopfleiste */
+  'Zum Inhalt springen': 'Skip to content',
+  'Hauptnavigation': 'Main navigation',
+  'Technologie': 'Technology',
+  'Einsatzgebiete': 'Use cases',
+  'Katastrophenschutz': 'Disaster response',
+  'Sichtung und Lagebild im MANV': 'Triage and situation map in mass casualties',
+  'Rettungsdienst': 'Emergency services',
+  'Protokoll am Patienten': 'Patient report at the scene',
+  'Krankenhaus': 'Hospital',
+  'Dokumentation am Bett': 'Documentation at the bedside',
+  'Pflegedienst': 'Home care',
+  'Pflegebericht beim Hausbesuch': 'Care notes during home visits',
+  'Team': 'Team',
+  'Modell testen': 'Try the model',
+  'Research': 'Research',
+  'Sprache': 'Language',
+  'Demo anfragen': 'Request a demo',
+  'Menü': 'Menu',
+  /* Diese Seite */
+  'Get Involved: Rechenleistung für Forschung spenden | J.A.R.': 'Get Involved: donate computing power to research | J.A.R.',
+  'Laden Sie J.A.R. Compute für macOS, Windows und Linux herunter und spenden Sie isolierte Rechenleistung für medizinische KI-Forschung.': 'Download J.A.R. Compute for macOS, Windows and Linux and donate sandboxed computing power to medical AI research.',
+  'Get Involved': 'Get Involved',
+  'Get Involved · J.A.R. Compute': 'Get Involved · J.A.R. Compute',
+  'Rechenleistung für medizinische Forschung spenden.': 'Donate computing power to medical research.',
+  'Mit J.A.R. Compute unterstützen Sie unser Forschungsprojekt auf macOS, Windows oder Linux mit ungenutzter Rechenzeit. Die App rechnet streng abgeschottet in einem eigenen Ordner, fragt vor dem Start ausdrücklich um Ihre Zustimmung und lässt sich jederzeit mit einem Klick stoppen oder verschieben.': 'With <strong>J.A.R. Compute</strong> you support our research project with unused computing time on macOS, Windows or Linux. The app computes strictly sealed off in its own folder, explicitly asks for your consent before it starts and can be stopped or postponed with one click at any time.',
+  'Für macOS herunterladen (.dmg)': 'Download for macOS (.dmg)',
+  'Für Windows herunterladen (.exe)': 'Download for Windows (.exe)',
+  'Für Linux herunterladen (.AppImage)': 'Download for Linux (.AppImage)',
+  'Wie die Sandbox schützt': 'How the sandbox protects you',
+  'Eckdaten': 'Key facts',
+  'J.A.R. Compute · v1.1': 'J.A.R. Compute · v1.1',
+  'Plattformen': 'Platforms',
+  'macOS (Apple Silicon & Intel), Windows 10/11, Linux (AppImage & .deb)': 'macOS (Apple Silicon & Intel), Windows 10/11, Linux (AppImage & .deb)',
+  'Abschottung': 'Isolation',
+  'OS-Kernel-Sandbox (Seatbelt / AppContainer / Landlock) + WebAssembly WASI — kein Zugriff auf Ihre Dateien': 'OS kernel sandbox (Seatbelt / AppContainer / Landlock) + WebAssembly WASI — no access to your files',
+  'Leerlauf & Sichtbarkeit': 'Idle & visibility',
+  'Nahezu 0 % CPU im Standby ohne laufendes Projekt · Live-Panel für CPU, RAM & aktives Forschungsprojekt': 'Almost 0 % CPU in standby with no project running · live panel for CPU, RAM & the active research project',
+  'Kontrolle': 'Control',
+  'Zustimmung beim Start · Autostart · Stopp, Pause (4h / 12h / eigene Stunden) & 1-Klick-Deinstallation': 'Consent at first start · autostart · stop, pause (4h / 12h / custom hours) & one-click uninstall',
+  'Quelloffen & Ed25519-signiert': 'Open source & Ed25519-signed',
+  'Abschnitte auf dieser Seite': 'Sections on this page',
+  '01 · Download': '01 · Download',
+  '02 · So läuft es ab': '02 · How it works',
+  '03 · Sandbox & Sicherheit': '03 · Sandbox & security',
+  '04 · Häufige Fragen': '04 · FAQ',
+  'Download': 'Download',
+  'In wenigen Klicks startklar.': 'Ready in a few clicks.',
+  'Wählen Sie Ihr Betriebssystem. Keine Administrator-Rechte, kein Docker und kein Account erforderlich. Alle Pakete werden direkt über GitHub Releases mit SHA-256-Prüfsumme bereitgestellt.': 'Choose your operating system. No administrator rights, no Docker and no account required. All packages are provided directly via GitHub Releases with a SHA-256 checksum.',
+  'macOS 13+': 'macOS 13+',
+  'Ihr System': 'Your system',
+  'macOS': 'macOS',
+  'Apple Silicon (M1–M4) & Intel · Universal-Installer (.dmg)': 'Apple Silicon (M1–M4) & Intel · universal installer (.dmg)',
+  'Isolierung über macOS Seatbelt-Kernel-Sandbox + WASI': 'Isolation via the macOS Seatbelt kernel sandbox + WASI',
+  'Menüleisten-App mit Autostart nach Zustimmung': 'Menu bar app with autostart after consent',
+  'Pausiert automatisch im Akkubetrieb': 'Pauses automatically on battery power',
+  'Für macOS laden (Apple Silicon .dmg)': 'Download for macOS (Apple Silicon .dmg)',
+  'Intel-Mac (.dmg) · Alle macOS-Pakete': 'Intel Mac (.dmg) · all macOS packages',
+  'Hinweis zu Beta-Builds: Solange kein Apple-Notarisierungszertifikat hinterlegt ist, öffnen Sie die App auf macOS 15+ einmalig über Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen.': '<strong>Note on beta builds:</strong> Until an Apple notarisation certificate is in place, open the app once on macOS 15+ via <em>System Settings → Privacy &amp; Security → Open Anyway</em>.',
+  'Windows 10 / 11': 'Windows 10 / 11',
+  'Windows': 'Windows',
+  '64-Bit (x64) · Benutzer-Installer (.exe) ohne Admin-Rechte': '64-bit (x64) · per-user installer (.exe), no admin rights',
+  'Isolierung über Windows AppContainer (0 Berechtigungen) + Job Object': 'Isolation via Windows AppContainer (zero permissions) + Job Object',
+  'System-Tray-App mit Autostart im Benutzerprofil': 'System tray app with autostart in the user profile',
+  'Sofortiges Beenden des gesamten Worker-Prozessbaums per Stopp': 'Stop ends the entire worker process tree immediately',
+  'Für Windows laden (.exe)': 'Download for Windows (.exe)',
+  'Alle Windows-Pakete auf GitHub': 'All Windows packages on GitHub',
+  'Hinweis zu Beta-Builds: Bei nicht signierten Vorabversionen zeigt Windows SmartScreen einmalig Weitere Informationen → Trotzdem ausführen.': '<strong>Note on beta builds:</strong> For unsigned pre-releases, Windows SmartScreen shows <em>More info → Run anyway</em> once.',
+  'Linux (x64 & ARM64)': 'Linux (x64 & ARM64)',
+  'Linux': 'Linux',
+  'Ubuntu 22.04 / 24.04+, Debian, Fedora · AppImage & .deb': 'Ubuntu 22.04 / 24.04+, Debian, Fedora · AppImage & .deb',
+  'Isolierung über unprivilegiertes Landlock LSM + seccomp-Netzwerksperre': 'Isolation via unprivileged Landlock LSM + seccomp network block',
+  'Läuft auf Ubuntu 24.04+ ohne Root und ohne User-Namespaces': 'Runs on Ubuntu 24.04+ without root and without user namespaces',
+  'Standard-XDG-Autostart (~/.config/autostart) erst nach Zustimmung': 'Standard XDG autostart (~/.config/autostart) only after consent',
+  'Für Linux laden (.AppImage)': 'Download for Linux (.AppImage)',
+  'Debian / Ubuntu (.deb) · ARM64 auf GitHub': 'Debian / Ubuntu (.deb) · ARM64 on GitHub',
+  'AppImage starten: Ausführbar machen (chmod +x J.A.R.-Compute*.AppImage) und per Doppelklick öffnen — oder das .deb-Paket installieren.': '<strong>Running the AppImage:</strong> make it executable (<code>chmod +x J.A.R.-Compute*.AppImage</code>) and open it with a double-click — or install the <code>.deb</code> package.',
+  'Jeder Release enthält eine vollständige Prüfsumme (SHA256SUMS.txt) und einsehbaren Quellcode.': 'Every release includes a complete checksum file (<a href="https://github.com/JAR-medical/jar-compute/releases/latest/download/SHA256SUMS.txt" rel="noopener">SHA256SUMS.txt</a>) and viewable source code.',
+  'Quellcode & Releases auf GitHub →': 'Source code & releases on GitHub →',
+  'Drei Schritte. Volle Kontrolle.': 'Three steps. Full control.',
+  'Vor Ihrer ausdrücklichen Zustimmung passiert nichts: kein Download von Trainingsdaten, keine CPU-Last, kein Autostart.': 'Nothing happens before your explicit consent: no download of training data, no CPU load, no autostart.',
+  '01 · Starten': '01 · Start',
+  'Herunterladen & Öffnen': 'Download & open',
+  'Laden Sie das passende Paket für macOS, Windows oder Linux herunter und öffnen Sie J.A.R. Compute. Es wird kein Konto angelegt.': 'Download the right package for macOS, Windows or Linux and open J.A.R. Compute. No account is created.',
+  '02 · Zustimmen': '02 · Consent',
+  'Einwilligung bestätigen': 'Confirm your consent',
+  'Beim ersten Start erklärt die App offen, dass Rechenzeit für wissenschaftliches Modelltraining genutzt wird. Erst nach Ihrem Klick auf Agree & Start startet der Hintergrunddienst und aktiviert den Autostart.': 'On first start, the app openly explains that computing time is used for scientific model training. Only after you click <em>Agree &amp; Start</em> does the background service start and enable autostart.',
+  '03 · Steuern': '03 · Control',
+  'Live-Panel, Pause oder Deinstallation': 'Live panel, pause or uninstall',
+  'Ohne aktives Projekt bleibt die App im stromsparenden Standby. Läuft ein Forschungsprojekt, zeigt das Dashboard live CPU-, RAM-Auslastung und Projektfortschritt — mit 1-Klick-Stopp, Pause für 4 Std., 12 Std. oder eigene Stunden sowie direkter Deinstallation.': 'Without an active project, the app stays in power-saving standby. When a research project is running, the dashboard shows live CPU and RAM load and project progress — with one-click stop, pause for 4 h, 12 h or custom hours, and direct uninstall.',
+  'Direkte Steuerung in Menüleiste & Dashboard': 'Direct control in the menu bar & dashboard',
+  'Volle Transparenz, sofortige Kontrolle.': 'Full transparency, instant control.',
+  'Stop Current Process beendet den isolierten Rechenprozess sofort und löscht den temporären Job-Ordner. Mit Pause 4h / 12h oder einer eigenen Stundenzahl pausiert die App automatisch und nimmt danach wieder auf — und über Uninstall App entfernen Sie Autostart, Sandbox und App sauber.': '<strong>Stop Current Process</strong> ends the isolated computing process immediately and deletes the temporary job folder. With <strong>Pause 4h / 12h</strong> or a custom number of hours, the app pauses and then resumes automatically — and <strong>Uninstall App</strong> cleanly removes autostart, sandbox and app.',
+  'Vorschau der Bedienelemente in J.A.R. Compute': 'Preview of the controls in J.A.R. Compute',
+  'J.A.R. Compute · Dashboard': 'J.A.R. Compute · Dashboard',
+  'Sandbox aktiv': 'Sandbox active',
+  'Stop Current Process': 'Stop Current Process',
+  'Pause 4h / 12h': 'Pause 4h / 12h',
+  '4 hours': '4 hours',
+  '12 hours': '12 hours',
+  'Custom hours': 'Custom hours',
+  'Live CPU & RAM': 'Live CPU & RAM',
+  'Uninstall App': 'Uninstall App',
+  'Postpone': 'Postpone',
+  'Sandbox & Datenschutz': 'Sandbox & privacy',
+  'Streng getrennt vom Rest Ihres Rechners.': 'Strictly separated from the rest of your computer.',
+  'Die App trennt Netzwerk-Steuerung und eigentliche Berechnung in zwei Prozesse. Der Rechenprozess darf weder auf Ihre Ordner noch auf das Internet zugreifen.': 'The app splits network control and the actual computation into two processes. The computing process may access neither your folders nor the internet.',
+  'Sicherheitsarchitektur von J.A.R. Compute': 'Security architecture of J.A.R. Compute',
+  '01 · J.A.R. Coordinator': '01 · J.A.R. Coordinator',
+  'Signierte Aufgabenpakete': 'Signed task packages',
+  'Unser Forschungsserver signiert jedes Trainingspaket kryptografisch mit Ed25519. Unser Team steuert Kampagnen intern über Tailscale; nach außen ist ausschließlich ein abgesicherter HTTPS-Endpunkt erreichbar.': 'Our research server cryptographically signs every training package with Ed25519. Our team runs campaigns internally over Tailscale; from outside, only a secured HTTPS endpoint can be reached.',
+  'TLS →': 'TLS →',
+  '02 · Supervisor-App': '02 · Supervisor app',
+  'Prüfung & Steuerung': 'Verification & control',
+  'Führt niemals fremden Code aus. Verifiziert die Ed25519-Signatur und SHA-256-Hashes, legt einen leeren temporären Job-Ordner an, startet den isolierten Worker und löscht den Ordner danach vollständig.': 'Never runs foreign code. Verifies the Ed25519 signature and SHA-256 hashes, creates an empty temporary job folder, starts the isolated worker and then deletes the folder completely.',
+  'Nur /work →': 'Only /work →',
+  '03 · Isolierter Worker': '03 · Isolated worker',
+  'OS-Sandbox + WASI': 'OS sandbox + WASI',
+  'macOS Seatbelt, Windows AppContainer (0 Rechte) oder Linux Landlock + seccomp sperren Netzwerk, Home-Ordner, Dokumente, Desktop und andere Laufwerke auf Kernel-Ebene. Zusätzlich sperrt WebAssembly WASI den Code auf /work ein.': 'macOS Seatbelt, Windows AppContainer (zero rights) or Linux Landlock + seccomp block the network, home folder, documents, desktop and other drives at kernel level. On top of that, WebAssembly WASI confines the code to <code>/work</code>.',
+  'Dateisystem': 'File system',
+  'Kein Zugriff auf Dokumente, Browser oder System': 'No access to documents, browser or system',
+  'Die Rechen-Sandbox sieht ausschließlich ihren eigenen temporären Unterordner unterhalb der Anwendungsdaten. Nach jedem abgeschlossenen oder abgebrochenen Schritt wird dieser Ordner rückstandslos gelöscht. In der App selbst können Sie den Isolationstest jederzeit live ausführen.': 'The computing sandbox only sees its own temporary subfolder inside the application data. After every completed or cancelled step, this folder is deleted without a trace. In the app itself, you can run the isolation test live at any time.',
+  'Netzwerk & Privatsphäre': 'Network & privacy',
+  'Keine offenen Ports, kein Tailscale-Zugang nötig': 'No open ports, no Tailscale access needed',
+  'Ihr Rechner baut ausschließlich ausgehende HTTPS-Verbindungen zum Abholen signierter Aufgaben auf. Es werden weder Name, E-Mail noch persönliche Dateien erhoben — Ihr Gerät erhält lediglich ein zufälliges anonymes Sitzungstoken.': 'Your computer only opens outgoing HTTPS connections to fetch signed tasks. No name, email or personal files are collected — your device merely receives a random anonymous session token.',
+  'Fragen': 'Questions',
+  'Häufige Fragen.': 'Frequently asked questions.',
+  'Hat J.A.R. Compute Zugriff auf meine persönlichen Ordner oder Dateien?': 'Does J.A.R. Compute have access to my personal folders or files?',
+  'Nein. Der eigentliche Rechenprozess läuft doppelt abgeschottet: erstens in einer WebAssembly-WASI-Laufzeitumgebung, die nur ein einziges Verzeichnis (/work) kennt, und zweitens in einer nativen Kernel-Sandbox des Betriebssystems (macOS Seatbelt, Windows AppContainer ohne Berechtigungen bzw. Linux Landlock + seccomp). Lese- oder Schreibzugriffe außerhalb dieses temporären Ordners sowie eigene Netzwerkverbindungen des Workers werden vom Betriebssystem blockiert.': 'No. The actual computing process is sealed off twice: first in a WebAssembly WASI runtime that knows only a single directory (<code>/work</code>), and second in a native kernel sandbox of the operating system (macOS Seatbelt, Windows AppContainer without permissions, or Linux Landlock + seccomp). Reads or writes outside this temporary folder, and any network connections of the worker itself, are blocked by the operating system.',
+  'Wofür genau wird meine Rechenleistung genutzt?': 'What exactly is my computing power used for?',
+  'Ausschließlich für die wissenschaftliche Forschung von J.A.R. Medical — etwa zum Training und zur Auswertung kompakter, lärmrobuster Spracherkennungs- und Sichtungsklassifikatoren für Katastrophenschutz, Rettungsdienst und Pflege. Es werden keine Kryptowährungen geschürft und keine kommerziellen Fremdaufträge gerechnet.': 'Exclusively for J.A.R. Medical’s scientific research — for example training and evaluating compact, noise-robust speech recognition and triage classifiers for civil protection, emergency services and care. No cryptocurrency is mined and no commercial third-party jobs are run.',
+  'Wird mein Computer langsam oder der Laptop-Akku leergesaugt?': 'Will my computer slow down or my laptop battery drain?',
+  'Die Berechnungen laufen mit der niedrigsten Betriebssystem-Priorität (nice 19 / IDLE_PRIORITY_CLASS) und standardmäßig begrenzter CPU-Auslastung. Im Akkubetrieb pausiert die App automatisch, bis das Netzteil wieder angeschlossen ist. Wenn Sie volle Leistung brauchen, reichen ein Klick auf Stop Current Process oder Postpone.': 'The computations run at the lowest operating-system priority (<code>nice 19</code> / <code>IDLE_PRIORITY_CLASS</code>) with CPU load limited by default. On battery power, the app pauses automatically until the charger is plugged in again. If you need full performance, one click on <em>Stop Current Process</em> or <em>Postpone</em> is enough.',
+  'Muss ich Tailscale, Docker oder Python installieren?': 'Do I need to install Tailscale, Docker or Python?',
+  'Nein. Sie laden eine einzige eigenständige App herunter und klicken auf Zustimmen & starten. Unser Team nutzt Tailscale ausschließlich intern zur Verwaltung des Forschungsservers — Freiwillige verbinden sich sicher und unkompliziert per ausgehendem HTTPS ohne jedes Konto.': 'No. You download a single standalone app and click <em>Agree &amp; Start</em>. Our team uses Tailscale only internally to manage the research server — volunteers connect securely and simply over outgoing HTTPS, without any account.',
+  'Wie kann ich den Autostart abschalten oder die App vollständig entfernen?': 'How can I turn off autostart or remove the app completely?',
+  'Im Kontrollfenster können Sie jederzeit den Schalter Start automatically at login deaktivieren oder mit Revoke Consent die Einwilligung komplett zurückziehen (der Autostart wird sofort entfernt). Danach können Sie die App wie jedes normale Programm deinstallieren.': 'In the control window you can switch off <em>Start automatically at login</em> at any time, or withdraw your consent completely with <em>Revoke Consent</em> (autostart is removed immediately). After that, you can uninstall the app like any normal program.',
+  'Woran wir forschen.': 'What we are researching.',
+  'Wie das Modell im Einsatzlärm zuhört und Befunde extrahiert.': 'How the model listens through the noise of an incident and extracts findings.',
+  'Ausprobieren': 'Try it',
+  'Modell kostenlos testen': 'Try the model for free',
+  'Übungsfilm ansehen und die Spracherkennung im Browser testen.': 'Watch the exercise film and try the speech recognition in your browser.',
+  'Wer': 'Who',
+  'Das Team': 'The team',
+  'Wer hinter J.A.R. Medical steckt.': 'Who is behind J.A.R. Medical.',
+
+  /* Aus assets/get-involved.js */
+  'Live: {rechner} aktive Rechner · {shards} abgeschlossene Trainings-Shards': 'Live: {rechner} active computers · {shards} completed training shards',
+  'JAR Medical: zur Startseite': 'JAR Medical: to the home page',
+  'Brotkrumen': 'Breadcrumb',
+  'Startseite': 'Home',
+  'Weiter': 'Next',
+  'Ablauf': 'Workflow',
+  'Technik': 'Technology',
+  'Presse': 'Press',
+  'Süddeutsche Zeitung': 'Süddeutsche Zeitung',
+  /* Fusszeile */
+  'Sprechen statt schreiben. Die Lage folgt.': 'Speak instead of writing. The situation picture follows.',
+  'Kontakt': 'Contact',
+  'kontakt@jar-medical.tech': 'kontakt@jar-medical.tech',
+  'Cramer-Klett-Straße 1085579 Neubiberg': 'Cramer-Klett-Straße 10<br>85579 Neubiberg, Germany',
+  'Seiten': 'Pages',
+  'Die Spracherkennung': 'Speech recognition',
+  'Das Lagebild': 'Situation picture',
+  'Impressum': 'Imprint',
+  'Datenschutz': 'Privacy',
+  '© 2026 JAR medical UG (haftungsbeschränkt)': '© 2026 JAR medical UG (haftungsbeschränkt)',
+  'Instagram': 'Instagram',
+  'LinkedIn': 'LinkedIn',
+  'Gymnasium Neubiberg · UnternehmerTUM · LMU München': 'Gymnasium Neubiberg · UnternehmerTUM · LMU Munich',
+};
+</script>
+<!-- /Englisch --></body>
 </html>

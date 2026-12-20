@@ -16,11 +16,12 @@
 <link rel="icon" href="assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=b4c849a5" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3d13811c">
-<link rel="stylesheet" href="assets/site.css?v=ff1ddd8b">
+<link rel="stylesheet" href="assets/site.css?v=ddd19802">
 <link rel="stylesheet" href="assets/drum.css">
 <link rel="stylesheet" href="assets/mittel.css">
 <link rel="stylesheet" href="assets/ablauf.css">
 <link rel="stylesheet" href="assets/technik-start.css">
+<script src="assets/sprache.js?v=d2a0b33a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jar-medical.tech/#organization","name":"J.A.R. Medical","legalName":"JAR medical UG (haftungsbeschränkt)","alternateName":["J.A.R.","JAR medical","JAR med","TriARge"],"url":"https://jar-medical.tech/","logo":{"@type":"ImageObject","url":"https://jar-medical.tech/assets/favicon-192.png","width":192,"height":192},"image":"https://jar-medical.tech/assets/og.png","description":"J.A.R. Medical entwickelt medizinische Spracherkennung für Pflege, Rettungsdienst und Katastrophenschutz. Die Erkennung läuft vor Ort auf eigener Hardware, auch ohne Internet.","disambiguatingDescription":"Unternehmen aus Neubiberg bei München für medizinische Spracherkennung und AR-gestützte Sichtung.","email":"kontakt@jar-medical.tech","address":{"@type":"PostalAddress","addressLocality":"Neubiberg","postalCode":"85579","addressCountry":"DE"},"founder":[{"@id":"https://jar-medical.tech/#johannes-nirschl"},{"@id":"https://jar-medical.tech/#alexander-kluge"},{"@id":"https://jar-medical.tech/#jonas-kaindl"}],"sameAs":["https://www.instagram.com/jar_medical/","https://www.linkedin.com/company/jar-med/","https://github.com/JAR-medical"],"award":"Hauptpreis beim Bundeswettbewerb Künstliche Intelligenz (BWKI) 2026","knowsAbout":["Medizinische Spracherkennung","Pflegedokumentation","Digitale Sichtung","MANV","Augmented Reality","Edge-KI"],"subjectOf":{"@type":"NewsArticle","headline":"Neubiberger Gymnasiasten entwickeln KI für besseren Überblick bei Großeinsätzen","url":"https://www.sueddeutsche.de/muenchen/landkreismuenchen/neubiberg-putzbrunn-kuenstliche-intelligenz-katastrophenschutz-bundeswettbewerb-li.3570070","datePublished":"2026-11-03","author":{"@type":"Person","name":"Daniela Bode"},"publisher":{"@type":"NewsMediaOrganization","name":"Süddeutsche Zeitung"}}},{"@type":"WebSite","@id":"https://jar-medical.tech/#website","url":"https://jar-medical.tech/","name":"J.A.R. Medical","alternateName":"JAR medical","inLanguage":"de-DE","publisher":{"@id":"https://jar-medical.tech/#organization"}},{"@type":"Person","@id":"https://jar-medical.tech/#johannes-nirschl","name":"Johannes Nirschl","url":"https://johannes-nirschl.tech/","image":"https://jar-medical.tech/assets/team/johannes-nirschl.webp","worksFor":{"@id":"https://jar-medical.tech/#organization"}},{"@type":"Person","@id":"https://jar-medical.tech/#alexander-kluge","name":"Alexander Kluge","image":"https://jar-medical.tech/assets/team/alexander-kluge.webp","worksFor":{"@id":"https://jar-medical.tech/#organization"},"sameAs":["https://www.linkedin.com/in/alexander-kluge-98a1a1306","https://github.com/alexanderh2seo4"],"award":"1. Preis im Fachgebiet Chemie, Bundeswettbewerb Jugend forscht 2026","url":"https://alexanderh2seo4.github.io/Aboutme/"},{"@type":"Person","@id":"https://jar-medical.tech/#jonas-kaindl","name":"Jonas Kaindl","image":"https://jar-medical.tech/assets/team/jonas-kaindl.webp","worksFor":{"@id":"https://jar-medical.tech/#organization"}},{"@type":"WebPage","@id":"https://jar-medical.tech/#webpage","url":"https://jar-medical.tech/","name":"Spracherkennung für MANV und Rettungsdienst, offline | J.A.R.","description":"Spracherkennung für Sanitäts- und Rettungsdienst: vor Ort auf der Basisstation, ohne Internet. Befundvorschläge nach cABCDE und eine Lagekarte für die Einsatzleitung.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"}}]}</script>
 </head>
 <body>
@@ -53,6 +54,13 @@
       <a href="team.html">Team</a>
       <a href="modell-testen.html">Modell testen</a>
       <a href="https://research.jar-medical.tech/">Research</a>
+      <div class="kopf__sprache" role="group" aria-label="Sprache">
+        <span class="kopf__sprachtitel">Sprache</span>
+        <span class="kopf__sprachwahl">
+          <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+          <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+        </span>
+      </div>
     </nav>
 
     <div class="kopf__actions">
@@ -832,9 +840,235 @@
 })();
 
 </script>
-<script src="assets/kopf.js" defer></script>
+<script src="assets/kopf.js?v=eba7d54d" defer></script>
 <script src="assets/mittel.js" defer></script>
-<script src="assets/ablauf.js" defer></script>
-<script src="assets/galerie.js" defer></script>
-</body>
+<script src="assets/ablauf.js?v=a7f15374" defer></script>
+<script src="assets/galerie.js?v=af0c2cd9" defer></script>
+<!-- Englisch (assets/sprache.js) -->
+<!-- Englische Fassung dieser Seite: deutscher Text -> englischer Text. Wer hier
+     auf der Seite deutschen Text aendert, passt den Schluessel unten mit an. -->
+<script>
+window.JAR_WOERTER_EN = {
+  /* Kopfleiste */
+  'Zum Inhalt springen': 'Skip to content',
+  'JAR Medical: zum Anfang': 'JAR Medical: back to top',
+  'Hauptnavigation': 'Main navigation',
+  'Technologie': 'Technology',
+  'Einsatzgebiete': 'Use cases',
+  'Katastrophenschutz': 'Disaster response',
+  'Sichtung und Lagebild im MANV': 'Triage and situation map in mass casualties',
+  'Rettungsdienst': 'Emergency services',
+  'Protokoll am Patienten': 'Patient report at the scene',
+  'Krankenhaus': 'Hospital',
+  'Dokumentation am Bett': 'Documentation at the bedside',
+  'Pflegedienst': 'Home care',
+  'Pflegebericht beim Hausbesuch': 'Care notes during home visits',
+  'Team': 'Team',
+  'Modell testen': 'Try the model',
+  'Research': 'Research',
+  'Sprache': 'Language',
+  'Demo anfragen': 'Request a demo',
+  'Menü': 'Menu',
+  /* Diese Seite */
+  'Spracherkennung für MANV und Rettungsdienst, offline | J.A.R.': 'Offline speech recognition for mass-casualty incidents and EMS | J.A.R.',
+  'Spracherkennung für Sanitäts- und Rettungsdienst: vor Ort auf der Basisstation, ohne Internet. Befundvorschläge nach cABCDE und eine Lagekarte für die Einsatzleitung.': 'Speech recognition for medical and emergency services: on site on the base station, without internet. Suggested findings by cABCDE and a situation map for incident command.',
+  'Medizinische Spracherkennung': 'Medical speech recognition',
+  'Dokumentation ist': 'Documentation is',
+  'zeitaufwendig, ineffizient, ermüdend': 'time-consuming, inefficient, exhausting',
+  'zeitaufwendig': 'time-consuming',
+  'ineffizient': 'inefficient',
+  'ermüdend': 'exhausting',
+  'Also schreibt J.A.R. mit.': 'So J.A.R. takes the notes.',
+  'Was die Einsatzkraft am Patienten sagt, erscheint als Befundvorschlag bei der Einsatzleitung. Die Spracherkennung läuft vor Ort auf der eigenen Basisstation, ohne Internet und ohne Mobilfunk.': 'What the responder says at the patient appears as a suggested finding at incident command. Speech recognition runs on site on its own base station, with no internet and no mobile network.',
+  'So funktioniert es': 'How it works',
+  'Scrollen': 'Scroll',
+  'Partner und Auszeichnungen': 'Partners and awards',
+  'NVIDIA Inception': 'NVIDIA Inception',
+  'Deutsches Zentrum für Luft- und Raumfahrt': 'German Aerospace Center (DLR)',
+  'Bundeswettbewerb Künstliche Intelligenz': 'German National AI Competition (BWKI)',
+  'Technische Universität München': 'Technical University of Munich',
+  'UnternehmerTUM': 'UnternehmerTUM',
+  'Jugend forscht': 'Jugend forscht',
+  'Ludwig-Maximilians-Universität München': 'LMU Munich',
+  'Universität der Bundeswehr München': 'Bundeswehr University Munich',
+  'Gymnasium Neubiberg': 'Gymnasium Neubiberg',
+  'Johanniter-Unfall-Hilfe': 'Johanniter-Unfall-Hilfe',
+  'Bayerisches Rotes Kreuz': 'Bavarian Red Cross',
+  'Deutsches Rotes Kreuz': 'German Red Cross',
+
+  /* 01 Problem */
+  'Problem': 'Problem',
+  'Dokumentation im Einsatz': 'Documentation in the field',
+  'Bei einem Massenanfall von Verletzten (MANV) zählt jede Minute. Am Patienten wird vieles gesagt, das später in der Dokumentation fehlt: Aufgeschrieben wird oft erst danach, von Hand und aus der Erinnerung.': 'In a mass-casualty incident (MCI), every minute counts. Much of what is said at the patient never makes it into the records: notes are often written afterwards, by hand and from memory.',
+  'Befunde werden am Patienten laut ausgesprochen. Bei der Einsatzleitung kommt davon oft nur ein Teil an.': 'Findings are spoken aloud at the patient. Often only part of that reaches incident command.',
+  'Wer versorgt, hat die Hände am Patienten und nicht am Stift. Vieles wird deshalb erst später notiert, aus dem Gedächtnis.': 'Whoever is treating has their hands on the patient, not on a pen. So much is written down only later, from memory.',
+  'Was beim Nachtragen fehlt, fehlt auch in der Übergabe und in der Auswertung des Einsatzes.': 'What is missing from the notes is also missing from the handover and from the debrief.',
+  'Atemnot': 'Short of breath',
+  'Handschrift: auf der Karte notiert': 'Handwriting: noted on the tag',
+  '„frei“': '“clear”',
+  'Blau: am Patienten gesagt, aber nicht notiert': 'Blue: said at the patient but not written down',
+  'Darstellung zur Veranschaulichung, keine echte Patientenkarte.': 'Illustration only, not a real patient tag.',
+
+  /* Kapitelleiste */
+  'Inhalt': 'Contents',
+  'Was bei einem Massenanfall von Verletzten in der Dokumentation verloren geht.': 'What gets lost in the documentation of a mass-casualty incident.',
+  'Lösung': 'Solution',
+  'Spracherkennung während der Versorgung.': 'Speech recognition during treatment.',
+  'Ablauf': 'Workflow',
+  'Die fünf Schritte vom Patienten bis zur Einsatzleitung.': 'The five steps from the patient to incident command.',
+  'Technik': 'Technology',
+  'Spracherkennung und Lagebild, jeweils mit eigener Detailseite.': 'Speech recognition and situation picture, each with its own detail page.',
+  'Meilensteine': 'Milestones',
+  'Förderung, Auszeichnungen, Übungen und Presse.': 'Funding, awards, exercises and press.',
+  'Demo': 'Demo',
+  'Vorführung des Systems und Termin.': 'See the system and book a date.',
+
+  /* 02 Loesung */
+  'Spracherkennung während der Versorgung': 'Speech recognition during treatment',
+  'Die Einsatzkraft versorgt und spricht dabei. J.A.R. schreibt mit und schlägt daraus einen strukturierten Befund vor. Ob er übernommen wird, entscheidet ein Mensch.': 'The responder treats the patient and talks while doing so. J.A.R. takes notes and suggests a structured finding from them. A human decides whether it is accepted.',
+  'Sichter mit Helm und aufgesetzter AR-Brille, Handschuh auf einer Patientenanhängekarte.': 'Triage officer wearing a helmet and AR glasses, gloved hand on a patient triage tag.',
+  'AR-Brille am Helm des Sichters, Übung am 16.11.2026. Die Hände bleiben frei.': 'AR glasses on the triage officer’s helmet, exercise on 16 November 2026. Hands stay free.',
+
+  /* 03 Ablauf */
+  'Ablauf in fünf Schritten': 'Five steps',
+  'Gezeigt an Aufnahmen aus der Übung mit den Johannitern am 16.11.2026 und aus dem J.A.R. Lagezentrum. Die Software macht Vorschläge, entschieden wird von Menschen.': 'Shown with footage from the exercise with the Johanniter on 16 November 2026 and from the J.A.R. situation centre. The software suggests; people decide.',
+  'Am Patienten': 'At the patient',
+  '01Sprechen': '<span class="ablauf__nr">01</span>Speak',
+  'Die Einsatzkraft versorgt und spricht dabei wie gewohnt. Ein Headset-Mikrofon am JAR leaf nimmt auf, ohne Knopfdruck. Der Satz kommt als Text zurück und landet im passenden Feld der Patientenkarte.': 'The responder treats the patient and talks as usual. A headset microphone on the JAR leaf records without pressing a button. The sentence comes back as text and lands in the matching field of the patient record.',
+  'Übung mit den Johannitern, 16.11.2026 · Helmkamera des Sichters · Einblendung der AR-Brille nachgestellt': 'Exercise with the Johanniter, 16 Nov 2026 · triage officer’s helmet camera · AR overlay recreated',
+  'Sicht durch die AR-Brille des Sichters: Er tastet den Puls einer Patientin und sagt „Puls ist regelmäßig und gut tastbar“. Der Satz erscheint unten als Transkript, rechts füllt sich in der Patientenkarte das Feld Kreislauf.': 'View through the triage officer’s AR glasses: he takes a patient’s pulse and says, in German, “pulse is regular and easy to feel”. The sentence appears below as a transcript; on the right, the circulation field of the patient record fills in.',
+  'Gesagt, als Text': 'Spoken, as text',
+  'Feld C · Kreislauf': 'Field C · Circulation',
+  'Aufnahmen abspielen': 'Play footage',
+  'Aufnahmen anhalten': 'Pause footage',
+  '02Verschriften': '<span class="ablauf__nr">02</span>Transcribe',
+  'Die Basisstation schreibt nach jeder Sprechpause mit, vor Ort und ohne Internet. Ein lokales Sprachmodell ordnet die Aussagen den Feldern nach cABCDE zu. Eine Sichtungskategorie vergibt es nicht; die setzt der Sichter.': 'After every pause in speech, the base station transcribes, on site and without internet. A local language model assigns the statements to the cABCDE fields. It does not assign a triage category; the triage officer sets that.',
+  'Übung, 16.11.2026 · 1,6-fach beschleunigt · Einblendung der AR-Brille nachgestellt': 'Exercise, 16 Nov 2026 · 1.6× speed · AR overlay recreated',
+  'Weiter in der AR-Brille: Mit jedem Satz füllt sich die Patientenkarte nach cABCDE, zuletzt setzt der Sichter die Kategorie SK II.': 'Still in the AR glasses: with every sentence the cABCDE patient record fills in; finally the triage officer sets category SK II.',
+  'Patientenkarte nach cABCDE': 'cABCDE patient record',
+  'Kategorie, vom Sichter gesetzt': 'Category, set by the triage officer',
+  'In der Einsatzleitung': 'At incident command',
+  '03Prüfen': '<span class="ablauf__nr">03</span>Review',
+  'Bei der Einsatzleitung erscheint ein Befundvorschlag. Jede Angabe trägt das wörtliche Zitat, aus dem sie stammt; Werte, die niemand gesagt hat, werden verworfen. Ein Mensch übernimmt den Vorschlag oder verwirft ihn.': 'A suggested finding appears at incident command. Every entry carries the verbatim quote it came from; values nobody said are discarded. A human accepts the suggestion or rejects it.',
+  'Dashboard der Einsatzleitung während der Übung am 16.11.2026 · 6-fach beschleunigt': 'Incident command dashboard during the exercise on 16 Nov 2026 · 6× speed',
+  'Dashboard der Einsatzleitung während der Übung, beschleunigt: links Sichtungskategorien, Patienten und Lagekarte; rechts kommen neue KI-Vorschläge mit den Knöpfen Übernehmen und Verwerfen hinzu, darunter wächst das Sprachprotokoll.': 'Incident command dashboard during the exercise, sped up: on the left triage categories, patients and the situation map; on the right new AI suggestions arrive with Accept and Reject buttons, and the speech log grows below.',
+  'KI-Vorschläge zur Prüfung': 'AI suggestions for review',
+  'Übernehmen oder verwerfen': 'Accept or reject',
+  'Sprachprotokoll': 'Speech log',
+  '04Verorten': '<span class="ablauf__nr">04</span>Locate',
+  'Die Lagekarte zeigt Personen, Fahrzeuge und die Drohnenspur georeferenziert im Einsatzraster. Erkennungen aus dem Luftbild bleiben eine eigene, ungeprüfte Ebene, bis jemand sie als Vermutung mit Quelle übernimmt.': 'The situation map shows people, vehicles and the drone track georeferenced on the incident grid. Detections from aerial imagery stay on a separate, unverified layer until someone adopts them as a presumption with a source.',
+  'J.A.R. Lagezentrum, Demo-Modus · aufgezeichnete Kamera- und GPS-Daten der Übung vom 16.11.2026': 'J.A.R. situation centre, demo mode · recorded camera and GPS data from the exercise on 16 Nov 2026',
+  'J.A.R. Lagezentrum im Demo-Modus, Reiter Lage: Stadtplan am Gymnasium Neubiberg mit Einsatzraster; Personen und Fahrzeuge aus der Aufzeichnung der Reizgas-Übung bewegen sich zur Patientenablage.': 'J.A.R. situation centre in demo mode, Situation tab: street map around Gymnasium Neubiberg with the incident grid; people and vehicles from the recording of the irritant-gas exercise move towards the casualty collection point.',
+  'Personen · Fahrzeuge': 'People · Vehicles',
+  'Ebenen': 'Layers',
+  '05Nachvollziehen': '<span class="ablauf__nr">05</span>Replay',
+  'Dieselbe Aufzeichnung läuft im 3D-Geländemodell aus amtlichen Gelände-, Gebäude- und Luftbilddaten. Über die Zeitleiste lässt sich der Verlauf der Übung zurückspulen und Schritt für Schritt nachvollziehen.': 'The same recording plays in a 3D terrain model built from official terrain, building and aerial-image data. The timeline lets you rewind the exercise and follow it step by step.',
+  'J.A.R. Lagezentrum, 3D-Aufzeichnung · Daten der Übung vom 16.11.2026': 'J.A.R. situation centre, 3D recording · data from the exercise on 16 Nov 2026',
+  'J.A.R. Lagezentrum, 3D-Aufzeichnung: links die georeferenzierte 2D-Lagekarte, rechts das 3D-Geländemodell, in dem Personen, Fahrzeug und Drohnenspur der Übung ablaufen; oben die Zeitleiste.': 'J.A.R. situation centre, 3D recording: on the left the georeferenced 2D situation map, on the right the 3D terrain model in which the people, vehicle and drone track of the exercise play back; the timeline at the top.',
+  '3D-Geländemodell': '3D terrain model',
+  'Zeitleiste der Aufzeichnung': 'Recording timeline',
+
+  /* 04 Technik */
+  'Spracherkennung und Lagebild': 'Speech recognition and situation picture',
+  'Die Spracherkennung macht aus Gesprochenem einen Befundvorschlag nach cABCDE. Das Lagebild verortet Personen, Fahrzeuge und Erkennungen aus dem Luftbild auf der Lagekarte. Beides läuft im J.A.R. Lagezentrum zusammen.': 'Speech recognition turns spoken words into a suggested cABCDE finding. The situation picture places people, vehicles and detections from aerial imagery on the situation map. Both come together in the J.A.R. situation centre.',
+  'Eingeblendete Patientenkarte mit den Feldern nach cABCDE während der Übung am 16.11.2026.': 'Overlaid patient record with the cABCDE fields during the exercise on 16 November 2026.',
+  'Spracherkennung': 'Speech recognition',
+  'Sprechpausen-Erkennung, Spracherkennung und ein lokales Sprachmodell laufen auf der Basisstation vor Ort. Parallel entwickeln wir ein eigenes Modell für Fachbegriffe im Lärm.': 'Voice activity detection, speech recognition and a local language model run on the base station on site. In parallel, we are developing our own model for medical terms in noisy settings.',
+  'Silero VAD · Whisper large-v3 · Qwen2.5-7B · lokal': 'Silero VAD · Whisper large-v3 · Qwen2.5-7B · local',
+  'Die Spracherkennung im Detail': 'Speech recognition in detail',
+  '3D-Modell eines Hochwassers in Neubiberg, berechnet aus Gelände- und Gebäudedaten.': '3D model of a flood in Neubiberg, computed from terrain and building data.',
+  'Lagebild': 'Situation picture',
+  'Drohnen- und Satellitenbilder werden ausgewertet. Erkannte Personen, Fahrzeuge und Wasserflächen erscheinen als eigene, ungeprüfte Ebene in der Lagekarte, bis jemand sie bestätigt.': 'Drone and satellite images are analysed. Detected people, vehicles and water surfaces appear as a separate, unverified layer on the situation map until someone confirms them.',
+  'YOLO11s · FloodNet · DGM1 · LoD2 · DOP20': 'YOLO11s · FloodNet · DGM1 · LoD2 · DOP20',
+  'Das Lagebild im Detail': 'Situation picture in detail',
+
+  /* 05 Meilensteine */
+  'Projektverlauf 2026': 'Project timeline 2026',
+  'J.A.R. entstand am Gymnasium Neubiberg; heute steht dahinter die JAR medical UG (haftungsbeschränkt). Hier steht alles aus dem Medienraum in zeitlicher Reihenfolge: Förderung, Auszeichnung, die Übung und die Berichte darüber.': 'J.A.R. started at Gymnasium Neubiberg; today JAR medical UG (haftungsbeschränkt) stands behind it. Here is everything from the media room in chronological order: funding, the award, the exercise and the coverage of it.',
+  'September 2026': 'September 2026',
+  'Förderung': 'Funding',
+  'NVIDIA InceptionAufnahme in das Programm von NVIDIA für KI-Start-ups.': '<b>NVIDIA Inception</b>Accepted into NVIDIA’s programme for AI start-ups.',
+  'Oktober 2026': 'October 2026',
+  'Okt.': 'Oct',
+  'Forschung': 'Research',
+  'TUM-XRAlexander Kluge und Johannes Nirschl arbeiten im Wintersemester im Spatial-Intelligence-Team mit.': '<b>TUM-XR</b>Alexander Kluge and Johannes Nirschl are working with the Spatial Intelligence team during the winter semester.',
+  'Sponsorpool BayernDer Sponsorpool Bayern fördert J.A.R.': '<b>Sponsorpool Bayern</b>Sponsorpool Bayern supports J.A.R.',
+  'November 2026': 'November 2026',
+  'Presse': 'Press',
+  'Süddeutsche Zeitung': 'Süddeutsche Zeitung',
+  '„Neubiberger Gymnasiasten entwickeln KI für besseren Überblick bei Großeinsätzen“ (Abo)': '“Neubiberg high-school students develop AI for a better overview at major incidents” (German, paywall)',
+  'Auszeichnung': 'Award',
+  'Hauptpreis beim Bundeswettbewerb Künstliche IntelligenzFinale in Tübingen, zehn Finalteams aus acht Bundesländern. Preis: 1.500 Euro und ein Praktikumsplatz bei FANUC.': '<b>Main prize at the German National AI Competition</b>Final in Tübingen, ten finalist teams from eight federal states. Prize: €1,500 and an internship at FANUC.',
+  '„Mit J. A. R. an die Spitze des BWKI“': '“With J.A.R. to the top of the BWKI” (German)',
+  'Nov.': 'Nov',
+  'Bundeswettbewerb KI': 'German National AI Competition',
+  '„Das war der #BWKI2026!“ – Bekanntgabe der Gewinner des Finaltags': '“That was #BWKI2026!”: the winners of the final day (German)',
+  'Tübingen AI Center': 'Tübingen AI Center',
+  'Englischsprachiger Bericht über das Finale, mit dem Siegerfoto': 'Report on the final, with the winners’ photo',
+  'Übung': 'Exercise',
+  'Erste Übung mit den JohanniternMANV-Übung „Gasaustritt Schule“ am Sportpark des Gymnasiums Neubiberg: AR-Brille beim Sichter, Drohne über der Patientenablage, Lagedarstellung bei der Einsatzleitung.': '<b>First exercise with the Johanniter</b>MCI exercise “gas leak at a school” at the sports park of Gymnasium Neubiberg: AR glasses on the triage officer, a drone above the casualty collection point, the situation display at incident command.',
+  'Universität Tübingen': 'University of Tübingen',
+  'Pressemitteilung des Ausrichters zum Finale, auch verbreitet über den Informationsdienst Wissenschaft': 'The organiser’s press release on the final, also distributed via Informationsdienst Wissenschaft (German)',
+  'insideBW': 'insideBW',
+  '„KI-Projekte für Katastrophenschutz und Medizin gewinnen Schülerwettbewerb“': '“AI projects for disaster response and medicine win school competition” (German)',
+  'Fernsehen': 'Television',
+  'ARD Brisant': 'ARD Brisant',
+  'Ein Team von Brisant hat J.A.R. nach dem Hauptpreis begleitet; Beitrag im Ersten': 'A Brisant crew followed J.A.R. after the main prize; broadcast on Das Erste, German public TV',
+  'Außerdem 2026': 'Also in 2026',
+  'Austausch': 'Exchange',
+  'USAGespräch mit AssemblyAI über die nächste Generation von Sprachmodellen; Besuch der Princeton University.': '<b>USA</b>Meeting with AssemblyAI about the next generation of speech models; visit to Princeton University.',
+
+  /* Galerie */
+  'Fotos von J.A.R.': 'Photos of J.A.R.',
+  'Eindrücke': 'Impressions',
+  'Zum Medienraum': 'To the media room',
+  'Vorheriges Foto': 'Previous photo',
+  'Karussell anhalten': 'Pause carousel',
+  'Karussell fortsetzen': 'Resume carousel',
+  'Nächstes Foto': 'Next photo',
+  'Fotos, mit Pfeiltasten blättern': 'Photos, browse with the arrow keys',
+  'Jonas Kaindl, Johannes Nirschl und Alexander Kluge bei der Preisverleihung des BWKI.': 'Jonas Kaindl, Johannes Nirschl and Alexander Kluge at the BWKI award ceremony.',
+  'Tübingen · 13.11.2026Hauptpreis beim Bundeswettbewerb KI': '<b>Tübingen · 13 Nov 2026</b>Main prize at the German National AI Competition',
+  'Johannes Nirschl und Alexander Kluge präsentieren Juror Wieland Brendel das System.': 'Johannes Nirschl and Alexander Kluge present the system to juror Wieland Brendel.',
+  'Tübingen · 13.11.2026Präsentation vor der Jury': '<b>Tübingen · 13 Nov 2026</b>Presentation to the jury',
+  'Luftaufnahme der Patientenablage bei der Übung „Gasaustritt Schule“. Alle Verletzten sind Darstellende.': 'Aerial view of the casualty collection point during the “gas leak at a school” exercise. All casualties are role-players.',
+  'Neubiberg · 16.11.2026Patientenablage aus der Luft': '<b>Neubiberg · 16 Nov 2026</b>Casualty collection point from the air',
+  'Einsatzkraft der Johanniter kniet bei der Übung neben Patienten unter Rettungsdecken.': 'A Johanniter responder kneels beside patients under rescue blankets during the exercise.',
+  'Neubiberg · 16.11.2026Versorgung an der Patientenablage': '<b>Neubiberg · 16 Nov 2026</b>Treatment at the casualty collection point',
+  'Auswertung nach der Übung: KI-Erkennung von Personen und Fahrzeugen im Drohnenbild.': 'Analysis after the exercise: AI detection of people and vehicles in the drone image.',
+  'AuswertungKI-Erkennung im Drohnenbild': '<b>Analysis</b>AI detection in the drone image',
+  'Prototyp mit AR-Brille im Test.': 'Prototype with AR glasses being tested.',
+  'Sponsorpool BayernPrototyp mit AR-Brille im Test': '<b>Sponsorpool Bayern</b>Prototype with AR glasses being tested',
+  'Gruppenfoto des Teams TUM-XR.': 'Group photo of the TUM-XR team.',
+  'TUM-XR · Wintersemester 2026Mitarbeit im Spatial-Intelligence-Team': '<b>TUM-XR · winter semester 2026</b>Working with the Spatial Intelligence team',
+  'Treffen mit AssemblyAI über die nächste Generation von Sprachmodellen.': 'Meeting with AssemblyAI about the next generation of speech models.',
+  'USA · 2026Austausch mit AssemblyAI': '<b>USA · 2026</b>Exchange with AssemblyAI',
+  'Das Team auf dem Campus der Princeton University.': 'The team on the Princeton University campus.',
+  'USA · 2026Campus der Princeton University': '<b>USA · 2026</b>Princeton University campus',
+
+  /* 06 Demo */
+  'Vorführung anfragen': 'Request a demonstration',
+  'Wir sprechen live in den JAR leaf und zeigen Transkript und KI-Vorschläge im J.A.R. Lagezentrum. Lagekarte, Luftbild und 3D-Ansicht zeigen die aufgezeichneten Kamera- und GPS-Daten der Übung vom 16.11.2026.': 'We speak live into the JAR leaf and show the transcript and AI suggestions in the J.A.R. situation centre. Situation map, aerial view and 3D view show the recorded camera and GPS data from the exercise on 16 November 2026.',
+  'Termin': 'Appointment',
+  'Schreiben Sie uns Wunschtermin und Einsatzbereich. Wir antworten mit einem Terminvorschlag.': 'Tell us your preferred date and field of use. We will reply with a proposed time.',
+  'Zur Anfrage': 'Send a request',
+  'Kapitel': 'Chapters',
+  /* Fusszeile */
+  'Forschungsprototyp für Übungen: kein zugelassenes Medizinprodukt, keine Freigabe für den Einsatz. Ersetzt weder BOS-Funk noch Patientenanhängekarte oder Einsatztagebuch.': 'Research prototype for exercises: not an approved medical device and not cleared for real operations. It does not replace emergency-service radio, the patient triage tag or the incident log.',
+  'Sprechen statt schreiben. Die Lage folgt.': 'Speak instead of writing. The situation picture follows.',
+  'Kontakt': 'Contact',
+  'kontakt@jar-medical.tech': 'kontakt@jar-medical.tech',
+  'Cramer-Klett-Straße 1085579 Neubiberg': 'Cramer-Klett-Straße 10<br>85579 Neubiberg, Germany',
+  'Seiten': 'Pages',
+  'Die Spracherkennung': 'Speech recognition',
+  'Das Lagebild': 'Situation picture',
+  'Impressum': 'Imprint',
+  'Datenschutz': 'Privacy',
+  '© 2026 JAR medical UG (haftungsbeschränkt)': '© 2026 JAR medical UG (haftungsbeschränkt)',
+  'Instagram': 'Instagram',
+  'LinkedIn': 'LinkedIn',
+  'Gymnasium Neubiberg · UnternehmerTUM · LMU München': 'Gymnasium Neubiberg · UnternehmerTUM · LMU Munich',
+};
+</script>
+<!-- /Englisch --></body>
 </html>

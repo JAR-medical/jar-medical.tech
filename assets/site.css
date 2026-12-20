@@ -642,9 +642,11 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .kopf__cta:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .kopf__arrow{font-family:var(--font);font-size:var(--t-text);line-height:1}
 
-/* ---- Burger ---- */
+/* ---- Burger ----
+   Immer sichtbar: am Desktop oeffnet er die Sprachwahl, mobil das ganze
+   Menue (mit der Sprachwahl unten). */
 .kopf__burger{
-  display:none;position:relative;
+  display:block;position:relative;flex-shrink:0;
   width:40px;height:40px;padding:0;border:0;border-radius:999px;
   background:transparent;box-shadow:inset 0 0 0 1px rgba(244,244,238,.34);
   cursor:pointer;
@@ -657,8 +659,36 @@ html:not(.js) .reveal{opacity:1;transform:none}
 }
 .kopf__burger span:nth-child(1){top:16px}
 .kopf__burger span:nth-child(2){top:22px}
-.kopf.is-open .kopf__burger span:nth-child(1){transform:translateY(3px) rotate(45deg)}
-.kopf.is-open .kopf__burger span:nth-child(2){transform:translateY(-3px) rotate(-45deg)}
+.kopf.is-open .kopf__burger span:nth-child(1),
+.kopf.is-sprache .kopf__burger span:nth-child(1){transform:translateY(3px) rotate(45deg)}
+.kopf.is-open .kopf__burger span:nth-child(2),
+.kopf.is-sprache .kopf__burger span:nth-child(2){transform:translateY(-3px) rotate(-45deg)}
+
+/* ---- Sprachwahl (assets/sprache.js) ----
+   Steht im Burger-Menue, nicht offen in der Leiste. Desktop: Karte unter
+   den drei Linien. Mobil: letzter Abschnitt im offenen Menue. */
+.kopf__sprache{
+  display:none;position:absolute;top:calc(100% + 14px);right:var(--pad);
+  width:280px;padding:16px;
+  background:rgba(250,251,249,.98);border:1px solid var(--line);
+  box-shadow:0 18px 40px -18px rgba(14,16,19,.45);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.kopf.is-sprache .kopf__sprache{display:block}
+.kopf__sprachtitel{
+  display:block;font-family:var(--mono);font-size:var(--t-mini);
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+.kopf__sprachwahl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kopf__sprachwahl button{
+  min-height:44px;padding:0 14px;cursor:pointer;
+  font:inherit;font-size:var(--t-text);letter-spacing:-.005em;
+  color:var(--text-2);background:transparent;border:1px solid var(--line-strong);
+  transition:color 200ms var(--ease-state),background-color 200ms var(--ease-state),border-color 200ms var(--ease-state);
+}
+.kopf__sprachwahl button:hover{color:var(--ink);border-color:var(--ink)}
+.kopf__sprachwahl button[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.kopf__sprachwahl button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
 
 /* ---- Zustand: gescrollt ---- */
 .kopf.is-scrolled{
@@ -704,7 +734,12 @@ html:not(.js) .reveal{opacity:1;transform:none}
   .kopf__links .kopf__menu a{padding:10px 4px 10px 14px;border-left:1px solid var(--line);font-size:var(--t-text)}
   .kopf__links .kopf__menu a + a{border-top:0}
   .kopf__menu b{font-size:var(--t-text);font-weight:600;color:var(--text-2)}
-  .kopf__burger{display:block}
+  .kopf__sprache,.kopf.is-sprache .kopf__sprache{
+    display:block;position:static;width:auto;margin-top:6px;padding:18px 4px 0;
+    background:none;border:0;border-top:1px solid var(--line);box-shadow:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  .kopf__sprachwahl{max-width:360px}
   .kopf__cta{display:none}
   /* Offen liegt das Menue auf hellem Grund: Leiste muss dann hell sein. */
   .kopf.is-open{background:rgba(250,251,249,.98);border-bottom-color:var(--line)}

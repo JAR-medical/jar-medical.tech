@@ -16,8 +16,9 @@
 <link rel="icon" href="assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=b4c849a5" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3d13811c">
-<link rel="stylesheet" href="assets/site.css?v=ff1ddd8b">
+<link rel="stylesheet" href="assets/site.css?v=ddd19802">
 <link rel="stylesheet" href="assets/technik.css">
+<script src="assets/sprache.js?v=d2a0b33a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jar-medical.tech/sprachmodell.html#webpage","url":"https://jar-medical.tech/sprachmodell.html","name":"Spracherkennung im Detail: vom Satz zum Befundvorschlag | J.A.R.","description":"Wie J.A.R. Gesprochenes vor Ort auf der Basisstation verschriftet und daraus einen prüfbaren Befundvorschlag nach cABCDE mit wörtlichen Belegen macht.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/sprachmodell.html#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://jar-medical.tech/assets/img/system/sichtung-sk2-1600.webp","width":1600,"height":900}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/sprachmodell.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Die Spracherkennung im Detail","item":"https://jar-medical.tech/sprachmodell.html"}]}]}</script>
 </head>
 <body>
@@ -48,6 +49,13 @@
       <a href="team.html">Team</a>
       <a href="modell-testen.html">Modell testen</a>
       <a href="https://research.jar-medical.tech/">Research</a>
+      <div class="kopf__sprache" role="group" aria-label="Sprache">
+        <span class="kopf__sprachtitel">Sprache</span>
+        <span class="kopf__sprachwahl">
+          <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+          <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+        </span>
+      </div>
     </nav>
 
     <div class="kopf__actions">
@@ -492,6 +500,141 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 </script>
-<script src="assets/kopf.js" defer></script>
-</body>
+<script src="assets/kopf.js?v=eba7d54d" defer></script>
+<!-- Englisch (assets/sprache.js) -->
+<!-- Englische Fassung dieser Seite: deutscher Text -> englischer Text. Wer hier
+     auf der Seite deutschen Text aendert, passt den Schluessel unten mit an. -->
+<script>
+window.JAR_WOERTER_EN = {
+  /* Kopfleiste */
+  'Zum Inhalt springen': 'Skip to content',
+  'Hauptnavigation': 'Main navigation',
+  'Technologie': 'Technology',
+  'Einsatzgebiete': 'Use cases',
+  'Katastrophenschutz': 'Disaster response',
+  'Sichtung und Lagebild im MANV': 'Triage and situation map in mass casualties',
+  'Rettungsdienst': 'Emergency services',
+  'Protokoll am Patienten': 'Patient report at the scene',
+  'Krankenhaus': 'Hospital',
+  'Dokumentation am Bett': 'Documentation at the bedside',
+  'Pflegedienst': 'Home care',
+  'Pflegebericht beim Hausbesuch': 'Care notes during home visits',
+  'Team': 'Team',
+  'Modell testen': 'Try the model',
+  'Research': 'Research',
+  'Sprache': 'Language',
+  'Demo anfragen': 'Request a demo',
+  'Menü': 'Menu',
+  /* Diese Seite */
+  'Spracherkennung im Detail: vom Satz zum Befundvorschlag | J.A.R.': 'Speech recognition in detail: from sentence to suggested finding | J.A.R.',
+  'Wie J.A.R. Gesprochenes vor Ort auf der Basisstation verschriftet und daraus einen prüfbaren Befundvorschlag nach cABCDE mit wörtlichen Belegen macht.': 'How J.A.R. transcribes speech on site on the base station and turns it into a verifiable cABCDE suggested finding with verbatim evidence.',
+  'Technik · Spracherkennung': 'Technology · Speech recognition',
+  'Vom gesprochenen Satz zum Befundvorschlag.': 'From spoken sentence to suggested finding.',
+  'Ein Headset-Mikrofon am JAR leaf nimmt auf. Die Basisstation verschriftet vor Ort und ohne Internet, ein lokales Sprachmodell ordnet die Aussagen nach cABCDE. Heraus kommt ein Vorschlag mit wörtlichen Belegen, den ein Mensch prüft. Eine Sichtungskategorie vergibt das System nicht.': 'A headset microphone on the JAR leaf records. The base station transcribes on site and without internet; a local language model sorts the statements by cABCDE. The result is a suggestion with verbatim evidence that a human reviews. The system does not assign a triage category.',
+  'EingangHeadset-Mikrofon am JAR leaf': '<b>Input</b>Headset microphone on the JAR leaf',
+  'VerarbeitungAuf der Basisstation, ohne Internet': '<b>Processing</b>On the base station, without internet',
+  'AusgangBefundvorschlag mit Zitat, zur Prüfung': '<b>Output</b>Suggested finding with quote, for review',
+  'Eigenes Modell, in Entwicklung': 'Our own model, in development',
+  'Sechs Stufen zwischen Mikrofon und Befund.': 'Six stages between microphone and finding.',
+  'Im Prototyp laufen heute Whisper large-v3 als Spracherkennung und Qwen2.5-7B als lokales Sprachmodell. Parallel entwickeln wir ein eigenes Modell, das Fachbegriffe auch im Lärm erkennen soll. So ist es aufgebaut: Jede Stufe hat eine Aufgabe, und was unsicher bleibt, wird markiert statt stillschweigend korrigiert.': 'Today the prototype runs Whisper large-v3 for speech recognition and Qwen2.5-7B as the local language model. In parallel, we are developing our own model designed to recognise medical terms even in noise. This is how it is built: every stage has one job, and anything that stays uncertain is flagged rather than silently corrected.',
+  'IN': 'IN',
+  'Eingang': 'Input',
+  'Headset-Mikrofon am JAR leaf.': 'Headset microphone on the JAR leaf.',
+  'Filtern / VAD': 'Filtering / VAD',
+  'Hochpass ab 250 Hz, Sirenenunterdrückung, Silero VAD.': 'High-pass from 250 Hz, siren suppression, Silero VAD.',
+  'Phoneme': 'Phonemes',
+  'wav2vec2 erkennt Phoneme und Silben.': 'wav2vec2 recognises phonemes and syllables.',
+  'P2G-LLM-Transducer': 'P2G LLM transducer',
+  '3-Silben-Fenster, nur mit Text trainiert.': '3-syllable window, trained on text only.',
+  'Refiner und Gate': 'Refiner and gate',
+  'Ankerlexikon ab 0,82 Ähnlichkeit. Unsicheres wird markiert.': 'Anchor lexicon from 0.82 similarity. Anything uncertain is flagged.',
+  'Klinischer Extraktor': 'Clinical extractor',
+  'cABCDE-Regeln mit Erkennung von Verneinungen.': 'cABCDE rules with negation detection.',
+  'Vorschlag eines Befundes als strukturiertes JSON.': 'A suggested finding as structured JSON.',
+  'Die Bausteine': 'The building blocks',
+  'Fachkatalog, Diarisierung und Befund.': 'Term catalogue, diarisation and finding.',
+  'Speist den Refiner': 'Feeds the refiner',
+  'Fachkatalog': 'Term catalogue',
+  'Ein dynamischer Katalog je nach Aufgabenfeld. Neue Fachbegriffe kommen über das Text-to-Latent-Modell hinzu, ohne dass dafür Tonaufnahmen nötig sind.': 'A dynamic catalogue for each field of work. New medical terms are added through the text-to-latent model, without any audio recordings.',
+  'Speist den Extraktor': 'Feeds the extractor',
+  'Diarisierung': 'Diarisation',
+  'Wer spricht wann: Segmentierung mit pyannote 3.0, Sprecher-Embeddings mit TitaNet.': 'Who speaks when: segmentation with pyannote 3.0, speaker embeddings with TitaNet.',
+  '1,3 bis 3,9 %': '1.3 to 3.9 <small>%</small>',
+  'Diarization Error Rate (DER)': 'Diarization Error Rate (DER)',
+  'Ergebnis': 'Result',
+  'Strukturierte Ausgabe als JSON': 'Structured output as JSON',
+  'cABCDE-Kategorien': 'cABCDE categories',
+  'Medikation mit Dosis': 'Medication with dose',
+  'Originalzitat als Beleg, keine Sichtungskategorie': 'Original quote as evidence, no triage category',
+  'befund.json': 'befund.json',
+  'Beispiel, gekürzt': 'Example, shortened',
+  'Neue Fachbegriffe': 'New medical terms',
+  'Neue Fachbegriffe ohne Tonaufnahme: das Text-to-Latent-Modell.': 'New medical terms without audio: the text-to-latent model.',
+  'Ein neuer Begriff muss nur geschrieben vorliegen. Den Rest der Trainingsdaten erzeugt das Modell selbst.': 'A new term only has to exist in writing. The model generates the rest of the training data itself.',
+  'Text': 'Text',
+  'Ein neuer Fachbegriff, zum Beispiel Fendrapimol.': 'A new medical term, for example <q>Fendrapimol</q>.',
+  'G2P': 'G2P',
+  'Wandelt die Schrift in Phoneme und Silben um.': 'Converts spelling into phonemes and syllables.',
+  'Konfusionsmodell': 'Confusion model',
+  'Simuliert die Fehler des Phonemerkenners: Vertauschen, Auslassen, Einfügen.': 'Simulates the phoneme recogniser’s errors: substitutions, deletions, insertions.',
+  'Lernt den neuen Begriff nur aus Text.': 'Learns the new term from text alone.',
+  'Trainingsschritte': 'Training steps',
+  'Danach schreibt der Transducer drei erfundene Medikamentennamen richtig.': 'Afterwards the transducer spells three invented drug names correctly.',
+  'Trainiert mit 5 %, 15 % und 30 % Phonemfehlern, je nach Lärm.': 'Trained with 5 %, 15 % and 30 % phoneme errors, depending on noise.',
+  'Technische Details': 'Technical details',
+  'Der Transducer im Detail.': 'The transducer in detail.',
+  'Transducer': 'Transducer',
+  'Transformer-Encoder-Decoder in Größe M: d_model 256, 3 + 3 Schichten, 22,5 MB. Eingabe sind die Phoneme der linken, mittleren und rechten Silbe (max. 20 Phoneme), Ausgabe die Grapheme der mittleren Silbe. Alle Fenster werden parallel greedy dekodiert.': 'Transformer encoder-decoder, size M: <span class="tk-m">d_model 256</span>, 3 + 3 layers, 22.5 MB. The input is the phonemes of the left, middle and right syllable (max. 20 phonemes); the output is the graphemes of the middle syllable. All windows are decoded greedily in parallel.',
+  'Substitution mit P ∝ exp(−d/τ), wobei d die IPA-Substitutionskosten sind. Schwa und Glottisschlag werden bevorzugt gelöscht. Fehlerrate je Bedingung 0,05, 0,15 oder 0,30.': 'Substitution with <span class="tk-m">P ∝ exp(−d/τ)</span>, where <span class="tk-m">d</span> is the IPA substitution cost. Schwa and glottal stop are deleted preferentially. Error rate per condition 0.05, 0.15 or 0.30.',
+  'Lexikalischer Takt': 'Lexical schedule',
+  'Neue Begriffe werden im Verhältnis 1 : 2 mit Wiederholungsdaten gemischt nachtrainiert. 10 % der Katalogbegriffe bleiben als ungesehener Test zurück.': 'New terms are fine-tuned mixed 1 : 2 with replay data. 10 % of the catalogue terms are held back as an unseen test set.',
+  'Konfidenz': 'Confidence',
+  'Akustische Silbenkonfidenz × Decoder-Wahrscheinlichkeit. Unter 0,45 wird das Wort markiert.': 'Acoustic syllable confidence × decoder probability. Below 0.45 the word is flagged.',
+  'Training': 'Training',
+  'Abgestimmtes Training.': 'Coordinated training.',
+  'Die vier Bausteine werden nacheinander aufeinander eingestellt. Jeder Schritt arbeitet mit den echten Fehlern des vorigen.': 'The four building blocks are tuned to each other one after another. Each step works with the real errors of the one before.',
+  'Phonemerkenner': 'Phoneme recogniser',
+  'Nachtrainiert auf deutsche Sprache und Einsatzlärm.': 'Fine-tuned on German speech and field noise.',
+  'wav2vec2 mit CTC, gemischt mit MANV-Geräuschkulisse.': 'wav2vec2 with CTC, mixed with MCI background noise.',
+  'Kalibriert auf die echten Fehler des Phonemerkenners.': 'Calibrated to the phoneme recogniser’s real errors.',
+  'Alignment von echter und erkannter Phonemfolge. ConfusionModel.fit schätzt Ersetzen, Auslassen und Einfügen neu.': 'Alignment of true and recognised phoneme sequences. ConfusionModel.fit re-estimates substitution, deletion and insertion.',
+  'Neu trainiert mit genau diesen Fehlern.': 'Retrained with exactly these errors.',
+  'Text-to-Latent-Daten mit kalibrierten Fehlern. 10 % der Begriffe bleiben für den Test ungesehen.': 'Text-to-latent data with calibrated errors. 10 % of the terms stay unseen for testing.',
+  'Schwellen auf die Ausgabe des Transducers eingestellt.': 'Thresholds tuned to the transducer’s output.',
+  'Ankerschwelle 0,82, Gate bis 20 % Abweichung. Unter 0,45 Konfidenz wird markiert statt korrigiert.': 'Anchor threshold 0.82, gate up to 20 % deviation. Below 0.45 confidence, words are flagged instead of corrected.',
+  'In der Übung': 'In the exercise',
+  'Der Vorschlag entsteht, während gesprochen wird.': 'The suggestion forms while people speak.',
+  'Blick durch die Brille des Sichters: Einblendung mit Lage, Patientenkarte mit cABCDE-Feldern, Sichtungskategorie SK II und kleiner Lagekarte.': 'View through the triage officer’s glasses: overlay with the situation, a patient record with cABCDE fields, triage category SK II and a small situation map.',
+  'Übung mit den Johannitern, 16.11.2026: Patientenkarte in der AR-Brille, SK II vom Sichter gesetzt. Einblendung rekonstruiert.': 'Exercise with the Johanniter, 16 Nov 2026: patient record in the AR glasses, SK II set by the triage officer. Overlay reconstructed.',
+  'Was das System erkennt, sind Vorschläge. Jede Angabe trägt das wörtliche Zitat, aus dem sie stammt; Werte, die niemand gesagt hat, werden verworfen. Ein Mensch prüft jeden Vorschlag und übernimmt oder verwirft ihn. Die Sichtungskategorie setzt immer der Sichter.': 'What the system recognises are suggestions. Every entry carries the verbatim quote it came from; values nobody said are discarded. A human reviews every suggestion and accepts or rejects it. The triage officer always sets the triage category.',
+  'Vom Befund zum Lagebild.': 'From finding to situation picture.',
+  'Weiter: Das Lagebild im Detail': 'Next: the situation picture in detail',
+  'Zurück zur Startseite': 'Back to the home page',
+  'Wir zeigen die Spracherkennung am laufenden System: live gesprochen, mit Transkript und KI-Vorschlägen im J.A.R. Lagezentrum.': 'We show speech recognition on the running system: spoken live, with transcript and AI suggestions in the J.A.R. situation centre.',
+  'JAR Medical: zur Startseite': 'JAR Medical: to the home page',
+  'Brotkrumen': 'Breadcrumb',
+  'Startseite': 'Home',
+  'Befund': 'Findings',
+  'Weiter': 'Next',
+  'Forschungsprototyp für Übungen, kein zugelassenes Medizinprodukt. Vorschläge ersetzen keine ärztliche Entscheidung.': 'Research prototype for exercises, not an approved medical device. Suggestions do not replace a medical decision.',
+  'Spracherkennung': 'Speech recognition',
+  'Presse': 'Press',
+  'Süddeutsche Zeitung': 'Süddeutsche Zeitung',
+  /* Fusszeile */
+  'Sprechen statt schreiben. Die Lage folgt.': 'Speak instead of writing. The situation picture follows.',
+  'Kontakt': 'Contact',
+  'kontakt@jar-medical.tech': 'kontakt@jar-medical.tech',
+  'Cramer-Klett-Straße 1085579 Neubiberg': 'Cramer-Klett-Straße 10<br>85579 Neubiberg, Germany',
+  'Seiten': 'Pages',
+  'Die Spracherkennung': 'Speech recognition',
+  'Das Lagebild': 'Situation picture',
+  'Impressum': 'Imprint',
+  'Datenschutz': 'Privacy',
+  '© 2026 JAR medical UG (haftungsbeschränkt)': '© 2026 JAR medical UG (haftungsbeschränkt)',
+  'Instagram': 'Instagram',
+  'LinkedIn': 'LinkedIn',
+  'Gymnasium Neubiberg · UnternehmerTUM · LMU München': 'Gymnasium Neubiberg · UnternehmerTUM · LMU Munich',
+};
+</script>
+<!-- /Englisch --></body>
 </html>

@@ -6,7 +6,8 @@
   <meta name="description" content="Der Pflegebereich von J.A.R. Medical entsteht. Unser Ziel: gesprochene Pflegedokumentation, damit mehr Zeit für Menschen bleibt.">
   <meta name="theme-color" content="#fafbfb">
   <link rel="icon" href="/website-preview/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="../assets/sprache.js?v=d2a0b33a"></script>
   <title>Pflegedokumentation per Sprache | J.A.R. Medical</title>
 
 <link rel="stylesheet" href="../assets/vote-banner.css?v=1">
@@ -37,12 +38,22 @@
         <img src="/website-preview/assets/logo/jar-icon.svg" width="34" height="34" alt="">
         <span class="brand-name">J.A.R.</span><span class="brand-tag">Medical</span>
       </a>
-      <nav class="navigation" aria-label="Hauptnavigation">
+      <nav class="navigation" id="navigation" aria-label="Hauptnavigation">
         <a class="current" href="#main" aria-current="page">Pflege</a>
         <a href="#ansatz">Unser Ansatz</a>
         <a href="#status">Ausblick</a>
+        <div class="sprache" role="group" aria-labelledby="spracheTitel">
+          <span class="sprache-titel" id="spracheTitel">Sprache</span>
+          <span class="sprache-wahl">
+            <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+            <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+          </span>
+        </div>
       </nav>
-      <a class="button button-small" href="mailto:kontakt@jar-medical.tech?subject=J.A.R.%20Medical%20%E2%80%94%20Pflege">Kontakt <span aria-hidden="true">→</span></a>
+      <div class="header-actions">
+        <a class="button button-small" href="mailto:kontakt@jar-medical.tech?subject=J.A.R.%20Medical%20%E2%80%94%20Pflege">Kontakt <span aria-hidden="true">→</span></a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menü"><span></span><span></span></button>
+      </div>
     </div>
   </header>
   <main id="main">
@@ -115,5 +126,95 @@
       </div>
     </div>
   </footer>
-</body>
+  <script>
+  /* Menu button: on wide screens the links stay in the bar and it opens the
+     language card; on narrow ones it folds out links and language together.
+     The language buttons are run by ../assets/sprache.js. */
+  (function () {
+    var header = document.querySelector('.header');
+    var burger = header && header.querySelector('.burger');
+    if (!burger) return;
+    var wide = window.matchMedia('(min-width: 761px)');
+    function close() {
+      header.classList.remove('is-open', 'is-sprache');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+    burger.addEventListener('click', function () {
+      var open = header.classList.toggle(wide.matches ? 'is-sprache' : 'is-open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    header.querySelector('.navigation').addEventListener('click', function (e) {
+      if (e.target.closest('a')) close();
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.header')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+    if (wide.addEventListener) wide.addEventListener('change', close);
+  })();
+  </script>
+<!-- Englisch (assets/sprache.js) -->
+<!-- Englische Fassung dieser Seite: deutscher Text -> englischer Text. Wer hier
+     auf der Seite deutschen Text aendert, passt den Schluessel unten mit an. -->
+<script>
+window.JAR_WOERTER_EN = {
+  /* Kopfleiste */
+  'Zum Inhalt springen': 'Skip to content',
+  'Hauptnavigation': 'Main navigation',
+  'Sprache': 'Language',
+  'Menü': 'Menu',
+  /* Diese Seite */
+  'Pflegedokumentation per Sprache | J.A.R. Medical': 'Care documentation by voice | J.A.R. Medical',
+  'Der Pflegebereich von J.A.R. Medical entsteht. Unser Ziel: gesprochene Pflegedokumentation, damit mehr Zeit für Menschen bleibt.': 'J.A.R. Medical’s care section is taking shape. Our goal: spoken care documentation, so more time is left for people.',
+  'J.A.R. Medical — Startseite': 'J.A.R. Medical — home page',
+  'J.A.R.': 'J.A.R.',
+  'Medical': 'Medical',
+  'Pflege': 'Care',
+  'Unser Ansatz': 'Our approach',
+  'Ausblick': 'Outlook',
+  'Pflege · In Vorbereitung': 'Care · In preparation',
+  'Pflege braucht Zeit.Für Menschen.': 'Care takes time.<br><span>For people.</span>',
+  'Was am Bett gesagt wird, soll nicht am Schichtende noch einmal getippt werden müssen. Wir bereiten den Pflegebereich von J.A.R. Medical vor — für eine Dokumentation, die dort beginnt, wo Pflege stattfindet.': 'What is said at the bedside should not have to be typed up again at the end of the shift. We are preparing J.A.R. Medical’s care section — for documentation that starts where care happens.',
+  'Ins Gespräch kommen': 'Start a conversation',
+  'Entdecken': 'Explore',
+  'Sprache → Dokumentation': 'Speech → documentation',
+  '„Mobilisation begleitet, acht Uhr dreißig. Rückmeldung für die Übergabe festgehalten.“': '“Mobilisation assisted, eight thirty. Feedback noted for the handover.”',
+  'Maßnahme': 'Measure',
+  'Mobilisation': 'Mobilisation',
+  'Durchführung': 'Performed',
+  'Begleitet': 'Assisted',
+  'Notiz': 'Note',
+  'Für die Übergabe': 'For the handover',
+  'KONZEPTANSICHT · FIKTIVES BEISPIEL': 'CONCEPT VIEW · FICTIONAL EXAMPLE',
+  'Am Menschen arbeiten.Das Gesagte festhalten.': 'Work with people.<br><span>Capture what is said.</span>',
+  'Viele kurze Einträge, viel Fachsprache, wenig Zeit. Wir möchten gemeinsam mit Pflegeteams herausfinden, wie gesprochene Dokumentation im Alltag helfen kann.': 'Many short entries, lots of technical language, little time. Together with care teams, we want to find out how spoken documentation can help in everyday work.',
+  'Im Alltag beginnen': 'Start with everyday work',
+  'Am Bett, bei der Versorgung, vor der Übergabe. Der Pflegealltag soll den Ablauf bestimmen.': 'At the bedside, during care, before the handover. Everyday care should set the workflow.',
+  'Die Sprache der Pflege': 'The language of care',
+  'Fachbegriffe und kurze Beobachtungen gehören zur Arbeit. Sie sollen auch in der Dokumentation ihren Platz finden.': 'Technical terms and short observations are part of the job. They should have their place in the documentation, too.',
+  'Mit der Praxis entwickeln': 'Develop it with practice',
+  'Was ist hilfreich, was stört, was fehlt? Diese Fragen möchten wir mit Pflegekräften beantworten.': 'What helps, what gets in the way, what is missing? We want to answer these questions with nurses.',
+  'Der nächste Schritt': 'The next step',
+  'Noch im Aufbau.Schon offen für Austausch.': 'Still being built.<br><span>Already open for exchange.</span>',
+  'In Vorbereitung': 'In preparation',
+  'Hier entsteht der Pflegebereich von J.A.R. Medical. Diese Seite ist ein erster Ausblick; eine fertige Pflegeanwendung steht noch nicht zur Verfügung.': 'This is where J.A.R. Medical’s care section is being built. This page is a first outlook; a finished care application is not available yet.',
+  'Sie arbeiten in der Pflege oder möchten Ihre Perspektive einbringen? Wir freuen uns auf das Gespräch.': 'Do you work in care or would you like to share your perspective? We look forward to talking with you.',
+  'Zur J.A.R. Medical Hauptseite': 'To the J.A.R. Medical main site',
+  '© 2026 J.A.R. Medical · Schülerprojekt, keine zugelassene Medizinprodukt-Software.': '© 2026 J.A.R. Medical · Student project, not approved medical device software.',
+  'Rechtliche Informationen': 'Legal information',
+  'Über uns': 'About us',
+  'Kontakt aufnehmen': 'Get in touch',
+  'Zeit': 'Time',
+  /* Fusszeile */
+  'Kontakt': 'Contact',
+  'Impressum': 'Imprint',
+  'Datenschutz': 'Privacy',
+  'Nutzungsbedingungen': 'Terms of use',
+  'Instagram': 'Instagram',
+  'LinkedIn': 'LinkedIn',
+};
+</script>
+<!-- /Englisch --></body>
 </html>

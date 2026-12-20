@@ -16,8 +16,9 @@
 <link rel="icon" href="assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=b4c849a5" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3d13811c">
-<link rel="stylesheet" href="assets/site.css?v=ff1ddd8b">
+<link rel="stylesheet" href="assets/site.css?v=ddd19802">
 <link rel="stylesheet" href="assets/unterseite.css">
+<script src="assets/sprache.js?v=d2a0b33a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jar-medical.tech/#organization","name":"J.A.R. Medical","url":"https://jar-medical.tech/"},{"@type":"WebSite","@id":"https://jar-medical.tech/#website","url":"https://jar-medical.tech/","name":"J.A.R. Medical","inLanguage":"de-DE","publisher":{"@id":"https://jar-medical.tech/#organization"}},{"@type":"WebPage","@id":"https://jar-medical.tech/katastrophenschutz.html#webpage","url":"https://jar-medical.tech/katastrophenschutz.html","name":"Katastrophenschutz: Sichtung im MANV | J.A.R.","description":"Sichtung bei großen Verletzungslagen: Gesprochenes wird vor Ort zu strukturierten Angaben, bestätigt vom Sichter, und steht sofort im Lagebild.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/katastrophenschutz.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/katastrophenschutz.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Katastrophenschutz","item":"https://jar-medical.tech/katastrophenschutz.html"}]}]}</script>
 </head>
 <body>
@@ -49,6 +50,13 @@
             <a href="team.html">Team</a>
             <a href="modell-testen.html">Modell testen</a>
             <a href="https://research.jar-medical.tech/">Research</a>
+      <div class="kopf__sprache" role="group" aria-label="Sprache">
+        <span class="kopf__sprachtitel">Sprache</span>
+        <span class="kopf__sprachwahl">
+          <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+          <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+        </span>
+      </div>
     </nav>
 
     <div class="kopf__actions">
@@ -344,6 +352,117 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 </script>
-<script src="assets/kopf.js" defer></script>
-</body>
+<script src="assets/kopf.js?v=eba7d54d" defer></script>
+<!-- Englisch (assets/sprache.js) -->
+<!-- Englische Fassung dieser Seite: deutscher Text -> englischer Text. Wer hier
+     auf der Seite deutschen Text aendert, passt den Schluessel unten mit an. -->
+<script>
+window.JAR_WOERTER_EN = {
+  /* Kopfleiste */
+  'Zum Inhalt springen': 'Skip to content',
+  'Hauptnavigation': 'Main navigation',
+  'Technologie': 'Technology',
+  'Einsatzgebiete': 'Use cases',
+  'Katastrophenschutz': 'Disaster response',
+  'Sichtung und Lagebild im MANV': 'Triage and situation map in mass casualties',
+  'Rettungsdienst': 'Emergency services',
+  'Protokoll am Patienten': 'Patient report at the scene',
+  'Krankenhaus': 'Hospital',
+  'Dokumentation am Bett': 'Documentation at the bedside',
+  'Pflegedienst': 'Home care',
+  'Pflegebericht beim Hausbesuch': 'Care notes during home visits',
+  'Team': 'Team',
+  'Modell testen': 'Try the model',
+  'Research': 'Research',
+  'Sprache': 'Language',
+  'Demo anfragen': 'Request a demo',
+  'Menü': 'Menu',
+  /* Diese Seite */
+  'Katastrophenschutz: Sichtung im MANV | J.A.R.': 'Disaster response: triage in mass-casualty incidents | J.A.R.',
+  'Sichtung bei großen Verletzungslagen: Gesprochenes wird vor Ort zu strukturierten Angaben, bestätigt vom Sichter, und steht sofort im Lagebild.': 'Triage at major casualty incidents: spoken words become structured data on site, confirmed by the triage officer and instantly on the situation map.',
+  'Einsatzgebiet 01 · Katastrophenschutz': 'Use case 01 · Disaster response',
+  'Wenn viele gleichzeitig versorgt werden müssen, entscheidet die Übersicht.': 'When many people need care at once, the overview decides.',
+  'Bei einem MANV zählt, was die Einsatzleitung in den ersten Minuten weiß. J.A.R. nimmt die Sichtung dort auf, wo sie ohnehin gesprochen wird, und macht daraus ein Lagebild, das ohne Mobilfunk funktioniert.': 'In a mass-casualty incident, what counts is what incident command knows in the first few minutes. J.A.R. captures triage where it is spoken anyway and turns it into a situation picture that works without a mobile network.',
+  'Katastrophenschutz, MANV': 'Disaster response, mass-casualty incidents',
+  'JAR leaf am Helm, Basisstation JAR stem': 'JAR leaf on the helmet, JAR stem base station',
+  'Übertragung': 'Transmission',
+  'Verschlüsseltes Mesh und LoRaWAN, keine Cloud': 'Encrypted mesh and LoRaWAN, no cloud',
+  'Erprobt': 'Tested',
+  'Übung mit den Johannitern, 16.11.2026': 'Exercise with the Johanniter, 16 Nov 2026',
+  'Sichtung ist ein Gespräch. Die Dokumentation nicht.': 'Triage is a conversation. Documentation is not.',
+  'Eine Karte, ein Ort': 'One tag, one place',
+  'Was gesichtet wird, landet auf einer Karte aus Karton: bei Regen, Nacht und Handschuhen, an genau einer Stelle.': 'Whatever is triaged ends up on a cardboard tag: in rain, at night, with gloves on, in exactly one place.',
+  'Die Lage ist älter als der Funk': 'The picture is older than the radio call',
+  'Ergebnisse gehen mündlich an die Einsatzleitung. Bis das Bild vollständig ist, hat es sich meist schon geändert.': 'Results reach incident command by word of mouth. By the time the picture is complete, it has usually changed.',
+  'Jeder liest neu': 'Everyone starts from scratch',
+  'Wer übernimmt, liest sich erst ein. Diese Minuten fehlen dort, wo sie am meisten zählen.': 'Whoever takes over has to read up first. Those minutes are missing where they matter most.',
+  'Was der Sichter sagt, ist schon erfasst.': 'What the triage officer says is already recorded.',
+  'Ansicht am Helm des Sichters: Patienten mit Sichtungskategorie, cABCDE-Feldern und einer kleinen Lagekarte.': 'View on the triage officer’s helmet: patients with triage category, cABCDE fields and a small situation map.',
+  'Übung mit den Johannitern, 16.11.2026: Am Helm des Sichters stehen Kategorie und Befund; die Kategorie setzt der Sichter selbst. Ansicht nachgestellt.': 'Exercise with the Johanniter, 16 Nov 2026: category and findings appear on the triage officer’s helmet; the triage officer sets the category. View recreated.',
+  'Ein Satz, drei Angaben, ein Zeitstempel: Die Sichtung entsteht im Gespräch und nicht danach. Was die Einsatzkraft bestätigt, geht an die Einsatzleitung, während der Trupp weitergeht.': 'One sentence, three data points, one timestamp: triage is recorded during the conversation, not afterwards. What the responder confirms goes to incident command while the team moves on.',
+  'SK I bis SK IV oder unklar: gesetzt vom Sichter, nie vom System.': 'SK I to SK IV or unclear: set by the triage officer, never by the system.',
+  'cABCDE-Felder mit dem wörtlichen Zitat als Beleg.': 'cABCDE fields with the verbatim quote as evidence.',
+  'Jede Angabe trägt den Zeitpunkt, zu dem sie gesagt wurde.': 'Every entry carries the moment it was said.',
+  'Vier Schritte, kein Zettel dazwischen.': 'Four steps, no paper in between.',
+  'Die Einsatzkraft spricht, was sie sieht und tut. Die Hände bleiben frei.': 'The responder says what they see and do. Hands stay free.',
+  'Auf der Basisstation entsteht ein strukturierter Vorschlag mit Zitat und Zeit.': 'The base station produces a structured suggestion with quote and time.',
+  'Die Einsatzkraft prüft und übernimmt. Unsicheres ist markiert, nicht stillschweigend korrigiert.': 'The responder checks and accepts. Anything uncertain is flagged, not silently corrected.',
+  'Bestätigte Angaben stehen sofort in der Lage der Einsatzleitung, auch ohne Netz.': 'Confirmed entries appear in incident command’s situation picture at once, even without a network.',
+  'Kein Ersatz für den BOS-Funk und keine Schnittstelle dorthin (DV 810).': 'No replacement for emergency-service (BOS) radio and no interface to it (DV 810).',
+  'Das System vergibt keine Sichtungskategorie. Sie kommt vom Sichter.': 'The system assigns no triage category. That comes from the triage officer.',
+  'Ohne Netzanbindung entsteht kein Lagebild außerhalb des eigenen Meshes.': 'Without a network connection, there is no situation picture beyond the local mesh.',
+  'Sprechen Sie mit uns über Ihre nächste Übung.': 'Talk to us about your next exercise.',
+  'Wir kommen mit dem System und zeigen die Sichtung im Ablauf, so wie sie bei Ihnen stattfindet.': 'We bring the system and show triage in action, the way it happens in your organisation.',
+  'JAR Medical: zur Startseite': 'JAR Medical: to the home page',
+  'Brotkrumen': 'Breadcrumb',
+  'Startseite': 'Home',
+  'Voll einsatzbereit': 'Fully operational',
+  'Kontakt aufnehmen': 'Get in touch',
+  'Auf einen Blick': 'At a glance',
+  'Bereich': 'Field',
+  'Gerät': 'Device',
+  'Auf dieser Seite': 'On this page',
+  'Die Aufgabe': 'The task',
+  'Im Einsatz': 'In action',
+  'Grenzen': 'Limits',
+  'Kategorie': 'Category',
+  'Befund': 'Findings',
+  'Zeit': 'Time',
+  'Sprechen': 'Speak',
+  'Vorschlag': 'Suggestion',
+  'Bestätigen': 'Confirm',
+  'Was das System nicht tut.': 'What the system does not do.',
+  'Warum wir sie benennen': 'Why we spell them out',
+  'Wer im Einsatz führt, muss dem System nicht vertrauen müssen. Deshalb steht in jeder Ausgabe, woraus sie stammt, und was niemand gesagt hat, steht auch nicht drin. Die Entscheidung bleibt bei der Einsatzkraft.': 'Whoever is in command should not have to trust the system. That is why every output shows where it came from, and what nobody said is not in it. The decision stays with the responder.',
+  'Weiter': 'Next',
+  'Dieselbe Sprache, ein anderer Ort.': 'The same speech, a different place.',
+  'Als Nächstes': 'Up next',
+  'Ebenfalls': 'Also',
+  'Grundlage': 'Foundation',
+  'Das Protokoll entsteht am Patienten, nicht im Fahrzeug.': 'The report is written at the patient, not in the vehicle.',
+  'Dokumentation am Bett statt am Stationszimmer.': 'Documentation at the bedside instead of at the nurses’ station.',
+  'Wie aus einem Satz ein prüfbarer Befundvorschlag wird.': 'How a sentence becomes a verifiable suggested finding.',
+  'Schreiben': 'Write to us',
+  'Forschungsprototyp für Übungen, kein zugelassenes Medizinprodukt. Vorschläge ersetzen keine ärztliche Entscheidung.': 'Research prototype for exercises, not an approved medical device. Suggestions do not replace a medical decision.',
+  'Ablauf': 'Workflow',
+  'Lagebild': 'Situation picture',
+  'Presse': 'Press',
+  'Süddeutsche Zeitung': 'Süddeutsche Zeitung',
+  /* Fusszeile */
+  'Sprechen statt schreiben. Die Lage folgt.': 'Speak instead of writing. The situation picture follows.',
+  'Kontakt': 'Contact',
+  'kontakt@jar-medical.tech': 'kontakt@jar-medical.tech',
+  'Cramer-Klett-Straße 1085579 Neubiberg': 'Cramer-Klett-Straße 10<br>85579 Neubiberg, Germany',
+  'Seiten': 'Pages',
+  'Die Spracherkennung': 'Speech recognition',
+  'Das Lagebild': 'Situation picture',
+  'Impressum': 'Imprint',
+  'Datenschutz': 'Privacy',
+  '© 2026 JAR medical UG (haftungsbeschränkt)': '© 2026 JAR medical UG (haftungsbeschränkt)',
+  'Instagram': 'Instagram',
+  'LinkedIn': 'LinkedIn',
+  'Gymnasium Neubiberg · UnternehmerTUM · LMU München': 'Gymnasium Neubiberg · UnternehmerTUM · LMU Munich',
+};
+</script>
+<!-- /Englisch --></body>
 </html>

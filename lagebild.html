@@ -16,8 +16,9 @@
 <link rel="icon" href="assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=b4c849a5" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3d13811c">
-<link rel="stylesheet" href="assets/site.css?v=ff1ddd8b">
+<link rel="stylesheet" href="assets/site.css?v=ddd19802">
 <link rel="stylesheet" href="assets/technik.css">
+<script src="assets/sprache.js?v=d2a0b33a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jar-medical.tech/lagebild.html#webpage","url":"https://jar-medical.tech/lagebild.html","name":"Das Lagebild im Detail: vom Luftbild zur Lagekarte | J.A.R.","description":"Wie J.A.R. Drohnenbilder und Sentinel-2-Daten auswertet: Erkennungen erscheinen georeferenziert als eigene, ungeprüfte Ebene im J.A.R. Lagezentrum.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/lagebild.html#breadcrumb"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://jar-medical.tech/assets/img/system/drohne-lagekarte-1600.webp","width":1600,"height":900}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/lagebild.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Das Lagebild im Detail","item":"https://jar-medical.tech/lagebild.html"}]}]}</script>
 </head>
 <body>
@@ -48,6 +49,13 @@
       <a href="team.html">Team</a>
       <a href="modell-testen.html">Modell testen</a>
       <a href="https://research.jar-medical.tech/">Research</a>
+      <div class="kopf__sprache" role="group" aria-label="Sprache">
+        <span class="kopf__sprachtitel">Sprache</span>
+        <span class="kopf__sprachwahl">
+          <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+          <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+        </span>
+      </div>
     </nav>
 
     <div class="kopf__actions">
@@ -452,6 +460,148 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 </script>
-<script src="assets/kopf.js" defer></script>
-</body>
+<script src="assets/kopf.js?v=eba7d54d" defer></script>
+<!-- Englisch (assets/sprache.js) -->
+<!-- Englische Fassung dieser Seite: deutscher Text -> englischer Text. Wer hier
+     auf der Seite deutschen Text aendert, passt den Schluessel unten mit an. -->
+<script>
+window.JAR_WOERTER_EN = {
+  /* Kopfleiste */
+  'Zum Inhalt springen': 'Skip to content',
+  'Hauptnavigation': 'Main navigation',
+  'Technologie': 'Technology',
+  'Einsatzgebiete': 'Use cases',
+  'Katastrophenschutz': 'Disaster response',
+  'Sichtung und Lagebild im MANV': 'Triage and situation map in mass casualties',
+  'Rettungsdienst': 'Emergency services',
+  'Protokoll am Patienten': 'Patient report at the scene',
+  'Krankenhaus': 'Hospital',
+  'Dokumentation am Bett': 'Documentation at the bedside',
+  'Pflegedienst': 'Home care',
+  'Pflegebericht beim Hausbesuch': 'Care notes during home visits',
+  'Team': 'Team',
+  'Modell testen': 'Try the model',
+  'Research': 'Research',
+  'Sprache': 'Language',
+  'Demo anfragen': 'Request a demo',
+  'Menü': 'Menu',
+  /* Diese Seite */
+  'Das Lagebild im Detail: vom Luftbild zur Lagekarte | J.A.R.': 'The situation picture in detail: from aerial image to situation map | J.A.R.',
+  'Wie J.A.R. Drohnenbilder und Sentinel-2-Daten auswertet: Erkennungen erscheinen georeferenziert als eigene, ungeprüfte Ebene im J.A.R. Lagezentrum.': 'How J.A.R. analyses drone images and Sentinel-2 data: detections appear georeferenced as a separate, unverified layer in the J.A.R. situation centre.',
+  'Technik · Lagebild': 'Technology · Situation picture',
+  'Vom Luftbild zur Lagekarte.': 'From aerial image to situation map.',
+  'Wir werten Drohnenbilder und Satellitendaten von Sentinel-2 aus. Erkannte Personen, Fahrzeuge und Überflutungen erscheinen georeferenziert als eigene, ungeprüfte Ebene im J.A.R. Lagezentrum. In die Lagekarte übernommen werden sie erst, wenn jemand sie bestätigt: als Vermutung mit Quelle.': 'We analyse drone images and Sentinel-2 satellite data. Detected people, vehicles and flooding appear georeferenced as a separate, unverified layer in the J.A.R. situation centre. They are only added to the situation map once someone confirms them: as a presumption with a source.',
+  'Geteilter Bildschirm der Einsatzleitung: Drohnenbild mit KI-Markierungen für Personen und Fahrzeuge, Bodycam-Bild und Lagekarte mit den erkannten Objekten, darunter eine Zeitleiste.': 'Incident command split screen: drone image with AI markers for people and vehicles, bodycam image and situation map with the detected objects, a timeline below.',
+  'Übung 16.11.2026: Drohne mit KI-Erkennung, Bodycam und Lagekarte': 'Exercise 16 Nov 2026: drone with AI detection, bodycam and situation map',
+  'Vier Schritte': 'Four steps',
+  'Vom Drohnenbild zur Lagekarte.': 'From drone image to situation map.',
+  'Am Beispiel eines überfluteten Gebiets in Neubiberg: aus einem Luftbild werden erkannte Objekte, ein Modell des Wassers und schließlich Einträge in der Lagekarte.': 'Using a flooded area in Neubiberg as an example: an aerial image becomes detected objects, a model of the water and finally entries on the situation map.',
+  'Luftbild einer Drohne: überflutete Straßen und Grundstücke in Neubiberg.': 'Drone aerial image: flooded streets and properties in Neubiberg.',
+  'Drohnenbild': 'Drone image',
+  'Luftbild des überfluteten Gebiets in Neubiberg.': 'Aerial image of the flooded area in Neubiberg.',
+  'Dasselbe Luftbild nach der KI-Auswertung: Wasserflächen cyan eingefärbt, erkannte Autos mit gelben Rahmen markiert.': 'The same aerial image after AI analysis: water surfaces coloured cyan, detected cars marked with yellow boxes.',
+  'KI-Auswertung': 'AI analysis',
+  'YOLO11s findet 46 Autos (trainiert auf VisDrone, mAP 0,42), die Segmentierung die Wasserflächen (trainiert auf FloodNet, IoU 0,70).': 'YOLO11s finds 46 cars (trained on VisDrone, mAP 0.42); segmentation finds the water surfaces (trained on FloodNet, IoU 0.70).',
+  '3D-Modell des Hochwassers mit Gelände und Gebäudeblöcken.': '3D model of the flood with terrain and building blocks.',
+  'Simulation': 'Simulation',
+  'Das erkannte Hochwasser als 3D-Modell aus Gelände- und Gebäudedaten (DGM1, LoD1).': 'The detected flood as a 3D model from terrain and building data (DGM1, LoD1).',
+  'Lagekarte in der Einsatzsoftware mit der Ebene Überflutungsfläche aus der Drohnenauswertung und Markierungen für Fahrzeuge.': 'Situation map in the incident software with the flood-area layer from the drone analysis and vehicle markers.',
+  'Lagekarte': 'Situation map',
+  'Wasser und Fahrzeuge erscheinen mit Audioaufnahmen und Berichten georeferenziert in der Einsatzsoftware.': 'Water and vehicles appear georeferenced in the incident software, together with audio recordings and reports.',
+  '46 Autos erkannt': '46 cars detected',
+  'YOLO11s · VisDrone · mAP 0,42': 'YOLO11s · VisDrone · mAP 0.42',
+  'Wasserflächen segmentiert': 'Water surfaces segmented',
+  'FloodNet · IoU 0,70': 'FloodNet · IoU 0.70',
+  '3D-Modell des Hochwassers': '3D model of the flood',
+  'DGM1 · LoD1': 'DGM1 · LoD1',
+  'Einsatzleitung': 'Incident command',
+  'Das Dashboard der Einsatzleitung.': 'The incident command dashboard.',
+  'Dashboard der Einsatzleitung: links Tabelle der Sichtungskategorien je Einsatzabschnitt, Patientenliste und Lagekarte, rechts KI-Vorschläge zur Prüfung mit Übernehmen und Verwerfen sowie das Sprachprotokoll.': 'Incident command dashboard: on the left a table of triage categories per sector, the patient list and the situation map; on the right AI suggestions for review with Accept and Reject, and the speech log.',
+  'Dashboard während der Übung am 16.11.2026': 'Dashboard during the exercise on 16 Nov 2026',
+  'Mit jeder Sichtung zählt das Lagebild die Patienten je Sichtungskategorie und Einsatzabschnitt.': 'With every triage, the situation picture counts patients per triage category and sector.',
+  'KI-Vorschläge': 'AI suggestions',
+  'Das lokale Sprachmodell schlägt cABCDE-Befunde mit Belegen aus dem Transkript vor. Der Mensch übernimmt oder verwirft.': 'The local language model suggests cABCDE findings with evidence from the transcript. A human accepts or rejects.',
+  'Jede Äußerung mit Uhrzeit und Gerät, als Zuarbeit für das Einsatztagebuch (Export als CSV).': 'Every utterance with time and device, as input for the incident log (CSV export).',
+  'Einordnung': 'Context',
+  'Nach Dienstvorschrift.': 'In line with service regulations.',
+  'Das System folgt den Strukturen, mit denen Einsatzkräfte ohnehin arbeiten, und ersetzt keine davon.': 'The system follows the structures responders already work with and replaces none of them.',
+  'DV 100': 'DV 100',
+  'Führung und Leitung': 'Command and control',
+  'Einsatzabschnitte, Lage und Einsatztagebuch. J.A.R. liefert Zuarbeit; entschieden wird in der Führung.': 'Sectors, situation and incident log. J.A.R. provides input; command makes the decisions.',
+  'DV 800': 'DV 800',
+  'IuK-Technik im Einsatz': 'Information and communication technology in operations',
+  'Lokales WLAN als eigenes Datennetz, Ereignisprotokoll als Zuarbeit für das ETB.': 'Local Wi-Fi as a dedicated data network, event log as input for the incident log.',
+  'DV 810': 'DV 810',
+  'Sprech- und Datenfunk': 'Voice and data radio',
+  'Kein Ersatz für den BOS-Funk, keine Schnittstelle und keine Aufzeichnung von Funkverkehr.': 'No replacement for emergency-service (BOS) radio, no interface and no recording of radio traffic.',
+  'Sichtungskategorien': 'Triage categories',
+  'SK I': 'SK I',
+  'akute vitale Bedrohung': 'immediate threat to life',
+  'SK II': 'SK II',
+  'schwer verletzt': 'seriously injured',
+  'SK III': 'SK III',
+  'leicht verletzt': 'slightly injured',
+  'SK IV': 'SK IV',
+  'ohne Überlebenschance, nur nach ärztlicher Festlegung': 'no chance of survival, only as determined by a physician',
+  'verstorben': 'deceased',
+  'ungesichtet': 'not yet triaged',
+  'Hardware': 'Hardware',
+  'Wie die Daten ankommen.': 'How the data arrives.',
+  'Vom Gerät am Körper über ein eigenes Datennetz zur Basisstation und von dort auf Monitor, Brille und Tablet.': 'From the body-worn device over a dedicated data network to the base station, and from there to monitor, glasses and tablet.',
+  'Prototyp des JAR leaf: kompaktes Gerät, das am Körper getragen wird.': 'Prototype of the JAR leaf: a compact body-worn device.',
+  'Am Körper getragen': 'Body-worn',
+  'JAR leaf': 'JAR leaf',
+  'Main Board': 'Main board',
+  '4× Umgebungskamera': '4× surround camera',
+  'Radar': 'Radar',
+  'Kamera für 3D-Mapping': 'Camera for 3D mapping',
+  'Verschlüsselung': 'Encryption',
+  'LoRaWAN-Modem': 'LoRaWAN modem',
+  'Eigenes Datennetz': 'Dedicated data network',
+  'Mesh': 'Mesh',
+  'WLAN-Mesh: Jeder JAR leaf ist ein Knoten im eigenen Datennetz.': 'Wi-Fi mesh: every JAR leaf is a node in the dedicated data network.',
+  'LoRaWAN als zweiter Funkweg.': 'LoRaWAN as a second radio path.',
+  'Prototyp der Basisstation JAR stem mit LoRa-Modul.': 'Prototype of the JAR stem base station with LoRa module.',
+  'Basis mit LoRa-Modul': 'Base with LoRa module',
+  'JAR stem': 'JAR stem',
+  'Empfang und Prüfung': 'Reception and verification',
+  'Verschlüsseltes Speichern': 'Encrypted storage',
+  'Transkriptions-Pipeline': 'Transcription pipeline',
+  'API und Datendarstellung': 'API and data display',
+  'Wiedergabe': 'Display',
+  'Monitor, Brille, Tablet': 'Monitor, glasses, tablet',
+  'Monitor: Lagebild, Sichtung, Einsatztagebuch': 'Monitor: situation picture, triage, incident log',
+  'AR-Brillen': 'AR glasses',
+  'Tablet / Laptop': 'Tablet / laptop',
+  'Vom Lagebild zurück zum Befund.': 'From the situation picture back to the finding.',
+  'Weiter: Die Spracherkennung im Detail': 'Next: speech recognition in detail',
+  'Zurück zur Startseite': 'Back to the home page',
+  'Wir zeigen das Lagebild am laufenden System, mit dem Material der Übung.': 'We show the situation picture on the running system, with the material from the exercise.',
+  'Forschungsprototyp für Übungen, kein zugelassenes Medizinprodukt. Kein Ersatz für den BOS-Funk.': 'Research prototype for exercises, not an approved medical device. No replacement for emergency-service (BOS) radio.',
+  'JAR Medical: zur Startseite': 'JAR Medical: to the home page',
+  'Brotkrumen': 'Breadcrumb',
+  'Startseite': 'Home',
+  'Weiter': 'Next',
+  'Sprachprotokoll': 'Speech log',
+  'Die Spracherkennung im Detail': 'Speech recognition in detail',
+  'Lagebild': 'Situation picture',
+  'Presse': 'Press',
+  'Süddeutsche Zeitung': 'Süddeutsche Zeitung',
+  /* Fusszeile */
+  'Sprechen statt schreiben. Die Lage folgt.': 'Speak instead of writing. The situation picture follows.',
+  'Kontakt': 'Contact',
+  'kontakt@jar-medical.tech': 'kontakt@jar-medical.tech',
+  'Cramer-Klett-Straße 1085579 Neubiberg': 'Cramer-Klett-Straße 10<br>85579 Neubiberg, Germany',
+  'Seiten': 'Pages',
+  'Die Spracherkennung': 'Speech recognition',
+  'Das Lagebild': 'Situation picture',
+  'Impressum': 'Imprint',
+  'Datenschutz': 'Privacy',
+  '© 2026 JAR medical UG (haftungsbeschränkt)': '© 2026 JAR medical UG (haftungsbeschränkt)',
+  'Instagram': 'Instagram',
+  'LinkedIn': 'LinkedIn',
+  'Gymnasium Neubiberg · UnternehmerTUM · LMU München': 'Gymnasium Neubiberg · UnternehmerTUM · LMU Munich',
+};
+</script>
+<!-- /Englisch --></body>
 </html>

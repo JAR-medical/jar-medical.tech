@@ -22,9 +22,10 @@
 <link rel="icon" href="assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=b4c849a5" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3d13811c">
-<link rel="stylesheet" href="assets/site.css?v=ff1ddd8b">
+<link rel="stylesheet" href="assets/site.css?v=ddd19802">
 <link rel="stylesheet" href="assets/unterseite.css">
 <link rel="stylesheet" href="assets/presse.css?v=5b9a6628">
+<script src="assets/sprache.js?v=d2a0b33a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jar-medical.tech/#organization","name":"J.A.R. Medical","url":"https://jar-medical.tech/"},{"@type":"WebSite","@id":"https://jar-medical.tech/#website","url":"https://jar-medical.tech/","name":"J.A.R. Medical","inLanguage":"de-DE","publisher":{"@id":"https://jar-medical.tech/#organization"}},{"@type":"WebPage","@id":"https://jar-medical.tech/presse.html#webpage","url":"https://jar-medical.tech/presse.html","name":"Presse und Medienraum | J.A.R. Medical","description":"Presseberichte über J.A.R. und den Hauptpreis beim Bundeswettbewerb Künstliche Intelligenz 2026, mit Fotos, Logos und Kontakt für Redaktionen.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/presse.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/presse.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Presse","item":"https://jar-medical.tech/presse.html"}]}]}</script>
 </head>
 <body>
@@ -56,6 +57,13 @@
       <a href="team.html">Team</a>
       <a href="modell-testen.html">Modell testen</a>
       <a href="https://research.jar-medical.tech/">Research</a>
+      <div class="kopf__sprache" role="group" aria-label="Sprache">
+        <span class="kopf__sprachtitel">Sprache</span>
+        <span class="kopf__sprachwahl">
+          <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+          <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+        </span>
+      </div>
     </nav>
 
     <div class="kopf__actions">
@@ -456,7 +464,151 @@
 </footer>
 
 <script>document.documentElement.classList.add('js');</script>
-<script src="assets/kopf.js" defer></script>
+<script src="assets/kopf.js?v=eba7d54d" defer></script>
 <script src="assets/presse.js?v=f39f0186" defer></script>
-</body>
+<!-- Englisch (assets/sprache.js) -->
+<!-- Englische Fassung dieser Seite: deutscher Text -> englischer Text. Wer hier
+     auf der Seite deutschen Text aendert, passt den Schluessel unten mit an. -->
+<script>
+window.JAR_WOERTER_EN = {
+  /* Kopfleiste */
+  'Zum Inhalt springen': 'Skip to content',
+  'Hauptnavigation': 'Main navigation',
+  'Technologie': 'Technology',
+  'Einsatzgebiete': 'Use cases',
+  'Katastrophenschutz': 'Disaster response',
+  'Sichtung und Lagebild im MANV': 'Triage and situation map in mass casualties',
+  'Rettungsdienst': 'Emergency services',
+  'Protokoll am Patienten': 'Patient report at the scene',
+  'Krankenhaus': 'Hospital',
+  'Dokumentation am Bett': 'Documentation at the bedside',
+  'Pflegedienst': 'Home care',
+  'Pflegebericht beim Hausbesuch': 'Care notes during home visits',
+  'Team': 'Team',
+  'Modell testen': 'Try the model',
+  'Research': 'Research',
+  'Sprache': 'Language',
+  'Demo anfragen': 'Request a demo',
+  'Menü': 'Menu',
+  /* Diese Seite */
+  'Presse und Medienraum | J.A.R. Medical': 'Press and media room | J.A.R. Medical',
+  'Presseberichte über J.A.R. und den Hauptpreis beim Bundeswettbewerb Künstliche Intelligenz 2026, mit Fotos, Logos und Kontakt für Redaktionen.': 'Press coverage of J.A.R. and the main prize at the German National AI Competition 2026, with photos, logos and a contact for editors.',
+  'Berichte, Fotos und Material für Redaktionen.': 'Coverage, photos and material for editors.',
+  'Was über J.A.R. berichtet wurde, alles zum Hauptpreis beim Bundeswettbewerb Künstliche Intelligenz 2026 und Material für Redaktionen, an einem Ort.': 'What has been reported about J.A.R., everything on the main prize at the German National AI Competition 2026 and material for editors, in one place.',
+  'Material für Redaktionen': 'Material for editors',
+  'Pressekontakt': 'Press contact',
+  'Fotos': 'Photos',
+  'Berichterstattung': 'Coverage',
+  'Für Redaktionen': 'For editors',
+  'Bundeswettbewerb Künstliche Intelligenz 2026': 'German National AI Competition 2026',
+  'Hauptpreis für J.A.R.': 'Main prize for J.A.R.',
+  'Am 13. November 2026 haben Johannes Nirschl, Jonas Kaindl und Alexander Kluge vom Gymnasium Neubiberg mit J.A.R. den Hauptpreis des Bundeswettbewerbs Künstliche Intelligenz (BWKI) gewonnen. Die Jury hob laut Universität Tübingen die Detailtiefe des Projekts und die Entwicklungsarbeit am konkreten Anwendungsfall hervor.': 'On 13 November 2026, Johannes Nirschl, Jonas Kaindl and Alexander Kluge from Gymnasium Neubiberg won the main prize of the German National AI Competition (BWKI) with J.A.R. According to the University of Tübingen, the jury highlighted the project’s depth of detail and the development work on a concrete use case.',
+  'Finale': 'Final',
+  '13. November 2026, NeckaWa Tübingen': '13 November 2026, NeckaWa Tübingen',
+  'Preis': 'Prize',
+  '1.500 Euro und ein Praktikumsplatz bei FANUC': '€1,500 and an internship at FANUC',
+  'Teilnehmerfeld': 'Field',
+  '10 Finalteams aus 8 Bundesländern': '10 finalist teams from 8 federal states',
+  'Johannes Nirschl · Jonas Kaindl · Alexander Kluge': 'Johannes Nirschl · Jonas Kaindl · Alexander Kluge',
+  'Veranstaltungen, Übungen, Meilensteine.': 'Events, exercises, milestones.',
+  'Ein Klick vergrößert das Foto. Pressebilder vom Finale in voller Auflösung stellt der BWKI bereit: BWKI-Pressebilder ↗': 'Click a photo to enlarge it. Full-resolution press photos of the final are provided by the BWKI: <a href="https://www.bw-ki.de/pressebilder" target="_blank" rel="noopener">BWKI press photos&nbsp;↗</a>',
+  'BWKI-Finale in Tübingen': 'BWKI final in Tübingen',
+  'J.A.R. bei der Preisverleihung (v. l.): Jonas Kaindl, Johannes Nirschl und Alexander Kluge.': 'J.A.R. at the award ceremony (from left): Jonas Kaindl, Johannes Nirschl and Alexander Kluge.',
+  'Foto: Ale Zea / BWKI': 'Photo: Ale Zea / BWKI',
+  'Projektpräsentation (v. l.): Juror Wieland Brendel, Johannes Nirschl und Alexander Kluge.': 'Project presentation (from left): juror Wieland Brendel, Johannes Nirschl and Alexander Kluge.',
+  'Übung am Sportpark des Gymnasiums Neubiberg': 'Exercise at the sports park of Gymnasium Neubiberg',
+  'Übung „Gasaustritt Schule“: die Patientenablage aus der Luft. Alle Verletzten sind Darstellende.': 'Exercise “gas leak at a school”: the casualty collection point from the air. All casualties are role-players.',
+  'Drohnenaufnahme: J.A.R. Medical': 'Drone footage: J.A.R. Medical',
+  'Förderung und Programme': 'Funding and programmes',
+  'Oktober und November 2026': 'October and November 2026',
+  'Der Sponsorpool Bayern fördert J.A.R. Im Bild: unser Prototyp mit AR-Brille im Test.': 'Sponsorpool Bayern supports J.A.R. Pictured: our prototype with AR glasses being tested.',
+  'Bild: bereitgestellt von J.A.R. Medical': 'Image: provided by J.A.R. Medical',
+  'J.A.R. Medical ist Mitglied im Programm NVIDIA Inception.': 'J.A.R. Medical is a member of the NVIDIA Inception programme.',
+  'Grafik: NVIDIA': 'Graphic: NVIDIA',
+  'J.A.R. bei TUM-XR': 'J.A.R. at TUM-XR',
+  'Gruppenfoto mit TUM-XR. Im Wintersemester arbeiten Alexander Kluge und Johannes Nirschl im Spatial-Intelligence-Team mit.': 'Group photo with TUM-XR. During the winter semester, Alexander Kluge and Johannes Nirschl are working with the Spatial Intelligence team.',
+  'Austausch in den USA': 'Exchange in the USA',
+  'Austausch mit AssemblyAI über die nächste Generation von Sprachmodellen.': 'Exchange with AssemblyAI about the next generation of speech models.',
+  'Auf dem Campus der Princeton University.': 'On the Princeton University campus.',
+  'Was über J.A.R. erschienen ist.': 'What has been published about J.A.R.',
+  'Artikel über J.A.R., neueste zuerst. Alle Links führen zur Originalquelle; Überschriften stehen in der Sprache, in der sie erschienen sind.': 'Articles about J.A.R., newest first. All links lead to the original source; headlines are shown in the language they were published in.',
+  'TV-Beitrag': 'TV feature',
+  'Brisant vom 22. November': 'Brisant, 22 November',
+  'Nach dem BWKI-Hauptpreis hat ein Team von ARD Brisant J.A.R. begleitet. Der Beitrag lief im Ersten und ist bis 29.11.2026 in der ARD Mediathek abrufbar.': 'After the BWKI main prize, an ARD Brisant crew followed J.A.R. The feature aired on Das Erste and is available in the ARD Mediathek until 29 November 2026.',
+  'KI-Projekte für Katastrophenschutz und Medizin gewinnen Schülerwettbewerb': 'KI-Projekte für Katastrophenschutz und Medizin gewinnen Schülerwettbewerb',
+  'Bericht über das BWKI-Finale in Tübingen und den Hauptpreis für J.A.R., mit einer Einordnung, was ein Wettbewerbspreis über die Einsatzreife aussagt und was nicht.': 'Report on the BWKI final in Tübingen and the main prize for J.A.R., with an assessment of what a competition prize says about operational readiness and what it does not.',
+  'Pressemitteilung': 'Press release',
+  'Schülerinnen und Schüler beim Bundeswettbewerb Künstliche Intelligenz ausgezeichnet': 'Schülerinnen und Schüler beim Bundeswettbewerb Künstliche Intelligenz ausgezeichnet',
+  'Die offizielle Pressemitteilung des Ausrichters zum Finale: J.A.R. ordnet gesprochene Funksprüche aus Katastropheneinsätzen zu einem Lagebild für die Einsatzleitung.': 'The organiser’s official press release on the final: J.A.R. turns spoken radio messages from disaster operations into a situation picture for incident command.',
+  'Auch verbreitet über den Informationsdienst Wissenschaft (idw): newstag.de': 'Also distributed via Informationsdienst Wissenschaft (idw): <a href="https://www.newstag.de/2026/11/16/schuelerinnen-und-schueler-beim-bundeswettbewerb-kuenstliche-intelligenz-ausgezeichnet/" target="_blank" rel="noopener">newstag.de</a>',
+  'Englisch': 'English',
+  'Students Honored at the National Artificial Intelligence Competition': 'Students Honored at the National Artificial Intelligence Competition',
+  'Englischsprachiger Bericht des Tübingen AI Center über das Finale, mit dem Siegerfoto des J.A.R.-Teams.': 'The Tübingen AI Center’s report on the final, with the winners’ photo of the J.A.R. team.',
+  'Mit J. A. R. an die Spitze des BWKI': 'Mit J. A. R. an die Spitze des BWKI',
+  'Unsere Schule gratuliert Jonas, Alexander und Johannes zum ersten Platz beim BWKI-Finale.': 'Our school congratulates Jonas, Alexander and Johannes on first place at the BWKI final.',
+  'Wettbewerb': 'Competition',
+  'Das war der #BWKI2026!': 'Das war der #BWKI2026!',
+  'Der Wettbewerb gibt die Gewinner:innen des Finaltags bekannt: J.A.R. gewinnt den Hauptpreis.': 'The competition announces the winners of the final day: J.A.R. wins the main prize.',
+  'Abo': 'Paywall',
+  'Neubiberger Gymnasiasten entwickeln KI für besseren Überblick bei Großeinsätzen': 'Neubiberger Gymnasiasten entwickeln KI für besseren Überblick bei Großeinsätzen',
+  'Vor dem Finale: Die SZ stellt die drei Schüler und ihre KI für einen besseren Überblick bei Großeinsätzen vor.': 'Before the final: the SZ profiles the three students and their AI for a better overview at major incidents.',
+  'Logos, Fotos und der direkte Draht zum Team.': 'Logos, photos and a direct line to the team.',
+  'Bitte Fotos so kennzeichnen, wie es die jeweilige Quelle angibt.': 'Please credit photos as stated by each source.',
+  'Elevator Pitch: J.A.R. in 60 Sekunden': 'Elevator pitch: J.A.R. in 60 seconds',
+  'Elevator Pitch herunterladen (MP4)': 'Download the elevator pitch (MP4)',
+  'Elevator Pitch · 60 Sekunden': 'Elevator pitch · 60 seconds',
+  'J.A.R. in einer Minute.': 'J.A.R. in one minute.',
+  'Von der Übung am Gymnasium Neubiberg über das Gerät am Einsatzort bis zum Lagebild für die Einsatzleitung: das Projekt im Überblick, mit Ton.': 'From the exercise at Gymnasium Neubiberg to the device at the scene and the situation picture for incident command: the project at a glance, with sound.',
+  'Video herunterladen (MP4, 1080p, 17 MB)': 'Download video (MP4, 1080p, 17 MB)',
+  'Logos': 'Logos',
+  'Logo für helle Hintergründe (SVG)': 'Logo for light backgrounds (SVG)',
+  'Logo für dunkle Hintergründe (SVG)': 'Logo for dark backgrounds (SVG)',
+  'Bildmarke (SVG)': 'Logo mark (SVG)',
+  'Fotos und Video': 'Photos and video',
+  'Fotos vom Finale (BWKI-Pressebilder) ↗': 'Photos of the final (BWKI press photos) ↗',
+  'Elevator Pitch, 60 Sekunden ↑': 'Elevator pitch, 60 seconds ↑',
+  'Interview- und Bildanfragen gehen direkt an das Team.': 'Interview and photo requests go directly to the team.',
+  'Interview, Bildanfrage oder ein Besuch bei einer Übung?': 'An interview, a photo request or a visit to an exercise?',
+  'Wir antworten selbst, meist am selben Tag.': 'We reply ourselves, usually the same day.',
+  'Anrufen': 'Call',
+  'Schließen': 'Close',
+  'JAR Medical: zur Startseite': 'JAR Medical: to the home page',
+  'Brotkrumen': 'Breadcrumb',
+  'Startseite': 'Home',
+  'Auf einen Blick': 'At a glance',
+  'Auf dieser Seite': 'On this page',
+  'Schreiben': 'Write to us',
+  'Forschungsprototyp für Übungen, kein zugelassenes Medizinprodukt. Vorschläge ersetzen keine ärztliche Entscheidung.': 'Research prototype for exercises, not an approved medical device. Suggestions do not replace a medical decision.',
+  'Bundeswettbewerb Künstliche Intelligenz': 'German National AI Competition (BWKI)',
+  'Gymnasium Neubiberg': 'Gymnasium Neubiberg',
+  'Oktober 2026': 'October 2026',
+  'Presse': 'Press',
+  'Süddeutsche Zeitung': 'Süddeutsche Zeitung',
+  'Auszeichnung': 'Award',
+  'Bundeswettbewerb KI': 'German National AI Competition',
+  'Tübingen AI Center': 'Tübingen AI Center',
+  'Universität Tübingen': 'University of Tübingen',
+  'insideBW': 'insideBW',
+  'ARD Brisant': 'ARD Brisant',
+  'Vorheriges Foto': 'Previous photo',
+  'Nächstes Foto': 'Next photo',
+  'Auswertung nach der Übung: KI-Erkennung von Personen und Fahrzeugen im Drohnenbild.': 'Analysis after the exercise: AI detection of people and vehicles in the drone image.',
+  'Prototyp mit AR-Brille im Test.': 'Prototype with AR glasses being tested.',
+  /* Fusszeile */
+  'Sprechen statt schreiben. Die Lage folgt.': 'Speak instead of writing. The situation picture follows.',
+  'Kontakt': 'Contact',
+  'kontakt@jar-medical.tech': 'kontakt@jar-medical.tech',
+  'Cramer-Klett-Straße 1085579 Neubiberg': 'Cramer-Klett-Straße 10<br>85579 Neubiberg, Germany',
+  'Seiten': 'Pages',
+  'Die Spracherkennung': 'Speech recognition',
+  'Das Lagebild': 'Situation picture',
+  'Impressum': 'Imprint',
+  'Datenschutz': 'Privacy',
+  '© 2026 JAR medical UG (haftungsbeschränkt)': '© 2026 JAR medical UG (haftungsbeschränkt)',
+  'Instagram': 'Instagram',
+  'LinkedIn': 'LinkedIn',
+  'Gymnasium Neubiberg · UnternehmerTUM · LMU München': 'Gymnasium Neubiberg · UnternehmerTUM · LMU Munich',
+};
+</script>
+<!-- /Englisch --></body>
 </html>

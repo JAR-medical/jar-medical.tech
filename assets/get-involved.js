@@ -1,6 +1,8 @@
 /* Get Involved: automatische Betriebssystem-Erkennung fuer direkten
    1-Klick-Download und optionale anonyme Fortschritts-Statistik. */
 (function () {
+  /* Text in der gewaehlten Sprache (assets/sprache.js). */
+  function T(s) { return window.JAR_SPRACHE ? window.JAR_SPRACHE.t(s) : s; }
   var DL_BASE = 'https://github.com/JAR-medical/jar-compute/releases/latest/download/';
   var RELEASES_BASE = 'https://github.com/JAR-medical/jar-compute/releases/latest';
 
@@ -40,7 +42,7 @@
     var heroBtn = document.querySelector('[data-gi-primary-cta]');
     var heroLabel = document.querySelector('[data-gi-primary-label]');
     if (heroBtn && heroLabel && DIRECT[detected]) {
-      heroLabel.textContent = DIRECT[detected].label;
+      heroLabel.textContent = T(DIRECT[detected].label);
       heroBtn.setAttribute('href', DIRECT[detected].href);
     }
   }
@@ -55,9 +57,8 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (!d || typeof d.completedJobsTotal !== 'number') return;
-          statsEl.textContent =
-            'Live: ' + d.activeVolunteers + ' aktive Rechner · ' +
-            d.completedJobsTotal + ' abgeschlossene Trainings-Shards';
+          statsEl.textContent = T('Live: {rechner} aktive Rechner · {shards} abgeschlossene Trainings-Shards')
+            .replace('{rechner}', d.activeVolunteers).replace('{shards}', d.completedJobsTotal);
           statsEl.hidden = false;
         })
         .catch(function () {});

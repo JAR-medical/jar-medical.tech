@@ -31,6 +31,21 @@ a:focus-visible { outline: 2px solid var(--teal); outline-offset: 5px; }
 .navigation a { position: relative; padding: 8px 12px; font-size: 15px; color: var(--soft); border-radius: 999px; }
 .navigation a:hover { background: rgba(142, 199, 184, .16); color: var(--navy); }
 .navigation .current::after { position: absolute; content: ""; width: 4px; height: 4px; bottom: 2px; left: calc(50% - 2px); border-radius: 50%; background: var(--teal); }
+.header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.burger { position: relative; width: 40px; height: 40px; flex-shrink: 0; padding: 0; border: 1px solid rgba(25, 24, 59, .16); border-radius: 999px; background: transparent; cursor: pointer; }
+.burger span { position: absolute; left: 11px; width: 16px; height: 1.5px; border-radius: 2px; background: var(--navy); transition: transform 200ms ease; }
+.burger span:nth-child(1) { top: 16px; }
+.burger span:nth-child(2) { top: 22px; }
+.header.is-open .burger span:nth-child(1), .header.is-sprache .burger span:nth-child(1) { transform: translateY(3px) rotate(45deg); }
+.header.is-open .burger span:nth-child(2), .header.is-sprache .burger span:nth-child(2) { transform: translateY(-3px) rotate(-45deg); }
+/* Language, inside the menu (../assets/sprache.js runs the buttons). */
+.sprache { display: none; }
+.header.is-sprache .sprache { display: block; position: absolute; top: calc(100% + 8px); right: 40px; width: 264px; padding: 18px; border-radius: 18px; background: var(--white); box-shadow: 0 0 0 1px var(--line), 0 26px 56px -24px rgba(25, 24, 59, .3); }
+.sprache-titel { display: block; margin-bottom: 12px; color: var(--faint); font: 11px/1.6 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+.sprache-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sprache-wahl button { min-height: 40px; padding: 0 12px; border: 1px solid rgba(25, 24, 59, .2); border-radius: 999px; background: transparent; color: var(--soft); font: 500 15px var(--sans); cursor: pointer; }
+.sprache-wahl button:hover { color: var(--navy); background: rgba(142, 199, 184, .16); }
+.sprache-wahl button[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: var(--white); }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 24px; border: 1px solid transparent; border-radius: 999px; background: var(--navy); color: var(--white); font-size: 15px; font-weight: 600; letter-spacing: -.01em; transition: transform 160ms ease, background-color 160ms ease; }
 .button:hover { background: #2b2a5c; transform: translateY(-2px); }
 .button span { font-size: 20px; line-height: 1; }
@@ -95,6 +110,10 @@ h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.022em; }
   .wide, .wrap { padding-inline: 20px; }
   .header-inner { gap: 12px; }
   .navigation { display: none; }
+  .header.is-open .navigation { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; gap: 0; padding: 8px 20px 24px; background: var(--white); box-shadow: 0 1px 0 0 var(--line), 0 26px 56px -24px rgba(25, 24, 59, .3); }
+  .header.is-open .navigation a { padding: 14px 4px; font-size: 17px; border-radius: 0; border-bottom: 1px solid var(--line); }
+  .header.is-open .navigation .current::after { left: auto; right: 6px; bottom: calc(50% - 2px); }
+  .header.is-open .sprache { display: block; padding-top: 20px; }
   .hero-grid { grid-template-columns: 1fr; min-height: auto; gap: 48px; padding-block: 48px 64px; }
   .hero-copy { max-width: 580px; }
   h1 { font-size: clamp(36px, 8vw, 54px); }

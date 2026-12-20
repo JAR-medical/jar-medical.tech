@@ -3,24 +3,22 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readText, exists, htmlFiles } from './lib/repo.mjs';
 import { i18nKeys } from './lib/html.mjs';
+import { SEITEN_MIT_WOERTERBUCH } from './lib/sprache.mjs';
 
 export const PUBLIC_PAGES = ['index.html', 'krankenhaus.html', 'pflegedienst.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'modell-testen.html', 'team.html', 'mitmachen-aufnahme.html', 'impressum.html', 'datenschutz.html', 'nutzungsbedingungen.html'];
 
-// Die Seiten im Clinical-Grid-Design sind deutsch-only, wie die Startseite seit
-// dem 05.12.2026. Sie tragen kein data-i18n und keine Uebersetzungsdatei; die
-// uebrigen Seiten behalten ihren Sprachumschalter und werden weiter geprueft.
-export const DEUTSCH_ONLY = ['index.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'krankenhaus.html', 'pflegedienst.html', 'modell-testen.html', 'team.html'];
+// Die Seiten im Clinical-Grid-Design tragen kein data-i18n: assets/sprache.js
+// uebersetzt sie aus dem Woerterbuch am Seitenende (tests/sprache.test.mjs und
+// tests/e2e/sprache.spec.mjs). Die uebrigen Seiten behalten ihren eigenen
+// Uebersetzer und werden hier auf vollstaendige Uebersetzungen geprueft.
 
 test('every public page has parseable scripts and complete English translations', () => {
   for (const page of PUBLIC_PAGES) {
     const html = readText(page);
     const scripts = [...html.matchAll(/<script(?!\s+type="application\/ld\+json")(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
     for (const [, script] of scripts) new vm.Script(script, { filename: page });
-    // index.html wurde auf die neue Startseite umgestellt: sie ist deutsch-only
-    // und traegt keine i18n-Datei mehr. Die uebrigen oeffentlichen Seiten sind
-    // unveraendert und werden weiter auf vollstaendige Uebersetzungen geprueft.
-    if (DEUTSCH_ONLY.includes(page)) {
-      assert.doesNotMatch(html, /data-i18n=/, `${page} should not carry untranslated i18n keys`);
+    if (SEITEN_MIT_WOERTERBUCH.includes(page)) {
+      assert.doesNotMatch(html, /data-i18n=/, `${page} is translated by assets/sprache.js, not data-i18n`);
       continue;
     }
     const dictionaryScript = scripts.find(([, s]) => s.startsWith('/* js/i18n.js */'))[1];

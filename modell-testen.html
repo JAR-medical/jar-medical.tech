@@ -16,9 +16,10 @@
 <link rel="icon" href="assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=b4c849a5" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3d13811c">
-<link rel="stylesheet" href="assets/site.css?v=ff1ddd8b">
+<link rel="stylesheet" href="assets/site.css?v=ddd19802">
 <link rel="stylesheet" href="assets/unterseite.css">
 <link rel="stylesheet" href="assets/modell-testen.css">
+<script src="assets/sprache.js?v=d2a0b33a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jar-medical.tech/#organization","name":"J.A.R. Medical","url":"https://jar-medical.tech/"},{"@type":"WebSite","@id":"https://jar-medical.tech/#website","url":"https://jar-medical.tech/","name":"J.A.R. Medical","inLanguage":"de-DE","publisher":{"@id":"https://jar-medical.tech/#organization"}},{"@type":"WebPage","@id":"https://jar-medical.tech/modell-testen.html#webpage","url":"https://jar-medical.tech/modell-testen.html","name":"Modell kostenlos testen: Spracherkennung | J.A.R.","description":"Die medizinische Spracherkennung von J.A.R. kostenlos im Browser testen. API-Schlüssel gibt es mit einem kostenlosen Konto.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/modell-testen.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/modell-testen.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Modell testen","item":"https://jar-medical.tech/modell-testen.html"}]}]}</script>
 </head>
 <body>
@@ -50,6 +51,13 @@
             <a href="team.html">Team</a>
             <a href="modell-testen.html" class="is-here" aria-current="page">Modell testen</a>
             <a href="https://research.jar-medical.tech/">Research</a>
+      <div class="kopf__sprache" role="group" aria-label="Sprache">
+        <span class="kopf__sprachtitel">Sprache</span>
+        <span class="kopf__sprachwahl">
+          <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+          <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+        </span>
+      </div>
     </nav>
 
     <div class="kopf__actions">
@@ -167,7 +175,7 @@
         <p class="label">Zum Vorlesen</p>
         <div class="u-satz">
           <div class="u-satz__kopf"><span>Beispiel · Vorsichtung</span><b>Daraus werden Felder</b></div>
-          <p class="u-satz__text"><q>Patientin ansprechbar, Atemfrequenz achtundzwanzig, Radialispuls tastbar, Rekap unter zwei Sekunden.</q></p>
+          <p class="u-satz__text"><q lang="de" translate="no">Patientin ansprechbar, Atemfrequenz achtundzwanzig, Radialispuls tastbar, Rekap unter zwei Sekunden.</q></p>
           <dl class="u-felder">
             <div class="u-feld"><dt>Bewusstsein</dt><dd>ansprechbar</dd></div>
             <div class="u-feld"><dt>Atmung</dt><dd>AF 28/min</dd></div>
@@ -441,7 +449,207 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 </script>
-<script src="assets/kopf.js" defer></script>
-<script src="assets/modell-testen.js" defer></script>
-</body>
+<script src="assets/kopf.js?v=eba7d54d" defer></script>
+<script src="assets/modell-testen.js?v=11a86d2c" defer></script>
+<!-- Englisch (assets/sprache.js) -->
+<!-- Englische Fassung dieser Seite: deutscher Text -> englischer Text. Wer hier
+     auf der Seite deutschen Text aendert, passt den Schluessel unten mit an. -->
+<script>
+window.JAR_WOERTER_EN = {
+  /* Kopfleiste */
+  'Zum Inhalt springen': 'Skip to content',
+  'Hauptnavigation': 'Main navigation',
+  'Technologie': 'Technology',
+  'Einsatzgebiete': 'Use cases',
+  'Katastrophenschutz': 'Disaster response',
+  'Sichtung und Lagebild im MANV': 'Triage and situation map in mass casualties',
+  'Rettungsdienst': 'Emergency services',
+  'Protokoll am Patienten': 'Patient report at the scene',
+  'Krankenhaus': 'Hospital',
+  'Dokumentation am Bett': 'Documentation at the bedside',
+  'Pflegedienst': 'Home care',
+  'Pflegebericht beim Hausbesuch': 'Care notes during home visits',
+  'Team': 'Team',
+  'Modell testen': 'Try the model',
+  'Research': 'Research',
+  'Sprache': 'Language',
+  'Demo anfragen': 'Request a demo',
+  'Menü': 'Menu',
+  /* Diese Seite */
+  'Modell kostenlos testen: Spracherkennung | J.A.R.': 'Try the model for free: speech recognition | J.A.R.',
+  'Die medizinische Spracherkennung von J.A.R. kostenlos im Browser testen. API-Schlüssel gibt es mit einem kostenlosen Konto.': 'Try J.A.R.’s medical speech recognition for free in your browser. API keys come with a free account.',
+  'Testen Sie unser Modell. Kostenlos.': 'Try our model. For free.',
+  'Im Film läuft das Modell bei einer Übung der Johanniter mit. Darunter können Sie es selbst ausprobieren, ohne Konto.': 'In the film, the model listens in on a Johanniter exercise. Below it, you can try it yourself, no account needed.',
+  'Selbst sprechen': 'Try it yourself',
+  'API-Zugang': 'API access',
+  'Sicht durch die Helmkamera des Sichters bei einer Übung: Er spricht mit einer liegenden Patientin, prüft Atemweg, Atmung und Puls. Die Einblendung der AR-Brille zeigt jeden Satz als Text und füllt die Patientenkarte.': 'View through the triage officer’s helmet camera during an exercise: he talks to a patient lying on the ground and checks airway, breathing and pulse. The AR glasses overlay shows every sentence as text and fills in the patient card.',
+  'Modell': 'Model',
+  'Transkript': 'Transcript',
+  'Erkannt': 'Recognised',
+  'Wartet auf einen Befund': 'Waiting for a finding',
+  'Sprechen Sie einen Satz.': 'Say a sentence.',
+  'Bis zu 30 Sekunden. Die Anzeige zeigt, wann das Modell Sprache erkennt. Das Transkript folgt, sobald die API angebunden ist.': 'Up to 30 seconds. The display shows when the model detects speech. The transcript will follow once the API is connected.',
+  'Ergebnis': 'Result',
+  'Noch einmal sprechen': 'Speak again',
+  'Zum Vorlesen': 'To read aloud',
+  'Beispiel · Vorsichtung': 'Example · initial triage',
+  'Daraus werden Felder': 'This becomes fields',
+  'Bewusstsein': 'Consciousness',
+  'ansprechbar': 'responsive',
+  'Atmung': 'Breathing',
+  'AF 28/min': 'RR 28/min',
+  'Kreislauf': 'Circulation',
+  'Radialispuls tastbar': 'radial pulse palpable',
+  'Rekap': 'Cap refill',
+  'unter 2 s': 'under 2 s',
+  'Beispieldaten, keine echte Patientin.': 'Sample data, not a real patient. The model is trained on German, so read the sentence in German.',
+  'Normale Lautstärke, etwa eine Armlänge Abstand zum Mikrofon.': 'Normal volume, about an arm’s length from the microphone.',
+  'Die Aufnahme bleibt in Ihrem Browser. Gesendet wird nichts.': 'The recording stays in your browser. Nothing is sent.',
+  'API-Schlüssel mit Konto.': 'API keys with an account.',
+  'Mit einem kostenlosen Konto erstellen Sie bis zu fünf API-Schlüssel. Der Endpunkt ist noch nicht online, die Schlüssel gelten ab dem Start.': 'With a free account you can create up to five API keys. The endpoint is not online yet; the keys will work from launch.',
+  'Konto erstellen': 'Create account',
+  'Anmelden': 'Sign in',
+  'Das Konto gilt auch im J.A.R. Kundenportal.': 'The account also works in the <a href="corporate/">J.A.R. customer portal</a>.',
+  'Angemeldet als': 'Signed in as',
+  'Konto verwalten': 'Manage account',
+  'Abmelden': 'Sign out',
+  'API-Schlüssel': 'API keys',
+  'Kopieren Sie den Schlüssel jetzt. Er wird nur einmal angezeigt.': 'Copy the key now. It is only shown once.',
+  'Kopieren': 'Copy',
+  'Ausblenden': 'Hide',
+  'Name des neuen Schlüssels': 'Name of the new key',
+  'Name, z. B. Testumgebung': 'Name, e.g. test environment',
+  'Schlüssel erstellen': 'Create key',
+  'Endpunkt': 'Endpoint',
+  'Folgt': 'Coming',
+  'Noch nicht online. Die Adresse erscheint hier zum Start.': 'Not online yet. The address will appear here at launch.',
+  'Vorschau, Änderungen bis zum Start möglich.': 'Preview, subject to change until launch.',
+  'Nutzung': 'Usage',
+  'Tarif': 'Plan',
+  'Kostenlos in der Testphase': 'Free during the trial phase',
+  'Mehr Volumen': 'More volume',
+  'Fragen': 'Questions',
+  'Häufige Fragen.': 'Frequently asked questions.',
+  'Was passiert mit meiner Aufnahme?': 'What happens to my recording?',
+  'Sie bleibt in Ihrem Browser. Sobald die Transkription angebunden ist, geht sie zum Umwandeln an unseren Server. Das steht dann vorher hier und in der Datenschutzerklärung.': 'It stays in your browser. Once transcription is connected, it will go to our server to be converted. That will be stated here and in the <a href="datenschutz.html">privacy policy</a> beforehand.',
+  'Kann ich mein Konto löschen?': 'Can I delete my account?',
+  'Ja, unter Konto verwalten. Die API-Schlüssel werden mitgelöscht.': 'Yes, under <a href="corporate/dashboard.html">Manage account</a>. Your API keys are deleted along with it.',
+  'Ist das ein Medizinprodukt?': 'Is this a medical device?',
+  'Nein. J.A.R. ist ein Prototyp für Übungen und kein zertifiziertes Medizinprodukt. Bitte sprechen Sie keine echten Patientendaten ein.': 'No. J.A.R. is a prototype for exercises and not a certified medical device. Please do not record any real patient data.',
+  'Was hinter dem Modell steckt.': 'What is behind the model.',
+  'Wie das Modell zuhört und was es erkennt.': 'How the model listens and what it recognises.',
+  'Wohin die erkannten Befunde fließen.': 'Where the recognised findings go.',
+  'Wer': 'Who',
+  'Das Team': 'The team',
+  'Wer J.A.R. entwickelt.': 'Who is building J.A.R.',
+  'J.A.R. Konto': 'J.A.R. account',
+  'Schließen': 'Close',
+  'Kontoart': 'Account type',
+  'Registrieren': 'Register',
+  'Name': 'Name',
+  'Organisation': 'Organisation',
+  'E-Mail': 'Email',
+  'Passwort': 'Password',
+  '(mindestens 8 Zeichen)': '(at least 8 characters)',
+  'Ich habe die Datenschutzerklärung gelesen und akzeptiere die Nutzungsbedingungen.': 'I have read the <a href="datenschutz.html#ds-portal" target="_blank" rel="noopener">privacy policy</a> and accept the <a href="nutzungsbedingungen.html" target="_blank" rel="noopener">terms of use</a>.',
+  'Passwort vergessen?': 'Forgot your password?',
+  'Zur Anmeldung': 'Back to sign-in',
+  'Zur API-Konsole': 'Go to the API console',
+
+  /* Aus assets/modell-testen.js: Film */
+  'Film zu Ende': 'Film ended',
+  'Sprache erkannt': 'Speech detected',
+  'Pausiert': 'Paused',
+  'Hört zu': 'Listening',
+  'Film abspielen': 'Play film',
+  'Noch einmal abspielen': 'Play again',
+  'Atemweg: frei': 'Airway: clear',
+  'Atmung: Atemnot': 'Breathing: shortness of breath',
+  'Kreislauf: Puls regelmäßig, gut tastbar': 'Circulation: pulse regular, easily palpable',
+  /* Aus assets/modell-testen.js: Aufnahme */
+  'Aufnahme beenden': 'Stop recording',
+  'Zum Sprechen tippen': 'Tap to speak',
+  'Mikrofon wird freigegeben …': 'Allowing microphone access …',
+  'Aufnahme läuft · zum Beenden tippen': 'Recording · tap to stop',
+  'Aufnahme beendet · zum Neustart tippen': 'Recording finished · tap to start again',
+  'Stille': 'Silence',
+  'Bereit': 'Ready',
+  'Ihre Aufnahme ist fertig. Die Anbindung an unser Modell folgt in Kürze, dann erscheint hier das Transkript. Bis dahin bleibt die Aufnahme in Ihrem Browser und wird nicht gesendet.': 'Your recording is ready. The connection to our model is coming soon; then the transcript will appear here. Until then, the recording stays in your browser and is not sent.',
+  'Wird transkribiert …': 'Transcribing …',
+  'In der Aufnahme wurde keine Sprache erkannt.': 'No speech was detected in the recording.',
+  'Die Transkription ist gerade nicht erreichbar. Bitte versuchen Sie es später noch einmal.': 'Transcription is not available right now. Please try again later.',
+  'Ihr Browser erlaubt hier keine Mikrofonaufnahme. Öffnen Sie die Seite über https in einem aktuellen Browser.': 'Your browser does not allow microphone recording here. Open the page over https in an up-to-date browser.',
+  'Der Zugriff auf das Mikrofon wurde blockiert. Erlauben Sie ihn in der Adressleiste und tippen Sie erneut.': 'Access to the microphone was blocked. Allow it in the address bar and tap again.',
+  'Es wurde kein Mikrofon gefunden.': 'No microphone was found.',
+  'Das Mikrofon konnte nicht gestartet werden.': 'The microphone could not be started.',
+  'Die kostenlose Aufnahme ist auf {s} Sekunden begrenzt.': 'The free recording is limited to {s} seconds.',
+  '{n} Sprachabschnitt erkannt · {s} s Sprache in {t} s Aufnahme': '{n} speech segment detected · {s} s of speech in {t} s of recording',
+  '{n} Sprachabschnitte erkannt · {s} s Sprache in {t} s Aufnahme': '{n} speech segments detected · {s} s of speech in {t} s of recording',
+  'Keine Sprache erkannt. Sprechen Sie etwas näher am Mikrofon.': 'No speech detected. Speak a little closer to the microphone.',
+  /* Aus assets/modell-testen.js: Konto und Schlüssel */
+  'E-Mail oder Passwort stimmt nicht.': 'Email or password is incorrect.',
+  'Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse über den Link in der Bestätigungsmail.': 'Please confirm your email address first using the link in the confirmation email.',
+  'Das Passwort braucht mindestens 8 Zeichen.': 'The password needs at least 8 characters.',
+  'Zu dieser Adresse gibt es schon ein Konto. Bitte melden Sie sich an.': 'There is already an account for this address. Please sign in.',
+  'Zu viele Versuche. Bitte warten Sie einen Moment.': 'Too many attempts. Please wait a moment.',
+  'Keine Verbindung zum Server. Bitte prüfen Sie Ihre Internetverbindung.': 'No connection to the server. Please check your internet connection.',
+  'Bitte prüfen Sie Ihre Eingaben.': 'Please check your entries.',
+  'Höchstens fünf aktive Schlüssel. Widerrufen Sie einen, um einen neuen zu erstellen.': 'At most five active keys. Revoke one to create a new one.',
+  'Die Schlüsselverwaltung wird gerade eingerichtet. Bitte versuchen Sie es später erneut.': 'Key management is being set up. Please try again later.',
+  'Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an.': 'Your session has expired. Please sign in again.',
+  'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.': 'Something went wrong. Please try again.',
+  'Die API ist online. Senden Sie Ihren Schlüssel im Header Authorization mit.': 'The API is online. Send your key in the Authorization header.',
+  'Noch kein Schlüssel. Erstellen Sie unten Ihren ersten.': 'No keys yet. Create your first one below.',
+  '{n} von {max} aktiv': '{n} of {max} active',
+  'erstellt {datum}': 'created {datum}',
+  'Ohne Namen': 'Unnamed',
+  'widerrufen {datum}': 'revoked {datum}',
+  'zuletzt genutzt {datum}': 'last used {datum}',
+  'noch nie genutzt': 'never used',
+  'Widerrufen': 'Revoke',
+  'Schlüssel „{name}“ widerrufen': 'Revoke key “{name}”',
+  'Schlüssel „{name}“ widerrufen? Anwendungen, die ihn nutzen, verlieren sofort den Zugriff.': 'Revoke key “{name}”? Applications using it will lose access immediately.',
+  'Schlüssel „{name}“ widerrufen.': 'Key “{name}” revoked.',
+  'Der Name darf höchstens 60 Zeichen haben.': 'The name can be at most 60 characters.',
+  'Markiert, bitte kopieren': 'Selected, please copy',
+  'Kopiert': 'Copied',
+  'Bitte warten …': 'Please wait …',
+  'E-Mail bestätigen': 'Confirm your email',
+  'Wir haben einen Bestätigungslink an {email} geschickt. Danach melden Sie sich hier an.': 'We have sent a confirmation link to {email}. After that, sign in here.',
+  'Angemeldet': 'Signed in',
+  'Sie sind angemeldet als {email}.': 'You are signed in as {email}.',
+  'Demo-Modus (lokale Vorschau): Das Konto wird nur in diesem Browser gespeichert.': 'Demo mode (local preview): the account is only stored in this browser.',
+  'Bitte ausfüllen.': 'Please fill in.',
+  'Höchstens 120 Zeichen.': 'At most 120 characters.',
+  'Bitte eine gültige E-Mail-Adresse eingeben.': 'Please enter a valid email address.',
+  'Mindestens 8 Zeichen.': 'At least 8 characters.',
+  'Höchstens 72 Zeichen.': 'At most 72 characters.',
+  'Bitte stimmen Sie zu, um ein Konto anzulegen.': 'Please agree in order to create an account.',
+  'JAR Medical: zur Startseite': 'JAR Medical: to the home page',
+  'Brotkrumen': 'Breadcrumb',
+  'Startseite': 'Home',
+  'Weiter': 'Next',
+  'Technik': 'Technology',
+  'Übung mit den Johannitern, 16.11.2026 · Helmkamera des Sichters · Einblendung der AR-Brille nachgestellt': 'Exercise with the Johanniter, 16 Nov 2026 · triage officer’s helmet camera · AR overlay recreated',
+  'Spracherkennung': 'Speech recognition',
+  'Presse': 'Press',
+  'Süddeutsche Zeitung': 'Süddeutsche Zeitung',
+  /* Fusszeile */
+  'Sprechen statt schreiben. Die Lage folgt.': 'Speak instead of writing. The situation picture follows.',
+  'Kontakt': 'Contact',
+  'kontakt@jar-medical.tech': 'kontakt@jar-medical.tech',
+  'Cramer-Klett-Straße 1085579 Neubiberg': 'Cramer-Klett-Straße 10<br>85579 Neubiberg, Germany',
+  'Seiten': 'Pages',
+  'Die Spracherkennung': 'Speech recognition',
+  'Das Lagebild': 'Situation picture',
+  'Impressum': 'Imprint',
+  'Datenschutz': 'Privacy',
+  'Nutzungsbedingungen': 'Terms of use',
+  '© 2026 JAR medical UG (haftungsbeschränkt)': '© 2026 JAR medical UG (haftungsbeschränkt)',
+  'Instagram': 'Instagram',
+  'LinkedIn': 'LinkedIn',
+  'Gymnasium Neubiberg · UnternehmerTUM · LMU München': 'Gymnasium Neubiberg · UnternehmerTUM · LMU Munich',
+};
+</script>
+<!-- /Englisch --></body>
 </html>

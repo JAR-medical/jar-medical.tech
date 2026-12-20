@@ -49,10 +49,21 @@ p { text-wrap: pretty; }
 .nav-links a { color: var(--muted); font-size: .78rem; }
 .nav-links a:hover { color: var(--mint); }
 .nav-actions { display: flex; align-items: center; gap: 18px; }
-.languages { display: flex; align-items: center; gap: 6px; color: #696b83; font: .65rem var(--mono); }
-.languages button { border: 0; background: transparent; font: inherit; padding: 8px 2px; color: var(--muted); }
-.languages button[aria-pressed="true"] { color: var(--mint); }
+/* Language, inside the menu. Wide screens keep the links in the bar, so the
+   menu button only opens a small card with the two languages; below 800px it
+   is the last block of the folded-out menu. ../assets/sprache.js runs it. */
+.nav-sprache { display: none; }
+.nav.is-sprache .nav-sprache { display: block; position: absolute; top: calc(100% + 10px); right: max(20px, calc((100% - 1240px) / 2)); width: 250px; padding: 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .8); }
+.nav-sprachtitel { display: block; margin-bottom: 12px; font: .65rem/1.6 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+.nav-sprachwahl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nav-sprachwahl button { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--muted); font: inherit; font-size: .85rem; cursor: pointer; transition: color .18s, border-color .18s, background .18s; }
+.nav-sprachwahl button:hover { color: var(--ink); border-color: var(--mint); }
+.nav-sprachwahl button[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: #101c26; }
 .menu-toggle { display: none; border: 0; background: transparent; padding: 8px; min-width: 36px; min-height: 40px; }
+.menu-toggle:not([hidden]) { display: block; }
+.menu-toggle span { transition: transform .2s; }
+.nav.is-open .menu-toggle span:nth-child(1), .nav.is-sprache .menu-toggle span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+.nav.is-open .menu-toggle span:nth-child(2), .nav.is-sprache .menu-toggle span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
 .menu-toggle span { display: block; height: 1px; width: 22px; background: var(--ink); margin: 6px 0; }
 .hero { position: relative; isolation: isolate; min-height: 620px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .hero-photo, .hero-shade { position: absolute; width: 100%; height: 100%; inset: 0; z-index: -1; }
@@ -187,7 +198,7 @@ figcaption { font-size: .69rem; color: var(--muted); padding-top: 12px; line-hei
   .nav.is-open:has(.menu-toggle:not([hidden])) .nav-links { display: flex; flex-direction: column; align-items: flex-start; gap: 19px; }
   .nav:not(:has(.menu-toggle:not([hidden]))) .nav-inner { flex-wrap: wrap; padding-block: 12px; }
   .nav:not(:has(.menu-toggle:not([hidden]))) .nav-links { order: 3; width: 100%; }
-  .menu-toggle:not([hidden]) { display: block; }
+  .nav:has(.menu-toggle:not([hidden])) .nav-sprache { display: block; position: static; width: 100%; margin-top: 4px; padding: 18px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; background: none; }
   .hero { min-height: 610px; }
   .hero-photo { object-position: 62% center; }
   .hero-shade { background: linear-gradient(90deg, rgba(9, 12, 23, .89), rgba(9, 12, 23, .38)), linear-gradient(0deg, rgba(16, 16, 30, .78), transparent 55%); }
@@ -236,7 +247,6 @@ figcaption { font-size: .69rem; color: var(--muted); padding-top: 12px; line-hei
   .brand { gap: 8px; font-size: .85rem; }
   .brand img { width: 29px; height: 29px; }
   .nav-actions { gap: 11px; }
-  .languages { gap: 3px; font-size: .6rem; }
   .button-small { padding: 7px 12px; gap: 9px; font-size: .72rem; min-height: 38px; }
   .menu-toggle { min-width: 28px; padding-inline: 2px; }
   .hero { min-height: 620px; }

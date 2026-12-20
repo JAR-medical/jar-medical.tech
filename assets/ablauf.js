@@ -25,6 +25,8 @@
    ========================================================================== */
 (function () {
   'use strict';
+  /* Text in der gewaehlten Sprache (assets/sprache.js). */
+  function T(s) { return window.JAR_SPRACHE ? window.JAR_SPRACHE.t(s) : s; }
   var sec = document.getElementById('neu-ablauf');
   if (!sec || !sec.classList.contains('ablauf')) return;
 
@@ -140,7 +142,7 @@
   /* Zustand des Knopfs folgt der tatsaechlichen Wiedergabe. */
   function setzeSpielt(n, ja) {
     S[n].rahmen.classList.toggle('is-spielt', ja);
-    S[n].pause.setAttribute('aria-label', ja ? 'Aufnahmen anhalten' : 'Aufnahmen abspielen');
+    S[n].pause.setAttribute('aria-label', T(ja ? 'Aufnahmen anhalten' : 'Aufnahmen abspielen'));
   }
 
   /* ---- Takt: Markierungen folgen der Spielzeit ---------------------------- */

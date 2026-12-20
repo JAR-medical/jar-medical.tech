@@ -52,6 +52,20 @@ export const test = base.extend({
     await use(served);
   }, { auto: true }],
 
+  // assets/sprache.js asks Cloudflare for the visitor's country on
+  // /cdn-cgi/trace. The local server has no such endpoint, so the suite
+  // answers it: as a visitor from Germany unless a spec says
+  // test.use({ country: 'US' }).
+  country: ['DE', { option: true }],
+  countryStub: [async ({ context, country }, use) => {
+    await context.route('**/cdn-cgi/trace', (route) => route.fulfill({
+      status: 200,
+      contentType: 'text/plain',
+      body: `fl=1\nh=jar-medical.tech\nloc=${country}\n`,
+    }));
+    await use(country);
+  }, { auto: true }],
+
   /**
    * Console errors and failed network requests seen on this page.
    * Attached before the first navigation so nothing during load is missed.

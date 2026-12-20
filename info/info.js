@@ -1,5 +1,6 @@
-/* The German HTML is complete without JavaScript. Enhancements only switch
-   language, open the compact menu, and select explicitly illustrative examples. */
+/* The German HTML is complete without JavaScript. Enhancements only fill in the
+   language chosen by ../assets/sprache.js, open the menu, and select explicitly
+   illustrative examples. */
 (function () {
   'use strict';
 
@@ -68,6 +69,7 @@
     sector_disaster_label: 'Disaster response', sector_disaster_title: 'The bigger picture.',
     sector_disaster_body: 'Explore voice records, AR and a shared incident overview together.',
     nav_faq: 'FAQ',
+    nav_language: 'Language',
     news_eyebrow: 'News',
     news_title: 'BWKI finals, press<br><span>and our channels.</span>',
     news_bwki_h: 'In the BWKI 2026 finals',
@@ -131,8 +133,6 @@
   const originalDescription = description.content;
   let language = 'de';
   let selectedExample = 'rescue';
-  const languageStore = 'jar.info.language';
-  let languageChosen = false;
 
   function renderExample() {
     const ids = ['example-sentence', 'example-id', 'example-detail-label', 'example-detail', 'example-time-label', 'example-time'];
@@ -153,74 +153,54 @@
     altNodes.forEach(node => {
       node.alt = language === 'en' ? englishAlt[node.dataset.alt] : germanAlt.get(node);
     });
-    document.querySelectorAll('[data-language]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.language === language));
-    });
     document.title = language === 'en' ? 'About J.A.R. Medical: team, prototype and technology' : originalTitle;
     description.content = language === 'en' ? 'From spoken words to medical documentation: meet J.A.R. Medical, our AR prototype and the people behind the project. Explore the interactive live demo.' : originalDescription;
     renderExample();
   }
 
-  document.querySelectorAll('[data-language]').forEach(button => {
-    button.addEventListener('click', () => {
-      languageChosen = true;
-      applyLanguage(button.dataset.language);
-      try {
-        // Only an explicit choice persists; old automatic defaults must not
-        // override the country on a later visit. Share it with the main site.
-        localStorage.setItem(languageStore, language);
-        localStorage.setItem('jar.lang', language);
-      } catch (_) { /* Storage is optional. */ }
-    });
-  });
   document.querySelectorAll('[data-example]').forEach(button => {
     button.addEventListener('click', () => {
       selectedExample = button.dataset.example;
       renderExample();
     });
   });
-  document.querySelector('.languages').hidden = false;
   document.querySelector('.example-tabs').hidden = false;
-  let savedLanguage;
-  try { savedLanguage = localStorage.getItem(languageStore); } catch (_) { /* Storage is optional. */ }
-  const browserLanguage = (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
-  if (savedLanguage === 'de' || savedLanguage === 'en') {
-    applyLanguage(savedLanguage);
-  } else {
-    applyLanguage(browserLanguage);
-    // Cloudflare supplies the country on this same-origin endpoint. No GPS,
-    // external geolocation service or location data is stored. If unavailable
-    // (including a local preview), the browser-language fallback stays in place.
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 2000);
-    fetch('/cdn-cgi/trace', { signal: controller.signal, credentials: 'omit', cache: 'no-store' })
-      .then(response => response.ok ? response.text() : '')
-      .then(trace => {
-        if (!languageChosen && /^loc=DE\s*$/m.test(trace)) applyLanguage('de');
-      })
-      .catch(() => { /* Country lookup is optional. */ })
-      .finally(() => clearTimeout(timeout));
-  }
+  // ../assets/sprache.js decides the language for the whole site (a choice in
+  // the menu, otherwise the visitor's country, otherwise the browser) and runs
+  // the two buttons in the menu. This page only fills in its own text.
+  if (window.JAR_SPRACHE) window.JAR_SPRACHE.bereit(applyLanguage);
+  else applyLanguage((navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en');
 
   const nav = document.querySelector('.nav');
   const toggle = document.querySelector('.menu-toggle');
   toggle.hidden = false;
+  // Below 800px the button folds out the whole menu; on wider screens the
+  // links stay in the bar and it only opens the language card.
+  const wide = window.matchMedia('(min-width: 801px)');
   function closeMenu() {
-    nav.classList.remove('is-open');
+    nav.classList.remove('is-open', 'is-sprache');
     toggle.setAttribute('aria-expanded', 'false');
   }
   toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('is-open');
+    const cls = wide.matches ? 'is-sprache' : 'is-open';
+    const open = nav.classList.toggle(cls);
     toggle.setAttribute('aria-expanded', String(open));
+    if (open && cls === 'is-sprache') {
+      const current = nav.querySelector('.nav-sprachwahl [aria-pressed="true"]');
+      if (current) current.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (nav.classList.contains('is-sprache') && !event.target.closest('.nav-sprache, .menu-toggle')) closeMenu();
   });
   document.querySelector('.nav-links').addEventListener('click', event => {
     if (event.target.closest('a')) closeMenu();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+    if (event.key === 'Escape' && (nav.classList.contains('is-open') || nav.classList.contains('is-sprache'))) {
       closeMenu();
       toggle.focus();
     }
   });
-  window.matchMedia('(min-width: 801px)').addEventListener('change', closeMenu);
+  wide.addEventListener('change', closeMenu);
 })();

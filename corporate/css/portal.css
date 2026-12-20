@@ -222,46 +222,46 @@ strong { font-weight: 600; color: var(--ink); }
   --btn-line: #b3261e;
 }
 
-.langswitch { position: relative; }
-.langswitch__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: 8px 12px;
-  border-radius: 0;
-  font-size: var(--t-micro);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--ink-soft);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  transition: color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
-}
-.langswitch__btn:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-mint); }
-.langswitch__menu {
+/* Language, inside the burger menu: on wide bars the burger opens this card
+   under itself; below the collapse width it is the last block of the menu.
+   The buttons are run by ../assets/sprache.js. */
+.nav__inner { position: relative; }
+.nav__sprache { display: none; }
+.nav.is-sprache .nav__sprache {
+  display: block;
   position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  min-width: 148px;
-  padding: var(--sp-2);
-  border-radius: 0;
-  background: var(--paper);
+  top: calc(100% + 14px);
+  right: var(--pad-x);
+  width: 264px;
+  padding: var(--sp-4);
+  background: var(--bg-abyss);
   box-shadow: inset 0 0 0 1px var(--line-strong);
   z-index: 10;
 }
-.langswitch__menu button {
+.nav__sprachtitel {
   display: block;
-  width: 100%;
-  padding: var(--sp-2) var(--sp-3);
+  margin-bottom: var(--sp-3);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.nav__sprachwahl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.nav__sprachwahl button {
+  min-height: 40px;
+  padding: 0 12px;
   border-radius: 0;
-  text-align: left;
   font-size: var(--t-small);
   color: var(--ink-soft);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
 }
-.langswitch__menu button:hover { background: var(--surface-tint); color: var(--ink); }
-.langswitch__menu button[aria-current="true"] { color: var(--accent); }
+.nav__sprachwahl button:hover { color: var(--ink); background: var(--bg-base); }
+.nav__sprachwahl button[aria-pressed="true"] { background: var(--ink); color: var(--bg-abyss); box-shadow: none; }
 
 .nav__burger {
-  display: none;
+  display: block;
   width: 40px;
   height: 40px;
   border-radius: 0;
@@ -283,6 +283,8 @@ strong { font-weight: 600; color: var(--ink); }
 .nav__burger span:nth-child(2) { top: 22px; }
 .nav.is-open .nav__burger span:nth-child(1) { transform: translateY(3px) rotate(45deg); }
 .nav.is-open .nav__burger span:nth-child(2) { transform: translateY(-3px) rotate(-45deg); }
+.nav.is-sprache .nav__burger span:nth-child(1) { transform: translateY(3px) rotate(45deg); }
+.nav.is-sprache .nav__burger span:nth-child(2) { transform: translateY(-3px) rotate(-45deg); }
 
 /* Demo banner: a hairline strip under the bar, amber like a pending state. */
 .demo-banner {
@@ -1092,7 +1094,17 @@ main > .section:first-child::before, .hero-track + .section::before { display: n
   .nav.is-open .nav__links { display: flex; }
   .nav__links a { padding: var(--sp-4) var(--sp-2); font-size: 1.0625rem; border-radius: 0; border-bottom: 1px solid var(--line); }
   .nav__links a[aria-current="page"]::after { left: auto; right: 6px; bottom: 50%; margin-bottom: -2px; }
-  .nav__burger { display: block; }
+  .nav__actions { margin-left: auto; }
+  .nav__sprache,
+  .nav.is-sprache .nav__sprache {
+    display: block;
+    position: static;
+    width: auto;
+    margin-top: var(--sp-5);
+    padding: 0 var(--sp-2);
+    background: none;
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 900px) {

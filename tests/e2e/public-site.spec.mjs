@@ -25,17 +25,16 @@ test('preview redirects retain query parameters and anchors', async ({ page, bas
   await expect(page.locator('main h1').first()).toBeVisible();
 });
 
-// Die Startseite (seit 05.12.2026) und die Einsatzgebiets-Unterseiten (seit 08.12.2026, Clinical Grid) sind
-// deutsch-only und haben den neuen Kopfbereich ohne Sprachumschalter. Sprachumschalter und altes Burger-Menue
-// traegt noch das Impressum; dort wird die Mechanik geprueft, das neue Kopf-Menue auf einer Unterseite.
+// Das alte Burger-Menue traegt noch das Impressum; dort wird die Mechanik geprueft, das neue Kopf-Menue auf
+// einer Unterseite. Die Sprache steht seit 18.12.2026 auf allen Seiten im Burger-Menue (tests/e2e/sprache.spec.mjs).
 test('mobile navigation and the public language switch work', async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseURL}/impressum.html`);
   await expect(page.locator('main h1').first()).toBeVisible();
-  await page.locator('.langswitch__btn').click();
-  await page.locator('[data-lang="en"]').click();
+  await page.locator('.nav__burger').click();
+  await page.locator('#navLinks [data-sprache="en"]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('[data-langlabel]')).toHaveText('EN');
+  await expect(page.locator('#navLinks [data-sprache="en"]')).toHaveAttribute('aria-pressed', 'true');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   const burger = page.locator('.nav__burger');

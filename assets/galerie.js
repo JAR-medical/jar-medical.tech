@@ -13,6 +13,8 @@
    ========================================================================== */
 (function () {
   'use strict';
+  /* Text in der gewaehlten Sprache (assets/sprache.js). */
+  function T(s) { return window.JAR_SPRACHE ? window.JAR_SPRACHE.t(s) : s; }
   var root = document.querySelector('.galerie');
   if (!root) return;
   var fenster = root.querySelector('.galerie__fenster');
@@ -128,7 +130,7 @@
   if (pauseBtn) pauseBtn.addEventListener('click', function () {
     pausiert = !pausiert;
     pauseBtn.setAttribute('aria-pressed', String(pausiert));
-    pauseBtn.setAttribute('aria-label', pausiert ? 'Karussell fortsetzen' : 'Karussell anhalten');
+    pauseBtn.setAttribute('aria-label', T(pausiert ? 'Karussell fortsetzen' : 'Karussell anhalten'));
     root.classList.toggle('is-pausiert', pausiert);
     planeRuhig();
     starte();

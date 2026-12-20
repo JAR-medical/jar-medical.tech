@@ -20,6 +20,7 @@ const STRINGS = {
     nav_disaster: "Katastrophenschutz",
     brand_aria: "J.A.R. Medical: Startseite",
     lang_label: "Sprache wählen",
+    lang_title: "Sprache",
     menu_label: "Menü",
     foot_claim: "Sprechen statt schreiben. Die Lage folgt.",
     foot_h_portal: "Portal",
@@ -303,6 +304,7 @@ const STRINGS = {
     nav_disaster: "Disaster response",
     brand_aria: "J.A.R. Medical: home",
     lang_label: "Choose language",
+    lang_title: "Language",
     menu_label: "Menu",
     foot_claim: "Speak instead of write. The picture follows.",
     foot_h_portal: "Portal",
@@ -575,8 +577,16 @@ function normalize(value) {
   return value === "de" ? "de" : "en";
 }
 
-// Like the main site: a stored choice wins, otherwise a non-German browser gets English.
+// The site-wide ../assets/sprache.js decides (menu choice, then the visitor's
+// country, then the browser). Without it: a stored choice wins, otherwise a
+// non-German browser gets English.
+function siteLanguage() {
+  return globalThis.window?.JAR_SPRACHE ?? null;
+}
+
 function initialLang() {
+  const site = siteLanguage();
+  if (site?.lang) return normalize(site.lang);
   const stored = readStored();
   if (stored) return normalize(stored);
   const nav = String(globalThis.navigator?.language || "de").toLowerCase();
@@ -597,6 +607,11 @@ export function getLang() {
 export function setLang(lang) {
   const next = normalize(lang);
   try { globalThis.localStorage?.setItem(STORAGE_KEY, next); } catch { /* not persisted */ }
+  use(next);
+}
+
+// Switches without remembering it as a choice (the country guess is not one).
+function use(next) {
   if (next === current) return;
   current = next;
   if (typeof document !== "undefined") {
@@ -647,3 +662,6 @@ export function applyI18n(root = document) {
     root.querySelectorAll(`[${data}]`).forEach((node) => node.setAttribute(attr, t(node.getAttribute(data))));
   }
 }
+
+// sprache.js may still be asking for the country when this module runs.
+siteLanguage()?.bereit((lang) => use(normalize(lang)));

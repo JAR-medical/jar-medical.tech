@@ -16,8 +16,9 @@
 <link rel="icon" href="assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=b4c849a5" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3d13811c">
-<link rel="stylesheet" href="assets/site.css?v=ff1ddd8b">
+<link rel="stylesheet" href="assets/site.css?v=ddd19802">
 <link rel="stylesheet" href="assets/unterseite.css">
+<script src="assets/sprache.js?v=d2a0b33a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jar-medical.tech/#organization","name":"J.A.R. Medical","url":"https://jar-medical.tech/"},{"@type":"WebSite","@id":"https://jar-medical.tech/#website","url":"https://jar-medical.tech/","name":"J.A.R. Medical","inLanguage":"de-DE","publisher":{"@id":"https://jar-medical.tech/#organization"}},{"@type":"WebPage","@id":"https://jar-medical.tech/rettungsdienst.html#webpage","url":"https://jar-medical.tech/rettungsdienst.html","name":"Rettungsdienst: Protokoll am Patienten | J.A.R.","description":"Vom Eintreffen bis zur Übergabe: Das Protokoll entsteht, während gesprochen wird, mit Maßnahmen, Medikamenten und Uhrzeiten als Entwurf.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/rettungsdienst.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/rettungsdienst.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Rettungsdienst","item":"https://jar-medical.tech/rettungsdienst.html"}]}]}</script>
 </head>
 <body>
@@ -49,6 +50,13 @@
             <a href="team.html">Team</a>
             <a href="modell-testen.html">Modell testen</a>
             <a href="https://research.jar-medical.tech/">Research</a>
+      <div class="kopf__sprache" role="group" aria-label="Sprache">
+        <span class="kopf__sprachtitel">Sprache</span>
+        <span class="kopf__sprachwahl">
+          <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+          <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+        </span>
+      </div>
     </nav>
 
     <div class="kopf__actions">
@@ -334,6 +342,124 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 </script>
-<script src="assets/kopf.js" defer></script>
-</body>
+<script src="assets/kopf.js?v=eba7d54d" defer></script>
+<!-- Englisch (assets/sprache.js) -->
+<!-- Englische Fassung dieser Seite: deutscher Text -> englischer Text. Wer hier
+     auf der Seite deutschen Text aendert, passt den Schluessel unten mit an. -->
+<script>
+window.JAR_WOERTER_EN = {
+  /* Kopfleiste */
+  'Zum Inhalt springen': 'Skip to content',
+  'Hauptnavigation': 'Main navigation',
+  'Technologie': 'Technology',
+  'Einsatzgebiete': 'Use cases',
+  'Katastrophenschutz': 'Disaster response',
+  'Sichtung und Lagebild im MANV': 'Triage and situation map in mass casualties',
+  'Rettungsdienst': 'Emergency services',
+  'Protokoll am Patienten': 'Patient report at the scene',
+  'Krankenhaus': 'Hospital',
+  'Dokumentation am Bett': 'Documentation at the bedside',
+  'Pflegedienst': 'Home care',
+  'Pflegebericht beim Hausbesuch': 'Care notes during home visits',
+  'Team': 'Team',
+  'Modell testen': 'Try the model',
+  'Research': 'Research',
+  'Sprache': 'Language',
+  'Demo anfragen': 'Request a demo',
+  'Menü': 'Menu',
+  /* Diese Seite */
+  'Rettungsdienst: Protokoll am Patienten | J.A.R.': 'Emergency services: the patient report at the scene | J.A.R.',
+  'Vom Eintreffen bis zur Übergabe: Das Protokoll entsteht, während gesprochen wird, mit Maßnahmen, Medikamenten und Uhrzeiten als Entwurf.': 'From arrival to handover: the report is written while people talk, with interventions, medications and times as a draft.',
+  'Einsatzgebiet 02 · Rettungsdienst': 'Use case 02 · Emergency services',
+  'Das Protokoll entsteht, während behandelt wird.': 'The report is written while treatment happens.',
+  'Heute wird vieles nach dem Einsatz im Fahrzeug getippt. J.A.R. nimmt es dort auf, wo ohnehin gesprochen wird: am Patienten, zwischen zwei Handgriffen.': 'Today much of it is typed in the vehicle after the call. J.A.R. captures it where people are talking anyway: at the patient, between two tasks.',
+  'Rettungsdienst, Notfalltransport': 'Emergency services, emergency transport',
+  'Strukturierter Entwurf für das Protokoll': 'Structured draft for the patient report',
+  'Maßnahmen, Medikamente und Zeiten geordnet': 'Interventions, medications and times in order',
+  'So klingt ein Eintrag': 'What an entry sounds like',
+  'Ein Patient, ein vollständiges Protokoll.': 'One patient, one complete report.',
+  'Alles muss hinein': 'Everything has to go in',
+  'Jede Maßnahme, jedes Medikament, jede Uhrzeit. Getippt wird das meist später, aus dem Gedächtnis.': 'Every intervention, every medication, every time. It is usually typed later, from memory.',
+  'Fahrtlärm, beide Hände voll': 'Road noise, both hands full',
+  'Motor, Sirene, Funk: Die Umgebung ist laut, und niemand hat eine Hand für ein Gerät frei.': 'Engine, siren, radio: it is loud, and nobody has a hand free for a device.',
+  'Die Übergabe': 'The handover',
+  'Was unterwegs gesagt wurde, soll in der Klinik geordnet vorliegen und nicht erzählt werden müssen.': 'What was said on the way should arrive at the hospital in order, without having to be retold.',
+  'Ein gesprochener Satz, vier Felder.': 'One spoken sentence, four fields.',
+  'Ein ausgedachter, aber typischer Satz, und die Angaben, die daraus entstehen. Die Erkennung läuft auf dem Gerät, das Ergebnis ist ein Entwurf zum Prüfen.': 'An invented but typical sentence, and the data it produces. Recognition runs on the device; the result is a draft for review.',
+  'Transkription · on-device': 'Transcription · on-device',
+  'Venöser Zugang rechter Handrücken, Ringer fünfhundert Milliliter, Blutdruck hundertzehn zu siebzig, zehn Uhr zwölf.': 'IV access on the back of the right hand, Ringer’s five hundred millilitres, blood pressure one hundred and ten over seventy, ten twelve.',
+  'Maßnahme': 'Intervention',
+  'i.v.-Zugang re. Hand': 'IV access, right hand',
+  'Infusion': 'Infusion',
+  'Ringer 500 ml': 'Ringer’s 500 ml',
+  'Blutdruck': 'Blood pressure',
+  '110/70 mmHg': '110/70 mmHg',
+  'Beispieldaten, keine echte Patientin. Werte, die niemand gesagt hat, werden verworfen; Unsicheres wird markiert.': 'Sample data, not a real patient. Values nobody said are discarded; anything uncertain is flagged.',
+  '03 · Übergabe zum Gegenzeichnen': '03 · Handover for countersigning',
+  'Die Mitschrift läuft live mit. Temperatur, Sauerstoff, Puls und Blutdruck werden schon beim Sprechen erkannt, und am Ende steht ein Übergabebericht als Entwurf, den die Besatzung prüft und gegenzeichnet.': 'The transcript runs live. Temperature, oxygen, pulse and blood pressure are recognised as you speak, and at the end there is a draft handover report that the crew checks and countersigns.',
+  'Vorlagen nach ISBAR, xABCDE, SAMPLER und MIST': 'Templates for ISBAR, xABCDE, SAMPLER and MIST',
+  'Alles auf dem Gerät, ohne Übertragung in eine Cloud': 'Everything on the device, nothing sent to a cloud',
+  'Der Bericht ist ein Entwurf, keine Freigabe': 'The report is a draft, not a sign-off',
+  'Aufnahmen aus der App mit synthetischen Demo-Daten, keine echte Patientin.': 'Screenshots from the app with synthetic demo data, not a real patient.',
+  'Der Bericht ist ein Entwurf. Freigegeben wird er von der Besatzung.': 'The report is a draft. The crew signs it off.',
+  'Kein Ersatz für die vorgeschriebene Dokumentation im Einsatzleitsystem.': 'No replacement for the mandatory documentation in the dispatch system.',
+  'Keine Diagnose und keine Therapieempfehlung, nur Dokumentation.': 'No diagnosis and no treatment recommendation, only documentation.',
+  'Sehen Sie sich das Protokoll im Ablauf an.': 'See the patient report in action.',
+  'Wir zeigen die Aufnahme am Patienten und den Entwurf, der daraus entsteht, mit Ihren eigenen Beispielen.': 'We show the recording at the patient and the draft it produces, using your own examples.',
+  'JAR Medical: zur Startseite': 'JAR Medical: to the home page',
+  'Brotkrumen': 'Breadcrumb',
+  'Startseite': 'Home',
+  'Voll einsatzbereit': 'Fully operational',
+  'Kontakt aufnehmen': 'Get in touch',
+  'Auf einen Blick': 'At a glance',
+  'Bereich': 'Field',
+  'Erfassung': 'Capture',
+  'Sprache, on-device auf dem Gerät': 'Speech, on-device',
+  'Ausgabe': 'Output',
+  'Übergabe': 'Handover',
+  'Auf dieser Seite': 'On this page',
+  'Die Aufgabe': 'The task',
+  'Die App': 'The app',
+  'Grenzen': 'Limits',
+  'Beispiel': 'Example',
+  'Zeit': 'Time',
+  'Vorschlag': 'Suggestion',
+  'Dokumentation starten, sprechen, Übergabe prüfen.': 'Start documenting, speak, check the handover.',
+  'Startbildschirm der App mit der Wahl des Einsatzbereichs.': 'App start screen with the choice of setting.',
+  '01 · Dokumentation starten': '01 · Start documenting',
+  'Mitschrift während des Sprechens mit erkannten Werten.': 'Live transcript while speaking, with recognised values.',
+  '02 · Live-Mitschrift beim Sprechen': '02 · Live transcript while speaking',
+  'Übergabebericht mit erkannten Werten und einem Score als Entwurf.': 'Draft handover report with recognised values and a score.',
+  'Was das System nicht tut.': 'What the system does not do.',
+  'Warum wir sie benennen': 'Why we spell them out',
+  'Wer im Einsatz führt, muss dem System nicht vertrauen müssen. Deshalb steht in jeder Ausgabe, woraus sie stammt, und was niemand gesagt hat, steht auch nicht drin. Die Entscheidung bleibt bei der Einsatzkraft.': 'Whoever is in command should not have to trust the system. That is why every output shows where it came from, and what nobody said is not in it. The decision stays with the responder.',
+  'Weiter': 'Next',
+  'Dieselbe Sprache, ein anderer Ort.': 'The same speech, a different place.',
+  'Im Anschluss': 'After that',
+  'Der Ursprung': 'Where it began',
+  'Grundlage': 'Foundation',
+  'Was unterwegs entsteht, kommt am Bett an.': 'What is recorded on the way arrives at the bedside.',
+  'Sichtung und Lagebild bei großen Verletzungslagen.': 'Triage and situation picture at major casualty incidents.',
+  'Wie aus einem Satz ein prüfbarer Befundvorschlag wird.': 'How a sentence becomes a verifiable suggested finding.',
+  'Schreiben': 'Write to us',
+  'Forschungsprototyp für Übungen, kein zugelassenes Medizinprodukt. Vorschläge ersetzen keine ärztliche Entscheidung.': 'Research prototype for exercises, not an approved medical device. Suggestions do not replace a medical decision.',
+  'Presse': 'Press',
+  'Süddeutsche Zeitung': 'Süddeutsche Zeitung',
+  /* Fusszeile */
+  'Sprechen statt schreiben. Die Lage folgt.': 'Speak instead of writing. The situation picture follows.',
+  'Kontakt': 'Contact',
+  'kontakt@jar-medical.tech': 'kontakt@jar-medical.tech',
+  'Cramer-Klett-Straße 1085579 Neubiberg': 'Cramer-Klett-Straße 10<br>85579 Neubiberg, Germany',
+  'Seiten': 'Pages',
+  'Die Spracherkennung': 'Speech recognition',
+  'Das Lagebild': 'Situation picture',
+  'Impressum': 'Imprint',
+  'Datenschutz': 'Privacy',
+  '© 2026 JAR medical UG (haftungsbeschränkt)': '© 2026 JAR medical UG (haftungsbeschränkt)',
+  'Instagram': 'Instagram',
+  'LinkedIn': 'LinkedIn',
+  'Gymnasium Neubiberg · UnternehmerTUM · LMU München': 'Gymnasium Neubiberg · UnternehmerTUM · LMU Munich',
+};
+</script>
+<!-- /Englisch --></body>
 </html>

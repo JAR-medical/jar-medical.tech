@@ -25,9 +25,24 @@ focus, early partner logos and live-demo links, and links to the sector pages.
 German content works without JavaScript; English, mobile navigation and the
 illustrative transcription examples are added by `info/info.js`. Photo sources
 and licenses are retained in the page footer.
-The info page uses the same-origin Cloudflare country response to default
-German visitors to German, with browser language as the offline fallback.
-An explicit language selection is remembered and takes precedence.
+
+Languages: every page is in German and English. `assets/sprache.js`, loaded
+in each page's `<head>`, picks the language: `?lang=de|en` in the address,
+then a choice made in the menu (`localStorage` `jar.sprache`), then the
+visitor's country from Cloudflare's same-origin `/cdn-cgi/trace` (Germany,
+Austria, Switzerland and Liechtenstein get German, everyone else English;
+kept six hours), and offline the browser language. The switch is the
+"Sprache / Language" block inside the burger menu on every page; on wide
+screens the burger opens it as a small card. The main pages carry their
+English as a `JAR_WOERTER_EN` block at the end of the page (German text →
+English text). Whoever edits German copy updates the matching key there;
+`tests/e2e/sprache.spec.mjs` loads every page with `?lang=en` and fails on any
+German text without an entry (in a browser: `JAR_SPRACHE.fehlend`). Scripts
+that write text themselves pass it through `JAR_SPRACHE.t()`. The legal pages,
+`/mitmachen-aufnahme.html`, `/info/` and the portal keep their own
+translations and take only the language from `assets/sprache.js`. The demo,
+the pitch videos and decks, and the archived pages are separate per language
+or unchanged.
 
 A shared voting banner runs on the main public pages through 9 November 2026
 (Europe/Berlin), linking to the BWKI audience award. `assets/vote-banner.js`

@@ -1,7 +1,9 @@
 /* Kopfleiste der Seiten im Clinical-Grid-Design (Startseite und
    Technik-Unterseiten). Wird mit defer geladen. */
 /* Kopfleiste: durchsichtig am Anfang, weiss sobald gescrollt wird.
-   Dazu Mobilmenue und Markierung des aktuellen Abschnitts. */
+   Dazu Mobilmenue, Sprachwahl und Markierung des aktuellen Abschnitts.
+   Die drei Linien oeffnen mobil (bis 1100 px) das ganze Menue, am Desktop
+   nur die Sprachwahl; die Links stehen dort ohnehin offen in der Leiste. */
 (function () {
   var kopf = document.getElementById('kopf');
   if (!kopf) return;
@@ -20,14 +22,24 @@
   }, { passive: true });
   paint();
 
+  var mobil = window.matchMedia('(max-width:1100px)');
+
   function closeMenu() {
     kopf.classList.remove('is-open');
+    kopf.classList.remove('is-sprache');
     burger.setAttribute('aria-expanded', 'false');
   }
 
   burger.addEventListener('click', function () {
-    var open = kopf.classList.toggle('is-open');
+    var cls = mobil.matches ? 'is-open' : 'is-sprache';
+    var open = !kopf.classList.contains(cls);
+    closeMenu();
+    if (open) kopf.classList.add(cls);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && cls === 'is-sprache') {
+      var aktiv = kopf.querySelector('.kopf__sprachwahl [aria-pressed="true"]');
+      if (aktiv) aktiv.focus({ preventScroll: true });
+    }
   });
 
   links.addEventListener('click', function (e) {
@@ -69,12 +81,14 @@
   }
 
   document.addEventListener('click', function (e) {
-    if (!kopf.classList.contains('is-open')) return;
+    if (!kopf.classList.contains('is-open') && !kopf.classList.contains('is-sprache')) return;
     if (!kopf.contains(e.target)) closeMenu();
   });
 
+  /* Wechsel zwischen mobil und Desktop: offenes Menue schliessen. */
+  var warMobil = mobil.matches;
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 1100) closeMenu();
+    if (mobil.matches !== warMobil) { warMobil = mobil.matches; closeMenu(); }
   });
 
   /* Aktueller Abschnitt: nur fuer die Sprungmarke Technologie. */

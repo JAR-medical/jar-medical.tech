@@ -1,7 +1,7 @@
-// Wires the shared header (nav, language toggle, account area, mobile menu),
+// Wires the shared header (nav, account area, burger menu with the language),
 // the demo banner and the footer that every page carries as static markup.
 import { backend } from "./backend.js";
-import { t, getLang, setLang, applyI18n, onLangChange } from "./i18n.js";
+import { t, applyI18n, onLangChange } from "./i18n.js";
 import { el, replace, byId, errorText } from "./ui.js";
 import { initMotion } from "./motion.js";
 import { openProfileDialog } from "./profile-dialog.js";
@@ -12,7 +12,6 @@ export function mountLayout({ active } = {}) {
   window.__portalReady = true; // modules loaded: pages handle their own errors from here
   applyI18n();
   markActive(active);
-  wireLangSwitch();
   wireMobileMenu();
   mountDemoBanner();
   mountAccount(active);
@@ -26,51 +25,26 @@ function markActive(active) {
   });
 }
 
-// The main site's DE/EN menu (js/site.js there): a pill button opening a
-// small menu; Escape or a click elsewhere closes it.
-function wireLangSwitch() {
-  const update = () => {
-    const lang = getLang();
-    document.querySelectorAll("[data-langlabel]").forEach((n) => { n.textContent = lang.toUpperCase(); });
-    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-current", b.dataset.lang === lang ? "true" : "false"));
-  };
-  update();
-  onLangChange(update);
-  document.querySelectorAll("[data-langswitch]").forEach((sw) => {
-    const btn = sw.querySelector(".langswitch__btn");
-    const menu = sw.querySelector(".langswitch__menu");
-    if (!btn || !menu) return;
-    const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const open = menu.hidden;
-      menu.hidden = !open;
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    menu.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-lang]");
-      if (!b) return;
-      setLang(b.dataset.lang);
-      close();
-      btn.focus();
-    });
-    document.addEventListener("click", close);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-  });
-}
-
-// Same behaviour as the main site: the burger toggles .is-open on the bar,
-// a link click or Escape closes it.
+// Same behaviour as the main site: below the collapse width the burger opens
+// the whole menu (.is-open), above it only the language card (.is-sprache).
+// The language buttons themselves belong to ../assets/sprache.js.
 function wireMobileMenu() {
   const nav = byId("nav");
   const burger = nav?.querySelector(".nav__burger");
   const links = byId("navLinks");
   if (!nav || !burger || !links) return;
-  const close = () => { nav.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); };
+  const wide = window.matchMedia("(min-width: 1025px)");
+  const close = () => { nav.classList.remove("is-open", "is-sprache"); burger.setAttribute("aria-expanded", "false"); };
   burger.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
+    const cls = wide.matches ? "is-sprache" : "is-open";
+    const open = nav.classList.toggle(cls);
     burger.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && cls === "is-sprache") nav.querySelector('.nav__sprachwahl [aria-pressed="true"]')?.focus();
   });
+  document.addEventListener("click", (e) => {
+    if (nav.classList.contains("is-sprache") && !e.target.closest?.(".nav__sprache, .nav__burger")) close();
+  });
+  wide.addEventListener?.("change", close);
   links.addEventListener("click", (e) => { if (e.target.closest("a")) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 }

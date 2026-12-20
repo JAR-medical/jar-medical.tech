@@ -16,8 +16,9 @@
 <link rel="icon" href="assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=b4c849a5" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3d13811c">
-<link rel="stylesheet" href="assets/site.css?v=ff1ddd8b">
+<link rel="stylesheet" href="assets/site.css?v=ddd19802">
 <link rel="stylesheet" href="assets/unterseite.css">
+<script src="assets/sprache.js?v=d2a0b33a"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jar-medical.tech/#organization","name":"J.A.R. Medical","url":"https://jar-medical.tech/"},{"@type":"WebSite","@id":"https://jar-medical.tech/#website","url":"https://jar-medical.tech/","name":"J.A.R. Medical","inLanguage":"de-DE","publisher":{"@id":"https://jar-medical.tech/#organization"}},{"@type":"WebPage","@id":"https://jar-medical.tech/pflegedienst.html#webpage","url":"https://jar-medical.tech/pflegedienst.html","name":"Pflegedienst: Bericht beim Hausbesuch | J.A.R.","description":"Pflegedokumentation beim Patienten zuhause statt im Auto: sprechen, während gehandelt wird, und am Ende der Tour einen Entwurf prüfen.","inLanguage":"de-DE","isPartOf":{"@id":"https://jar-medical.tech/#website"},"about":{"@id":"https://jar-medical.tech/#organization"},"breadcrumb":{"@id":"https://jar-medical.tech/pflegedienst.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://jar-medical.tech/pflegedienst.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jar-medical.tech/"},{"@type":"ListItem","position":2,"name":"Pflegedienst","item":"https://jar-medical.tech/pflegedienst.html"}]}]}</script>
 </head>
 <body>
@@ -49,6 +50,13 @@
             <a href="team.html">Team</a>
             <a href="modell-testen.html">Modell testen</a>
             <a href="https://research.jar-medical.tech/">Research</a>
+      <div class="kopf__sprache" role="group" aria-label="Sprache">
+        <span class="kopf__sprachtitel">Sprache</span>
+        <span class="kopf__sprachwahl">
+          <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+          <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+        </span>
+      </div>
     </nav>
 
     <div class="kopf__actions">
@@ -332,6 +340,116 @@
   els.forEach(function (el) { io.observe(el); });
 })();
 </script>
-<script src="assets/kopf.js" defer></script>
-</body>
+<script src="assets/kopf.js?v=eba7d54d" defer></script>
+<!-- Englisch (assets/sprache.js) -->
+<!-- Englische Fassung dieser Seite: deutscher Text -> englischer Text. Wer hier
+     auf der Seite deutschen Text aendert, passt den Schluessel unten mit an. -->
+<script>
+window.JAR_WOERTER_EN = {
+  /* Kopfleiste */
+  'Zum Inhalt springen': 'Skip to content',
+  'Hauptnavigation': 'Main navigation',
+  'Technologie': 'Technology',
+  'Einsatzgebiete': 'Use cases',
+  'Katastrophenschutz': 'Disaster response',
+  'Sichtung und Lagebild im MANV': 'Triage and situation map in mass casualties',
+  'Rettungsdienst': 'Emergency services',
+  'Protokoll am Patienten': 'Patient report at the scene',
+  'Krankenhaus': 'Hospital',
+  'Dokumentation am Bett': 'Documentation at the bedside',
+  'Pflegedienst': 'Home care',
+  'Pflegebericht beim Hausbesuch': 'Care notes during home visits',
+  'Team': 'Team',
+  'Modell testen': 'Try the model',
+  'Research': 'Research',
+  'Sprache': 'Language',
+  'Demo anfragen': 'Request a demo',
+  'Menü': 'Menu',
+  /* Diese Seite */
+  'Pflegedienst: Bericht beim Hausbesuch | J.A.R.': 'Home care: the report during the home visit | J.A.R.',
+  'Pflegedokumentation beim Patienten zuhause statt im Auto: sprechen, während gehandelt wird, und am Ende der Tour einen Entwurf prüfen.': 'Care documentation in the patient’s home instead of in the car: speak while working and review a draft at the end of the round.',
+  'Einsatzgebiet 04 · Pflegedienst': 'Use case 04 · Home care',
+  'Dokumentation beim Patienten, nicht im Auto.': 'Documentation at the patient, not in the car.',
+  'Zwischen zwei Hausbesuchen bleibt wenig Zeit. J.A.R. nimmt den Bericht auf, während gepflegt wird, und ordnet ihn den Feldern zu, die die Dokumentation ohnehin verlangt.': 'There is little time between two home visits. J.A.R. records the report while care is given and assigns it to the fields the documentation requires anyway.',
+  'Ambulante Pflege, Hausbesuch': 'Outpatient care, home visits',
+  'Entwurf für den Pflegebericht': 'Draft for the care report',
+  'Geordnet am Ende der Tour': 'In order at the end of the round',
+  'Eine Tour besteht aus kleinen Maßnahmen. Jede ist schnell gesagt und mühsam getippt, und am Ende fehlt die Zeit für alle.': 'A round is made up of small tasks. Each is quick to say and tedious to type, and in the end there is no time for all of them.',
+  'Präparate, Abkürzungen, Skalen. Auch leise gesprochen, in einer fremden Wohnung, mitunter im Dialekt.': 'Drug names, abbreviations, scores. Often spoken quietly, in someone else’s home, sometimes in dialect.',
+  'Kein Schreibtisch unterwegs': 'No desk on the road',
+  'Dokumentiert wird zwischen Tür und Auto. Wer spricht, während er handelt, muss am Abend nichts rekonstruieren.': 'Documentation happens between the door and the car. Whoever speaks while working has nothing to reconstruct in the evening.',
+  'Sprechen, während die Hände beim Patienten sind.': 'Speak while your hands are with the patient.',
+  'Die Mitschrift läuft live mit. Werte und Maßnahmen werden schon beim Sprechen erkannt, und am Ende der Tour steht ein Übergabebericht als Entwurf, den die Pflegekraft prüft und gegenzeichnet.': 'The transcript runs live. Values and tasks are recognised as you speak, and at the end of the round there is a draft handover report that the nurse reviews and countersigns.',
+  '03 · Bericht zum Gegenzeichnen': '03 · Report for countersigning',
+  'Ein Besuch, ein Eintrag, keine Nacharbeit.': 'One visit, one entry, no catching up later.',
+  'Beim Patienten': 'At the patient',
+  'Maßnahmen und Beobachtungen werden den Feldern des Berichts zugeordnet.': 'Tasks and observations are assigned to the fields of the report.',
+  'Vor dem Weiterfahren oder am Ende der Tour wird der Entwurf gelesen und korrigiert.': 'Before driving on or at the end of the round, the draft is read and corrected.',
+  'Abschließen': 'Finish',
+  'Der Bericht ist fertig, wenn die Tour endet, nicht eine Stunde später.': 'The report is done when the round ends, not an hour later.',
+  'Kein Ersatz für die Pflegedokumentation beim Träger.': 'No replacement for the care provider’s own documentation.',
+  'Keine Diagnose und keine Anordnung, nur die Wiedergabe dessen, was gesagt wurde.': 'No diagnosis and no orders, only a record of what was said.',
+  'Ohne Prüfung durch die Pflegekraft geht kein Bericht weiter.': 'No report goes anywhere without the nurse’s review.',
+  'Dieselbe Dokumentation, auf Station.': 'The same documentation, on the ward.',
+  'Wo die Sprache zuerst gebraucht wurde.': 'Where speech was needed first.',
+  'Sehen Sie die Dokumentation im Hausbesuch.': 'See documentation during a home visit.',
+  'Wir kommen mit einem Gerät und zeigen den Ablauf an einem Beispiel aus der ambulanten Pflege.': 'We bring a device and show the workflow with an example from outpatient care.',
+  'JAR Medical: zur Startseite': 'JAR Medical: to the home page',
+  'Brotkrumen': 'Breadcrumb',
+  'Startseite': 'Home',
+  'Voll einsatzbereit': 'Fully operational',
+  'Kontakt aufnehmen': 'Get in touch',
+  'Auf einen Blick': 'At a glance',
+  'Bereich': 'Field',
+  'Erfassung': 'Capture',
+  'Sprache, on-device auf dem Gerät': 'Speech, on-device',
+  'Ausgabe': 'Output',
+  'Übergabe': 'Handover',
+  'Auf dieser Seite': 'On this page',
+  'Die Aufgabe': 'The task',
+  'Die App': 'The app',
+  'Grenzen': 'Limits',
+  'Zuordnen': 'Assign',
+  'Prüfen': 'Review',
+  'Viel Sprache, wenig Zeit zum Schreiben.': 'Lots of speech, little time to write.',
+  'Viele kurze Einträge': 'Many short entries',
+  'Dichte Fachsprache': 'Dense medical language',
+  'Startbildschirm der App mit der Wahl des Einsatzbereichs.': 'App start screen with the choice of setting.',
+  '01 · Dokumentation starten': '01 · Start documenting',
+  'Mitschrift während des Sprechens mit erkannten Werten.': 'Live transcript while speaking, with recognised values.',
+  '02 · Live-Mitschrift beim Sprechen': '02 · Live transcript while speaking',
+  'Übergabebericht mit erkannten Werten und einem Score als Entwurf.': 'Draft handover report with recognised values and a score.',
+  'Aufnahmen aus der App mit synthetischen Demo-Daten, keine echte Patientin. Der Bericht ist ein Entwurf und wird vor der Verwendung geprüft.': 'Screenshots from the app with synthetic demo data, not a real patient. The report is a draft and is reviewed before use.',
+  'Die Pflegekraft spricht, während sie handelt. Das Gerät bleibt in der Tasche.': 'The nurse speaks while working. The device stays in the pocket.',
+  'Was das System nicht tut.': 'What the system does not do.',
+  'Warum wir sie benennen': 'Why we spell them out',
+  'Wer im Einsatz führt, muss dem System nicht vertrauen müssen. Deshalb steht in jeder Ausgabe, woraus sie stammt, und was niemand gesagt hat, steht auch nicht drin. Die Entscheidung bleibt bei der Einsatzkraft.': 'Whoever is in command should not have to trust the system. That is why every output shows where it came from, and what nobody said is not in it. The decision stays with the responder.',
+  'Weiter': 'Next',
+  'Dieselbe Sprache, ein anderer Ort.': 'The same speech, a different place.',
+  'Verwandt': 'Related',
+  'Der Ursprung': 'Where it began',
+  'Grundlage': 'Foundation',
+  'Wie aus einem Satz ein prüfbarer Befundvorschlag wird.': 'How a sentence becomes a verifiable suggested finding.',
+  'Schreiben': 'Write to us',
+  'Forschungsprototyp für Übungen, kein zugelassenes Medizinprodukt. Vorschläge ersetzen keine ärztliche Entscheidung.': 'Research prototype for exercises, not an approved medical device. Suggestions do not replace a medical decision.',
+  'Ablauf': 'Workflow',
+  'Presse': 'Press',
+  'Süddeutsche Zeitung': 'Süddeutsche Zeitung',
+  /* Fusszeile */
+  'Sprechen statt schreiben. Die Lage folgt.': 'Speak instead of writing. The situation picture follows.',
+  'Kontakt': 'Contact',
+  'kontakt@jar-medical.tech': 'kontakt@jar-medical.tech',
+  'Cramer-Klett-Straße 1085579 Neubiberg': 'Cramer-Klett-Straße 10<br>85579 Neubiberg, Germany',
+  'Seiten': 'Pages',
+  'Die Spracherkennung': 'Speech recognition',
+  'Das Lagebild': 'Situation picture',
+  'Impressum': 'Imprint',
+  'Datenschutz': 'Privacy',
+  '© 2026 JAR medical UG (haftungsbeschränkt)': '© 2026 JAR medical UG (haftungsbeschränkt)',
+  'Instagram': 'Instagram',
+  'LinkedIn': 'LinkedIn',
+  'Gymnasium Neubiberg · UnternehmerTUM · LMU München': 'Gymnasium Neubiberg · UnternehmerTUM · LMU Munich',
+};
+</script>
+<!-- /Englisch --></body>
 </html>

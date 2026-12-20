@@ -14,13 +14,17 @@
 (function () {
   'use strict';
 
+  /* Text in der gewaehlten Sprache (assets/sprache.js). Erst bei der Ausgabe
+     aufrufen: beim Laden steht die Sprache unter Umstaenden noch nicht fest. */
+  function T(s) { return s && window.JAR_SPRACHE ? window.JAR_SPRACHE.t(s) : s; }
+  function locale() { return window.JAR_SPRACHE && window.JAR_SPRACHE.lang === 'en' ? 'en-GB' : 'de-DE'; }
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function fmt(sec) { sec = Math.max(0, Math.floor(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
-  function num(n) { return n.toLocaleString('de-DE', { maximumFractionDigits: 1 }); }
+  function num(n) { return n.toLocaleString(locale(), { maximumFractionDigits: 1 }); }
   function datum(iso) {
     var d = new Date(iso);
-    return isNaN(d) ? '' : d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    return isNaN(d) ? '' : d.toLocaleDateString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric' });
   }
   function fill(s, vars) {
     return s.replace(/\{(\w+)\}/g, function (_, k) { return vars && vars[k] != null ? String(vars[k]) : ''; });
@@ -65,7 +69,7 @@
 
     function labels() {
       var on = stage.dataset.speech === 'on';
-      var txt = video.ended ? 'Film zu Ende' : on ? 'Sprache erkannt' : (video.paused ? 'Pausiert' : 'Hört zu');
+      var txt = T(video.ended ? 'Film zu Ende' : on ? 'Sprache erkannt' : (video.paused ? 'Pausiert' : 'Hört zu'));
       if (liveEl) liveEl.textContent = txt;
       if (stateEl) stateEl.textContent = txt;
     }
@@ -73,11 +77,11 @@
     function showField(cue) {
       if (!fieldEl) return;
       fieldEl.textContent = '';
-      if (!cue) { fieldEl.textContent = IDLE_FIELD; fieldEl.classList.remove('is-on'); return; }
+      if (!cue) { fieldEl.textContent = T(IDLE_FIELD); fieldEl.classList.remove('is-on'); return; }
       var b = document.createElement('b');
       b.textContent = cue.code;
       fieldEl.appendChild(b);
-      fieldEl.appendChild(document.createTextNode(cue.field));
+      fieldEl.appendChild(document.createTextNode(T(cue.field)));
       fieldEl.classList.add('is-on');
     }
 
@@ -120,7 +124,7 @@
 
     function showCover(text) {
       if (!playCover) return;
-      if (playTxt) playTxt.textContent = text;
+      if (playTxt) playTxt.textContent = T(text);
       playCover.hidden = false;
     }
 
@@ -246,8 +250,8 @@
       box.dataset.state = s;
       btn.disabled = s === 'asking';
       btn.setAttribute('aria-pressed', s === 'recording' ? 'true' : 'false');
-      btn.setAttribute('aria-label', s === 'recording' ? 'Aufnahme beenden' : 'Zum Sprechen tippen');
-      labelEl.textContent = LABEL[s];
+      btn.setAttribute('aria-label', T(s === 'recording' ? 'Aufnahme beenden' : 'Zum Sprechen tippen'));
+      labelEl.textContent = T(LABEL[s]);
       renderVad();
     }
     function setSpeech(on) {
@@ -257,7 +261,7 @@
       renderVad();
     }
     function renderVad() {
-      vadEl.textContent = state === 'recording' ? (speech ? 'Sprache erkannt' : 'Stille') : 'Bereit';
+      vadEl.textContent = T(state === 'recording' ? (speech ? 'Sprache erkannt' : 'Stille') : 'Bereit');
     }
     function status(text, kind) {
       statusEl.textContent = text || '';
@@ -273,14 +277,14 @@
 
     async function start() {
       status('');
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return status(ERR.api, 'error');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return status(T(ERR.api), 'error');
       setState('asking');
       try {
         stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       } catch (e) {
         setState('idle');
         var n = e && e.name;
-        return status(n === 'NotAllowedError' || n === 'SecurityError' ? ERR.denied : n === 'NotFoundError' ? ERR.nodevice : ERR.mic, 'error');
+        return status(T(n === 'NotAllowedError' || n === 'SecurityError' ? ERR.denied : n === 'NotFoundError' ? ERR.nodevice : ERR.mic), 'error');
       }
       var AC = window.AudioContext || window.webkitAudioContext;
       ctx = new AC();
@@ -314,7 +318,7 @@
       if (state !== 'recording') return;
       cancelAnimationFrame(raf);
       raf = 0;
-      if (reason === 'max') status(fill(ERR.max, { s: MAX_SECONDS }), 'warn');
+      if (reason === 'max') status(fill(T(ERR.max), { s: MAX_SECONDS }), 'warn');
       if (mr && mr.state !== 'inactive') mr.stop(); else finish();
     }
 
@@ -392,10 +396,11 @@
 
     function showResult(kind, text, st) {
       if (kind === 'text') { textEl.textContent = text; textEl.removeAttribute('data-kind'); }
-      else { textEl.textContent = TEXT[kind]; textEl.dataset.kind = 'pending'; }
+      else { textEl.textContent = T(TEXT[kind]); textEl.dataset.kind = 'pending'; }
       statsEl.textContent = st.n
-        ? (st.n === 1 ? '1 Sprachabschnitt' : st.n + ' Sprachabschnitte') + ' erkannt · ' + num(st.s) + ' s Sprache in ' + num(st.t) + ' s Aufnahme'
-        : 'Keine Sprache erkannt. Sprechen Sie etwas näher am Mikrofon.';
+        ? fill(T(st.n === 1 ? '{n} Sprachabschnitt erkannt · {s} s Sprache in {t} s Aufnahme' : '{n} Sprachabschnitte erkannt · {s} s Sprache in {t} s Aufnahme'),
+            { n: st.n, s: num(st.s), t: num(st.t) })
+        : T('Keine Sprache erkannt. Sprechen Sie etwas näher am Mikrofon.');
     }
 
     async function finish() {
@@ -476,7 +481,7 @@
       'not-signed-in': 'Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an.',
       'unknown': 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.'
     };
-    function errText(e) { return ERR[e && e.code] || ERR.unknown; }
+    function errText(e) { return T(ERR[e && e.code] || ERR.unknown); }
 
     function loadBackend() {
       if (!backendPromise) {
@@ -552,19 +557,19 @@
       if (!ep) return;
       epChip.classList.remove('u-chip--offen');
       epChip.querySelector('span').textContent = 'Online';
-      epText.textContent = 'Die API ist online. Senden Sie Ihren Schlüssel im Header Authorization mit.';
+      epText.textContent = T('Die API ist online. Senden Sie Ihren Schlüssel im Header Authorization mit.');
       epUrl.textContent = ep.replace(/\/+$/, '');
     }
 
     function renderKeys(rows) {
       keyList.textContent = '';
       var active = rows.filter(function (r) { return !r.revoked_at; });
-      keyCount.textContent = active.length + ' von ' + MAX_KEYS + ' aktiv';
+      keyCount.textContent = fill(T('{n} von {max} aktiv'), { n: active.length, max: MAX_KEYS });
       keyForm.querySelector('button').disabled = active.length >= MAX_KEYS;
       if (!rows.length) {
         var empty = document.createElement('li');
         empty.className = 'mt-keys__leer';
-        empty.textContent = 'Noch kein Schlüssel. Erstellen Sie unten Ihren ersten.';
+        empty.textContent = T('Noch kein Schlüssel. Erstellen Sie unten Ihren ersten.');
         keyList.appendChild(empty);
         return;
       }
@@ -573,15 +578,15 @@
         if (r.revoked_at) li.className = 'is-revoked';
         var name = document.createElement('span');
         name.className = 'mt-keys__name';
-        name.textContent = r.name || 'Ohne Namen';
+        name.textContent = r.name || T('Ohne Namen');
         var meta = document.createElement('span');
         meta.className = 'mt-keys__meta';
         var pre = document.createElement('code');
         pre.textContent = r.prefix + '…';
         meta.appendChild(pre);
-        var parts = [' · erstellt ' + datum(r.created_at)];
-        if (r.revoked_at) parts.push('widerrufen ' + datum(r.revoked_at));
-        else parts.push(r.last_used_at ? 'zuletzt genutzt ' + datum(r.last_used_at) : 'noch nie genutzt');
+        var parts = [' · ' + fill(T('erstellt {datum}'), { datum: datum(r.created_at) })];
+        if (r.revoked_at) parts.push(fill(T('widerrufen {datum}'), { datum: datum(r.revoked_at) }));
+        else parts.push(r.last_used_at ? fill(T('zuletzt genutzt {datum}'), { datum: datum(r.last_used_at) }) : T('noch nie genutzt'));
         meta.appendChild(document.createTextNode(parts.join(' · ')));
         li.appendChild(name);
         li.appendChild(meta);
@@ -589,8 +594,8 @@
           var rv = document.createElement('button');
           rv.type = 'button';
           rv.className = 'mt-knopf mt-knopf--klein mt-knopf--gefahr';
-          rv.textContent = 'Widerrufen';
-          rv.setAttribute('aria-label', 'Schlüssel „' + (r.name || r.prefix) + '“ widerrufen');
+          rv.textContent = T('Widerrufen');
+          rv.setAttribute('aria-label', fill(T('Schlüssel „{name}“ widerrufen'), { name: r.name || r.prefix }));
           rv.addEventListener('click', function () { revoke(r, rv); });
           li.appendChild(rv);
         }
@@ -612,13 +617,13 @@
 
     async function revoke(r, button) {
       var label = r.name || r.prefix;
-      if (!window.confirm('Schlüssel „' + label + '“ widerrufen? Anwendungen, die ihn nutzen, verlieren sofort den Zugriff.')) return;
+      if (!window.confirm(fill(T('Schlüssel „{name}“ widerrufen? Anwendungen, die ihn nutzen, verlieren sofort den Zugriff.'), { name: label }))) return;
       button.disabled = true;
       try {
         var b = await loadBackend();
         await b.revokeApiKey(r.id);
         hideNewKey();
-        kmsg('Schlüssel „' + label + '“ widerrufen.', 'ok');
+        kmsg(fill(T('Schlüssel „{name}“ widerrufen.'), { name: label }), 'ok');
         renderKeys(await b.listMyApiKeys());
       } catch (e) {
         button.disabled = false;
@@ -629,7 +634,7 @@
     keyForm.addEventListener('submit', async function (e) {
       e.preventDefault();
       var name = keyName.value.trim();
-      if (name.length > 60) { kmsg('Der Name darf höchstens 60 Zeichen haben.', 'error'); keyName.focus(); return; }
+      if (name.length > 60) { kmsg(T('Der Name darf höchstens 60 Zeichen haben.'), 'error'); keyName.focus(); return; }
       var button = keyForm.querySelector('button');
       button.disabled = true;
       kmsg('');
@@ -639,7 +644,7 @@
         keyName.value = '';
         newVal.textContent = created.key;
         newBox.hidden = false;
-        copyBtn.textContent = 'Kopieren';
+        copyBtn.textContent = T('Kopieren');
         renderKeys(await b.listMyApiKeys());
         copyBtn.focus();
       } catch (err) {
@@ -656,10 +661,10 @@
         var sel = window.getSelection();
         sel.removeAllRanges();
         sel.addRange(range);
-        copyBtn.textContent = 'Markiert, bitte kopieren';
+        copyBtn.textContent = T('Markiert, bitte kopieren');
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(key).then(function () { copyBtn.textContent = 'Kopiert'; }, selectIt);
+        navigator.clipboard.writeText(key).then(function () { copyBtn.textContent = T('Kopiert'); }, selectIt);
       } else {
         selectIt();
       }
@@ -718,7 +723,7 @@
     }
     function busy(on) {
       submitBtn.disabled = on;
-      submitBtn.textContent = on ? 'Bitte warten …' : (mode === 'register' ? 'Konto erstellen' : 'Anmelden');
+      submitBtn.textContent = T(on ? 'Bitte warten …' : (mode === 'register' ? 'Konto erstellen' : 'Anmelden'));
     }
 
     function render() {
@@ -729,8 +734,8 @@
       f.password.setAttribute('autocomplete', mode === 'register' ? 'new-password' : 'current-password');
       busy(false);
       var copy = step === 'start' ? COPY[mode] : COPY[step];
-      titleEl.textContent = copy[0];
-      leadEl.textContent = fill(copy[1], { email: step === 'done' && user ? user.email : sentTo });
+      titleEl.textContent = T(copy[0]);
+      leadEl.textContent = fill(T(copy[1]), { email: step === 'done' && user ? user.email : sentTo });
       leadEl.hidden = !copy[1];
       if (step !== 'start') demoNote.hidden = true;
     }
@@ -745,9 +750,9 @@
       try {
         var b = await loadBackend();
         demoNote.hidden = b.mode !== 'demo' || step !== 'start';
-        demoNote.textContent = b.mode === 'demo' ? 'Demo-Modus (lokale Vorschau): Das Konto wird nur in diesem Browser gespeichert.' : '';
+        demoNote.textContent = b.mode === 'demo' ? T('Demo-Modus (lokale Vorschau): Das Konto wird nur in diesem Browser gespeichert.') : '';
       } catch (e) {
-        msg(formMsg, ERR.network, 'error');
+        msg(formMsg, T(ERR.network), 'error');
       }
     }
     function close() { if (dialog.open) dialog.close(); else dialog.removeAttribute('open'); }
@@ -783,12 +788,12 @@
       var reg = mode === 'register';
       var ok = true;
       if (reg) {
-        ok = fieldErr(f.name, !name ? 'Bitte ausfüllen.' : name.length > 120 ? 'Höchstens 120 Zeichen.' : '') && ok;
-        ok = fieldErr(f.org, !org ? 'Bitte ausfüllen.' : org.length > 120 ? 'Höchstens 120 Zeichen.' : '') && ok;
+        ok = fieldErr(f.name, T(!name ? 'Bitte ausfüllen.' : name.length > 120 ? 'Höchstens 120 Zeichen.' : '')) && ok;
+        ok = fieldErr(f.org, T(!org ? 'Bitte ausfüllen.' : org.length > 120 ? 'Höchstens 120 Zeichen.' : '')) && ok;
       }
-      ok = fieldErr(f.email, !email ? 'Bitte ausfüllen.' : !EMAIL_RE.test(email) ? 'Bitte eine gültige E-Mail-Adresse eingeben.' : '') && ok;
-      ok = fieldErr(f.password, !pw ? 'Bitte ausfüllen.' : reg && pw.length < 8 ? 'Mindestens 8 Zeichen.' : pw.length > 72 ? 'Höchstens 72 Zeichen.' : '') && ok;
-      if (reg) ok = fieldErr(f.consent, f.consent.checked ? '' : 'Bitte stimmen Sie zu, um ein Konto anzulegen.') && ok;
+      ok = fieldErr(f.email, T(!email ? 'Bitte ausfüllen.' : !EMAIL_RE.test(email) ? 'Bitte eine gültige E-Mail-Adresse eingeben.' : '')) && ok;
+      ok = fieldErr(f.password, T(!pw ? 'Bitte ausfüllen.' : reg && pw.length < 8 ? 'Mindestens 8 Zeichen.' : pw.length > 72 ? 'Höchstens 72 Zeichen.' : '')) && ok;
+      if (reg) ok = fieldErr(f.consent, f.consent.checked ? '' : T('Bitte stimmen Sie zu, um ein Konto anzulegen.')) && ok;
       if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
 
       msg(formMsg, '');

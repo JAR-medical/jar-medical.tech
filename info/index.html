@@ -9,8 +9,9 @@
   <link rel="icon" href="../assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=3d13811c">
   <link rel="preload" as="image" href="assets/ambulance-berlin.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="info.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="../assets/sprache.js?v=d2a0b33a"></script>
+  <script src="info.js?v=6" defer></script>
   <link rel="stylesheet" href="../assets/project-video.css?v=1">
   <script src="../assets/project-video.js?v=1" defer></script>
 
@@ -49,13 +50,15 @@
         <a href="#team" data-copy="nav_team">Über uns</a>
         <a href="#faq" data-copy="nav_faq">FAQ</a>
         <a href="#bereiche" data-copy="nav_sectors">Einsatzbereiche</a>
+        <div class="nav-sprache" role="group" aria-labelledby="navSpracheTitel">
+          <span class="nav-sprachtitel" id="navSpracheTitel" data-copy="nav_language">Sprache</span>
+          <span class="nav-sprachwahl">
+            <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+            <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+          </span>
+        </div>
       </nav>
       <div class="nav-actions">
-        <div class="languages" role="group" aria-label="Sprache / Language" hidden>
-          <button type="button" data-language="de" aria-pressed="true" aria-label="Deutsch">DE</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button>
-        </div>
         <a class="button button-small" href="../demo/" data-copy="nav_demo">Live-Demo <span aria-hidden="true">↗</span></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menü / Menu" hidden><span></span><span></span></button>
       </div>

@@ -659,52 +659,53 @@ ul, ol { list-style: none; padding: 0; }
 }
 .nav__cta { padding: 0.6rem 1.1rem; }
 
-/* Language switch --------------------------------------------------------- */
-.langswitch { position: relative; }
-.langswitch__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--r-pill);
-  font-size: var(--t-micro);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--ink-soft);
-  box-shadow: inset 0 0 0 1px var(--line);
-  transition: color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
-}
-.langswitch__btn:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-mint); }
-
-.langswitch__menu {
+/* Language (inside the burger menu) --------------------------------------
+   Desktop: the burger opens a small card under itself with the two languages.
+   Below the collapse threshold the same block sits at the end of the menu. */
+.nav__inner { position: relative; }
+.nav__sprache { display: none; }
+.nav.is-sprache .nav__sprache {
+  display: block;
   position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  min-width: 148px;
-  padding: var(--sp-2);
+  top: calc(100% + 12px);
+  right: clamp(1.25rem, 4vw, 2.5rem);
+  width: 264px;
+  padding: var(--sp-4);
   border-radius: var(--r-md);
-  background: var(--surface-glass-strong);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card);
+  background: var(--bg-raise);
+  box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-lift);
   z-index: 10;
 }
-.langswitch__menu button {
+.nav__sprachtitel {
   display: block;
-  width: 100%;
-  padding: var(--sp-2) var(--sp-3);
-  border-radius: var(--r-sm);
-  text-align: left;
-  font-size: var(--t-small);
+  margin-bottom: var(--sp-3);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ink-soft);
-  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
-.langswitch__menu button:hover { background: var(--surface-tint); color: var(--ink); }
-.langswitch__menu button[aria-current="true"] { color: var(--accent); }
+.nav__sprachwahl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2);
+}
+.nav__sprachwahl button {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--r-pill);
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--ink-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.nav__sprachwahl button:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-mint); }
+.nav__sprachwahl button[aria-pressed="true"] { background: var(--ink); color: var(--bg-abyss); box-shadow: none; }
 
 /* Burger ------------------------------------------------------------------ */
 .nav__burger {
-  display: none;
+  display: block;
+  flex-shrink: 0;
   width: 40px;
   height: 40px;
   border-radius: var(--r-pill);
@@ -724,6 +725,8 @@ ul, ol { list-style: none; padding: 0; }
 .nav__burger span:nth-child(2) { top: 22px; }
 .nav.is-open .nav__burger span:nth-child(1) { transform: translateY(3px) rotate(45deg); }
 .nav.is-open .nav__burger span:nth-child(2) { transform: translateY(-3px) rotate(-45deg); }
+.nav.is-sprache .nav__burger span:nth-child(1) { transform: translateY(3px) rotate(45deg); }
+.nav.is-sprache .nav__burger span:nth-child(2) { transform: translateY(-3px) rotate(-45deg); }
 
 /* ==========================================================================
    3. Stage — the scroll-scrubbed opening
@@ -1802,7 +1805,21 @@ ul, ol { list-style: none; padding: 0; }
   .nav.is-open .nav__links { display: flex; }
   .nav__links a { padding: var(--sp-4) var(--sp-2); font-size: 1.0625rem; }
   .nav__links a.is-active::after { left: 6px; bottom: 50%; margin-bottom: -2px; }
-  .nav__burger { display: block; }
+  /* With the links folded away nothing pushes the burger to the edge. */
+  .nav__actions { margin-left: auto; }
+  .nav__sprache,
+  .nav.is-sprache .nav__sprache {
+    display: block;
+    position: static;
+    width: auto;
+    margin-top: var(--sp-3);
+    padding: var(--sp-5) var(--sp-2) 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: inset 0 1px 0 0 var(--line);
+  }
   .nav__cta { display: none; }
   .nav__links::after {
     content: "";
@@ -2223,6 +2240,12 @@ ul, ol { list-style: none; padding: 0; }
 
 <link rel="stylesheet" href="assets/vote-banner.css?v=1">
 <script src="assets/vote-banner.js?v=1" defer></script>
+<style>
+/* The shared glass is light. On these navy pages the scrolled header and the
+   folded-out menu need a navy glass, or their white text disappears. */
+.theme-dark { --surface-glass-strong: rgba(20, 19, 47, 0.92); }
+</style>
+<script src="assets/sprache.js?v=d2a0b33a"></script>
 </head><body class="theme-dark page--dark">
 
 <!-- ============================== HEADER ============================== -->
@@ -2246,21 +2269,16 @@ ul, ol { list-style: none; padding: 0; }
       <a href="rettungsdienst.html" data-i18n="nav_ems">Rettungsdienst</a>
       <a href="team.html" data-i18n="nav_team">Team</a>
       <a href="modell-testen.html" data-i18n="nav_join">Modell testen</a>
+      <div class="nav__sprache" role="group" aria-labelledby="navSpracheTitel">
+        <span class="nav__sprachtitel" id="navSpracheTitel" data-i18n="nav_language">Sprache</span>
+        <span class="nav__sprachwahl">
+          <button type="button" data-sprache="de" aria-pressed="true" lang="de" translate="no">Deutsch</button>
+          <button type="button" data-sprache="en" aria-pressed="false" lang="en" translate="no">English</button>
+        </span>
+      </div>
     </nav>
 
     <div class="nav__actions">
-      <div class="langswitch" data-langswitch="">
-        <button class="langswitch__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Sprache wählen">
-          <svg viewbox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"></path>
-          </svg>
-          <span data-langlabel="">DE</span>
-        </button>
-        <ul class="langswitch__menu" role="menu" hidden="">
-          <li><button role="menuitem" type="button" data-lang="de" aria-current="true">Deutsch</button></li>
-          <li><button role="menuitem" type="button" data-lang="en" aria-current="false">English</button></li>
-        </ul>
-      </div>
 
       <a class="btn btn--primary nav__cta" href="corporate/">
         <span data-i18n="nav_request_demo">Demo anfragen</span>
@@ -2653,8 +2671,8 @@ ul, ol { list-style: none; padding: 0; }
    German is the source language and lives in the HTML. This file only holds
    translations away from German. Any key missing here falls back to the
    authored German text, so a gap degrades to "untranslated", never to blank.
-   Adding a language = adding one object below + one <button data-lang="xx">
-   in the .langswitch__menu of every page.
+   Adding a language = adding one object below + one <button data-sprache="xx">
+   in the language block (.nav__sprache) of every page.
    ========================================================================== */
 window.JAR_I18N = {
 
@@ -3022,6 +3040,7 @@ window.JAR_I18N = {
 
     /* ---- participation: chooser page ---- */
     nav_join: 'Test the model',
+    nav_language: 'Language',
     foot_join: 'Test the model',
     /* ---- media room (presse.html) ---- */
     nav_press: 'Press',
@@ -3445,15 +3464,28 @@ window.JAR_I18N = {
     paint();
 
     function closeMenu() {
-      nav.classList.remove('is-open');
+      nav.classList.remove('is-open', 'is-sprache');
       if (burger) burger.setAttribute('aria-expanded', 'false');
     }
 
+    /* Above the collapse threshold the links stay in the row and the burger
+       only opens the language card; below it, it opens the whole menu. */
+    var wide = window.matchMedia('(min-width: 1181px)');
     if (burger && links) {
       burger.addEventListener('click', function () {
-        var open = nav.classList.toggle('is-open');
+        var cls = wide.matches ? 'is-sprache' : 'is-open';
+        var open = nav.classList.toggle(cls);
         burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && cls === 'is-sprache') {
+          var cur = nav.querySelector('.nav__sprachwahl [aria-pressed="true"]');
+          if (cur) cur.focus();
+        }
       });
+      document.addEventListener('click', function (e) {
+        if (nav.classList.contains('is-sprache') && !e.target.closest('.nav__sprache, .nav__burger')) closeMenu();
+      });
+      if (wide.addEventListener) wide.addEventListener('change', closeMenu);
+      else if (wide.addListener) wide.addListener(closeMenu);
       links.addEventListener('click', function (e) {
         if (e.target.closest('a')) closeMenu();
       });
@@ -3561,43 +3593,13 @@ window.JAR_I18N = {
       document.querySelectorAll('[data-lang]').forEach(function (b) {
         b.setAttribute('aria-current', b.dataset.lang === lang ? 'true' : 'false');
       });
-
-      try { localStorage.setItem(STORE, lang); } catch (e) { /* private mode */ }
     }
 
-    /* Wire every switcher on the page. */
-    document.querySelectorAll('[data-langswitch]').forEach(function (sw) {
-      var btn = sw.querySelector('.langswitch__btn');
-      var menu = sw.querySelector('.langswitch__menu');
-      if (!btn || !menu) return;
+    /* assets/sprache.js decides the language (menu choice, country, browser)
+       and owns the switch in the burger menu; this only fills in the text. */
+    if (window.JAR_SPRACHE) { window.JAR_SPRACHE.bereit(apply); return; }
 
-      function close() {
-        menu.hidden = true;
-        btn.setAttribute('aria-expanded', 'false');
-        sw.classList.remove('is-open');
-      }
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var open = menu.hidden;
-        document.querySelectorAll('.langswitch__menu').forEach(function (m) { m.hidden = true; });
-        document.querySelectorAll('.langswitch').forEach(function (s) { s.classList.remove('is-open'); });
-        menu.hidden = !open;
-        sw.classList.toggle('is-open', open);
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      menu.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-lang]');
-        if (!b) return;
-        apply(b.dataset.lang);
-        close();
-      });
-      document.addEventListener('click', close);
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') close();
-      });
-    });
-
-    /* Stored choice wins; otherwise a non-German browser gets English. */
+    /* Fallback if assets/sprache.js did not load. */
     var stored = null;
     try { stored = localStorage.getItem(STORE); } catch (e) { /* private mode */ }
     var initial = stored ||
