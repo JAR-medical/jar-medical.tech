@@ -7,6 +7,9 @@ The static site served at https://jar-medical.tech/ by GitHub Pages from the
 project, preserving the article's `?reduced=true` parameter. A meta refresh
 and clickable article link provide fallbacks when JavaScript is disabled.
 
+`/modell-testen.html` and the older `/mitmachen.html` forward to the playground on
+https://dashboard.jar-medical.tech/ and are `noindex`.
+
 `/demo-video/` plays the 60-second English pitch. `/demo-video-en-180/`
 plays the three-minute English pitch with chapter markers. Both include
 selectable English subtitles. The German pitches are at `/demo-video-de-60/`

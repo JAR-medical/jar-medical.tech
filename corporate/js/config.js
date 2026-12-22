@@ -16,8 +16,8 @@ export const CONFIG = {
   // Supported ids: "google", "azure" (Microsoft), "github", "apple".
   OAUTH_PROVIDERS: "auto",
 
-  // Base URL of the public transcription API for API-key holders, shown in the
-  // API console on modell-testen.html. Empty until the API is live.
+  // Base URL of the public transcription API for API-key holders, not used by
+  // the portal itself: keys and usage are managed on dashboard.jar-medical.tech.
   API_ENDPOINT: "",
 
   // Where clients send questions about access; shown in the dashboard.

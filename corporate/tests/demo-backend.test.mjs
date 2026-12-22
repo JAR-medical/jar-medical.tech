@@ -84,7 +84,7 @@ await rejects(b.adminDeleteClient(adminMe.id), "invalid-input", "admin cannot de
 const target = (await b.adminListClients()).find((c) => c.role === "client");
 await b.adminDeleteClient(target.id);
 ok(!(await b.adminListClients()).some((c) => c.id === target.id), "adminDeleteClient removes client");
-// API keys (modell-testen.html)
+// API keys (dashboard.jar-medical.tech)
 await b.signOut();
 await b.signUp({ email: "api@x.de", password: "geheim123", fullName: "Ada", organization: "Leitstelle" });
 const k1 = await b.createApiKey("  Server  ");

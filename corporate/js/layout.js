@@ -128,8 +128,8 @@ function mountAccount(active) {
 }
 
 // The signed-in account: a button showing the e-mail (just the person icon on
-// narrow screens) that opens a small panel with the profile settings and
-// sign-out. A disclosure, not an ARIA menu: two plain buttons in a panel.
+// narrow screens) that opens a small panel with the profile settings, the
+// link to the dashboard and sign-out. A disclosure, not an ARIA menu.
 function accountMenu(user) {
   const SVG = "http://www.w3.org/2000/svg";
   const icon = document.createElementNS(SVG, "svg");
@@ -145,10 +145,16 @@ function accountMenu(user) {
     "aria-label": t("account_menu_label", { email: user.email }), title: user.email },
     icon, el("span", { class: "account-email" }, user.email));
   const profile = el("button", { type: "button" }, t("account_profile"));
+  const manageId = el("a", {
+    href: "https://dashboard.jar-medical.tech/#settings",
+    target: "_blank",
+    rel: "noopener",
+    style: "display:block;padding:8px 10px;text-decoration:none;color:inherit;font-size:inherit",
+  }, t("account_jar_id"));
   const out = el("button", { type: "button" }, t("nav_signout"));
   const panel = el("div", { class: "account-menu", id: "accountMenu", hidden: true },
     el("p", { class: "account-menu__email" }, user.email),
-    profile, out);
+    profile, manageId, out);
 
   button.addEventListener("click", () => {
     const open = panel.hidden;

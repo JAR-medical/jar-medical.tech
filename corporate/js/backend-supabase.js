@@ -32,8 +32,7 @@ export function createBackend(CONFIG, PortalError) {
       if (res.ok) oauthProviders.push(...enabledProviders(await res.json()));
     } catch { /* offline or blocked: email sign-in only */ }
   })();
-  // Resolved against this module, so the portal pages and the main site's
-  // modell-testen.html (which loads this backend too) get the same URLs.
+  // Resolved against this module, so every page that loads it gets the same URLs.
   const pageUrl = (file) => new URL("../" + file, import.meta.url).href;
 
   // Translate Supabase/PostgREST/Auth errors into PortalError codes.

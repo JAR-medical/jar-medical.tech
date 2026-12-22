@@ -69,7 +69,7 @@ create table if not exists public.lesson_progress (
   foreign key (course_id, lesson_id) references public.course_lessons (course_id, lesson_id) on delete cascade
 );
 
--- API keys for the transcription API (modell-testen.html → API console). Only
+-- API keys for the transcription API (managed on dashboard.jar-medical.tech). Only
 -- the SHA-256 hash of a key is stored; create_api_key() returns the key once.
 -- prefix (the first 14 characters) is what the console shows to tell keys apart.
 create table if not exists public.api_keys (

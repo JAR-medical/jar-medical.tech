@@ -33,7 +33,7 @@ test('get-involved.html exists, parses cleanly, and covers macOS, Windows, and L
 });
 
 test('get-involved.html stays unlisted from the main landing page and other nav bars for now', () => {
-  for (const page of ['index.html', 'modell-testen.html', 'team.html', 'katastrophenschutz.html']) {
+  for (const page of ['index.html', 'team.html', 'katastrophenschutz.html']) {
     const html = readText(page);
     assert.doesNotMatch(html, /href="get-involved\.html"/, `${page} should not link to get-involved.html while unlisted`);
   }

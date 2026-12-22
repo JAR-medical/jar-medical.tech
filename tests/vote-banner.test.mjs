@@ -92,7 +92,7 @@ test('all main public pages include the shared campaign assets', () => {
   // nicht uebernommen.
   const neuesDesign = ['index.html', 'sprachmodell.html', 'lagebild.html',
     'team.html', 'katastrophenschutz.html', 'rettungsdienst.html',
-    'krankenhaus.html', 'pflegedienst.html', 'modell-testen.html',
+    'krankenhaus.html', 'pflegedienst.html',
     'get-involved.html', 'presse.html'];
   const mitBanner = pages.filter((page) => !neuesDesign.includes(page));
   assert.equal(mitBanner.length, 11);

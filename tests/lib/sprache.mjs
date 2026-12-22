@@ -4,7 +4,7 @@
 /** Pages translated by assets/sprache.js from their own JAR_WOERTER_EN block. */
 export const SEITEN_MIT_WOERTERBUCH = [
   'index.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'krankenhaus.html', 'pflegedienst.html',
-  'team.html', 'modell-testen.html', 'sprachmodell.html', 'lagebild.html', 'presse.html', 'get-involved.html',
+  'team.html', 'sprachmodell.html', 'lagebild.html', 'presse.html', 'get-involved.html',
   'pflege/index.html', '404.html',
 ];
 
@@ -30,7 +30,6 @@ export const SEITEN_MIT_EIGENEM_UEBERSETZER = {
 
 /** Scripts that write text themselves, and the page whose dictionary they use. */
 export const SKRIPTE_MIT_TEXT = {
-  'assets/modell-testen.js': 'modell-testen.html',
   'assets/get-involved.js': 'get-involved.html',
   'assets/ablauf.js': 'index.html',
   'assets/galerie.js': 'index.html',

@@ -5,7 +5,7 @@ import { readText, exists, htmlFiles } from './lib/repo.mjs';
 import { i18nKeys } from './lib/html.mjs';
 import { SEITEN_MIT_WOERTERBUCH } from './lib/sprache.mjs';
 
-export const PUBLIC_PAGES = ['index.html', 'krankenhaus.html', 'pflegedienst.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'modell-testen.html', 'team.html', 'mitmachen-aufnahme.html', 'impressum.html', 'datenschutz.html', 'nutzungsbedingungen.html'];
+export const PUBLIC_PAGES = ['index.html', 'krankenhaus.html', 'pflegedienst.html', 'katastrophenschutz.html', 'rettungsdienst.html', 'team.html', 'mitmachen-aufnahme.html', 'impressum.html', 'datenschutz.html', 'nutzungsbedingungen.html'];
 
 // Die Seiten im Clinical-Grid-Design tragen kein data-i18n: assets/sprache.js
 // uebersetzt sie aus dem Woerterbuch am Seitenende (tests/sprache.test.mjs und
@@ -32,10 +32,12 @@ test('every public page has parseable scripts and complete English translations'
   }
 });
 
-// Seit 12.12.2026 heisst "Mitmachen" (mitmachen.html) "Modell testen"
-// (modell-testen.html). Die alte Adresse und ihre Vorschau leiten dorthin weiter.
+// "Mitmachen" (mitmachen.html) hiess ab 12.12.2026 "Modell testen"
+// (modell-testen.html). Seit 22.12.2026 testet man das Modell im Dashboard; beide
+// alten Adressen leiten dorthin weiter, die alte Vorschau ueber modell-testen.html.
+const PLAYGROUND = 'https://dashboard.jar-medical.tech/#playground';
 const MOVED = { 'mitmachen.html': '/modell-testen.html' };
-const PREVIEW_PAGES = PUBLIC_PAGES.map(page => page === 'modell-testen.html' ? 'mitmachen.html' : page);
+const PREVIEW_PAGES = [...PUBLIC_PAGES, 'mitmachen.html'];
 
 test('all former preview pages redirect publicly and preserve URL suffixes', () => {
   for (const page of PREVIEW_PAGES) {
@@ -46,14 +48,18 @@ test('all former preview pages redirect publicly and preserve URL suffixes', () 
   }
 });
 
-test('the old Mitmachen address forwards to Modell testen, and nothing links to it', () => {
-  const html = readText('mitmachen.html');
-  assert.match(html, /<meta http-equiv="refresh" content="0; url=\/modell-testen\.html">/);
-  assert.ok(html.includes("location.replace('/modell-testen.html' + location.search + location.hash)"));
-  assert.match(html, /<link rel="canonical" href="https:\/\/jar-medical\.tech\/modell-testen\.html">/);
-  const linking = htmlFiles().filter(page => !['mitmachen.html', 'website-preview/mitmachen.html'].includes(page)
-    && /href="[^"]*mitmachen\.html[^"]*"/.test(readText(page)));
-  assert.deepEqual(linking, [], 'link to modell-testen.html instead');
+test('the old Mitmachen and Modell testen addresses forward to the dashboard playground, and nothing links to them', () => {
+  for (const page of ['mitmachen.html', 'modell-testen.html']) {
+    const html = readText(page);
+    assert.ok(html.includes(`<meta http-equiv="refresh" content="0; url=${PLAYGROUND}">`), page);
+    assert.ok(html.includes(`<link rel="canonical" href="${PLAYGROUND}">`), page);
+    assert.ok(html.includes(`<a href="${PLAYGROUND}">`), `${page}: visible link`);
+    assert.match(html, /<meta name="robots" content="noindex">/, page);
+    assert.ok(!readText('sitemap.xml').includes(page), `${page} must stay out of sitemap.xml`);
+  }
+  const linking = htmlFiles().filter(page => page !== 'website-preview/mitmachen.html'
+    && /href="[^"]*(?:mitmachen|modell-testen)\.html[^"]*"/.test(readText(page)));
+  assert.deepEqual(linking, [], `link to ${PLAYGROUND} instead`);
 });
 
 test('no deployed HTML page requires the old preview password', () => {
