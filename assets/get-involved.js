@@ -8,6 +8,8 @@
 
   function detectPlatform() {
     var ua = (navigator.userAgent || '').toLowerCase();
+    // Handys nennen sich auch "Linux" oder "like Mac OS X", die Installer laufen dort aber nicht.
+    if (/android|iphone|ipad|ipod/.test(ua)) return null;
     var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
     var text = plat + ' ' + ua;
     if (text.indexOf('mac') !== -1) return 'mac';
