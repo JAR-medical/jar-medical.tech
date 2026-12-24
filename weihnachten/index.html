@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frohe Weihnachten · J.A.R. Medical</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Ein Weihnachtsfilm und ein Geschenk von J.A.R. Medical.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://jar-weihnachten.pages.dev; connect-src 'self' https://kocfxyrqajrleihfbevq.supabase.co https://jar-weihnachten.pages.dev; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="gate">
+<picture><source media="(orientation:portrait)" srcset="media/hoch/start.jpg"><img id="still" src="media/quer/start.jpg" alt=""></picture>
+<video id="falling" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+<div id="glow" aria-hidden="true"><canvas width="48" height="27"></canvas></div>
+
+<main id="frame">
+  <video id="film" playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+  <video id="loop" playsinline muted loop preload="none" disablepictureinpicture></video>
+  <canvas id="printed" aria-hidden="true"></canvas>
+</main>
+
+<div id="shade" aria-hidden="true"></div>
+<canvas id="live" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<section id="caption" aria-live="off"><p class="cap-meta"><span class="cap-wave" aria-hidden="true"></span><span data-t="cap.label"></span><time>00:00</time></p><p class="cap-text"></p></section>
+
+<section id="gate" aria-labelledby="gate-title">
+  <div class="gate-in">
+    <p class="kicker" data-t="seal"></p>
+    <svg id="crystal" viewBox="-110 -110 220 220" role="img"></svg>
+    <h1 id="gate-title"></h1>
+    <p id="gate-text"></p>
+    <form id="gate-form" hidden>
+      <label for="code" data-t="gate.label"></label>
+      <div class="row"><input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JAR-XXXX-XXXX-XXXX" maxlength="24"><button class="btn" type="submit" data-t="gate.open"></button></div>
+    </form>
+    <div id="gate-go" hidden><button class="btn" id="go-full" data-t="gate.full"></button><button class="link" id="go-plain" data-t="gate.plain"></button></div>
+    <p id="gate-code" class="mono" hidden></p>
+    <p id="gate-note" role="status"></p>
+  </div>
+</section>
+
+<section id="finale" aria-labelledby="amount-title" hidden>
+  <p class="kicker" id="fin-kicker"></p>
+  <h2 id="amount-title" class="sr"></h2>
+  <div class="fin-in">
+    <p id="minutes"></p>
+    <p id="model"></p>
+    <a class="btn" id="cta" rel="noreferrer"></a>
+    <p id="fin-help"></p>
+    <p class="fin-links"><button class="link" id="again" data-t="fin.again"></button><button class="link" id="copy" data-t="fin.copy"></button><button class="link" id="save" data-t="fin.save"></button></p>
+  </div>
+</section>
+
+<nav id="controls" aria-label="Film">
+  <button id="c-play" class="ctl"></button><button id="c-sound" class="ctl"></button><button id="c-full" class="ctl"></button><button id="c-skip" class="ctl" data-t="ctl.skip"></button>
+</nav>
+<button id="lang" class="ctl" type="button"></button>
+<noscript><p class="nojs">Für diese Seite brauchst du JavaScript. Dein Code gilt auch auf dashboard.jar-medical.tech.</p></noscript>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

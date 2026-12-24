@@ -23,6 +23,16 @@ PDFs in the team Nextcloud under Decks/Pitch Deck). These addresses are
 case-sensitive. The deck pages and `/demo-video-de-60/` are `noindex` and
 therefore not in the sitemap.
 
+`/weihnachten/` is the Christmas gift page 2026: a two-minute film that ends
+with the credits of a gift code. It opens with `/weihnachten/#c=<code>`, is
+`noindex`, is linked from nowhere and is not in the sitemap. The value and the
+name of a code come from the Supabase function `gift_code_value`; names are
+set in the Freicodes app in the team Nextcloud. The film itself (770 MB) is not in
+this repo but in the Cloudflare Pages project `jar-weihnachten`; if it cannot be
+loaded, the page skips to the credits. Settings (credits per euro, link
+to the speech model) are in `weihnachten/config.js`; `app.js` is a bundle whose
+source is in the team Nextcloud under 04 Code/Lokal (ohne GitHub)/Weihnachten 2026.
+
 `/info/` introduces the project through photographs, with transcription as the
 focus, early partner logos and live-demo links, and links to the sector pages.
 German content works without JavaScript; English, mobile navigation and the
