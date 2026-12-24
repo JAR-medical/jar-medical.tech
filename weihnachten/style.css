@@ -79,7 +79,7 @@ input::placeholder{color:rgb(201 203 198/.55)}
 #model{font-size:clamp(16px,calc(var(--fw)*.0148),26px);font-weight:500;letter-spacing:-.02em;color:#f3dfb4;max-width:34em;text-wrap:balance;text-shadow:0 0 .9em rgb(0 0 0/.7)}
 #model a{color:#fff;text-underline-offset:.24em;text-decoration-thickness:1px}
 /* what the credit is good for */
-#uses{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);width:min(860px,calc(var(--fw)*.8));border-top:1px solid rgb(243 223 180/.34);border-bottom:1px solid rgb(243 223 180/.34);text-align:left}
+#uses{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);width:min(620px,calc(var(--fw)*.8));border-top:1px solid rgb(243 223 180/.34);border-bottom:1px solid rgb(243 223 180/.34);text-align:left}
 #uses li{display:grid;align-content:start;gap:2px;padding:12px 18px 13px}
 #uses li+li{border-left:1px solid rgb(243 223 180/.34)}
 #uses b{font-size:clamp(15px,calc(var(--fw)*.0128),21px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
