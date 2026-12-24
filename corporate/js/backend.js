@@ -47,6 +47,10 @@
 // adminGrant(userId, courseId)           → void (idempotent)
 // adminRevoke(userId, courseId)          → void (idempotent; progress is kept)
 //
+// adminListGiftCodes()                   → [GiftBatch]  newest first
+// adminSetGiftCodeName(code, name)       → string | null  the stored name; an empty name removes it,
+//                                                    rejects "invalid-input" above 40 characters
+//
 // ── Shapes ───────────────────────────────────────────────────────────────────
 // Profile   {id, email, full_name, organization, role: "client"|"admin", created_at}
 // Request   {id, user_id, course_id, message, status: "pending"|"approved"|"declined",
@@ -57,6 +61,8 @@
 //             pending: [course_id],                       // open requests
 //             progress: {[course_id]: {done: number, last: ISO string|null}}
 //           }
+// GiftBatch {id, label, minutes, max_redemptions, expires_at, active, created_at,
+//            codes: [{code, recipient, redeemed_count}]}  // recipient: name on the gift tag
 // All timestamps are ISO 8601 strings.
 
 import { CONFIG, IS_DEMO } from "./config.js";

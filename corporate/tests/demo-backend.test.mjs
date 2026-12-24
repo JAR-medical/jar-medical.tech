@@ -27,6 +27,8 @@ ok(p.email === "new@client.de" && p.full_name === "Erika" && p.organization === 
 await rejects(b.signUp({ email: "new@client.de", password: "longenough", fullName: "A", organization: "B" }), "user-exists", "dup user");
 await rejects(b.adminListClients(), "forbidden", "client admin forbidden");
 await rejects(b.adminGrant(p.id, CID), "forbidden", "client grant forbidden");
+await rejects(b.adminListGiftCodes(), "forbidden", "client gift codes forbidden");
+await rejects(b.adminSetGiftCodeName("DEM02026XMA2", "Eva"), "forbidden", "client gift name forbidden");
 await rejects(b.requestCourse("nope", ""), "invalid-input", "unknown course");
 await rejects(b.requestCourse(CID, "x".repeat(501)), "invalid-input", "long message");
 await rejects(b.saveProgress(CID, L0, 50), "forbidden", "save without enrollment");
@@ -80,6 +82,12 @@ await rejects(b.signIn({ email: "new@client.de", password: "x" }), "invalid-cred
 await rejects(b.deleteMyAccount(), "not-signed-in", "deleteMyAccount needs session");
 await b.signIn({ email: "admin@jar-medical.tech", password: "x" });
 const adminMe = await b.getMyProfile();
+// Names on gift codes: trimmed, removable, at most 40 characters.
+ok((await b.adminSetGiftCodeName("DEM02026XMA2", "  Eva   Maria ")) === "Eva Maria", "gift name trimmed");
+ok((await b.adminListGiftCodes())[0].codes.find((c) => c.code === "DEM02026XMA2").recipient === "Eva Maria", "gift name stored");
+ok((await b.adminSetGiftCodeName("DEM02026XMA2", " ")) === null, "gift name removed");
+await rejects(b.adminSetGiftCodeName("DEM02026XMA2", "x".repeat(41)), "invalid-input", "gift name too long");
+await rejects(b.adminSetGiftCodeName("NOPE", "Eva"), "invalid-input", "unknown gift code");
 await rejects(b.adminDeleteClient(adminMe.id), "invalid-input", "admin cannot delete self via adminDeleteClient");
 const target = (await b.adminListClients()).find((c) => c.role === "client");
 await b.adminDeleteClient(target.id);

@@ -1,5 +1,5 @@
-// Admin console: stats, open course requests, and every client with per-course
-// grant / revoke controls.
+// Admin console: stats, open course requests, the names on gift codes, and every
+// client with per-course grant / revoke controls.
 import { backend, requireUser } from "../backend.js";
 import { PROFILE_EVENT } from "../profile-dialog.js";
 import { t, pick, onLangChange } from "../i18n.js";
@@ -8,7 +8,7 @@ import { COURSES, lessonCount } from "../catalog.js";
 import { el, replace, byId, errorBox, errorText, loadingLine, notice, formatDate, chip } from "../ui.js";
 
 const app = byId("app");
-const state = { ready: false, me: null, clients: [], requests: [], query: "", flash: null };
+const state = { ready: false, me: null, clients: [], requests: [], gifts: null, query: "", flash: null };
 
 mountLayout({ active: "admin" });
 
@@ -16,9 +16,11 @@ async function load(showLoading = true) {
   if (showLoading) replace(app, loadingLine());
   try {
     state.me = await requireUser({ role: "admin" });
-    const [clients, requests] = await Promise.all([backend.adminListClients(), backend.adminListRequests()]);
+    const [clients, requests, gifts] = await Promise.all([backend.adminListClients(), backend.adminListRequests(),
+      backend.adminListGiftCodes().catch((e) => { console.error("gift codes", e); return e; })]); // the rest of the page works without them
     state.clients = clients;
     state.requests = requests;
+    state.gifts = gifts;
     state.ready = true;
     render();
   } catch (e) {
@@ -172,6 +174,73 @@ function clientRows() {
     COURSES.map((course) => courseCell(c, course))));
 }
 
+const giftLink = (code) => new URL("../weihnachten/#c=" + encodeURIComponent(code), location.href).href;
+const giftCode = (code) => "JAR-" + code.replace(/(.{4})(?=.)/g, "$1-");
+
+function giftStatus(batch, code) {
+  if (code.redeemed_count >= batch.max_redemptions) return chip("ok", t("gift_used"));
+  if (!batch.active) return chip("declined", t("gift_off"));
+  if (batch.expires_at && new Date(batch.expires_at) <= new Date()) return chip("declined", t("gift_expired"));
+  return chip("pending", t("gift_open"));
+}
+
+// One code: the name is saved on its own, so that names typed into other rows stay.
+function giftRow(batch, code) {
+  const shown = giftCode(code.code);
+  const input = el("input", { type: "text", value: code.recipient || "", maxlength: 40, autocomplete: "off", "aria-label": t("gift_name_label", { code: shown }) });
+  const save = el("button", { class: "btn btn-primary btn-small", type: "submit", disabled: true }, t("btn_save"));
+  const same = () => input.value.trim().replace(/\s+/g, " ") === (code.recipient || "");
+  input.addEventListener("input", () => { save.disabled = same(); });
+  const form = el("form", { class: "gift-name field" }, input, save);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (same()) return;
+    save.disabled = input.readOnly = true;
+    save.setAttribute("aria-busy", "true");
+    try {
+      code.recipient = await backend.adminSetGiftCodeName(code.code, input.value);
+      input.value = code.recipient || "";
+      save.textContent = t("gift_saved_short"); // the message box may be out of sight
+      setTimeout(() => { save.textContent = t("btn_save"); }, 2000);
+      showStatus("success", code.recipient ? t("gift_saved", { code: shown, name: code.recipient }) : t("gift_removed", { code: shown }));
+    } catch (e) {
+      save.disabled = false;
+      showStatus("error", errorText(e));
+    }
+    input.readOnly = false;
+    save.removeAttribute("aria-busy");
+  });
+  const copy = el("button", { class: "btn btn-outline btn-small", type: "button" }, t("gift_link"));
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(giftLink(code.code));
+      copy.textContent = t("gift_link_copied");
+      setTimeout(() => { copy.textContent = t("gift_link"); }, 2000);
+    } catch {
+      showStatus("error", t("gift_link_failed", { link: giftLink(code.code) }));
+    }
+  });
+  return el("tr", {},
+    el("td", { class: "nowrap" }, el("code", {}, shown)),
+    el("td", {}, form),
+    el("td", {}, batch.label, el("span", { class: "cell-sub cell-line" }, t("gift_minutes", { n: batch.minutes }),
+      batch.expires_at ? " · " + t("gift_until", { date: formatDate(batch.expires_at) }) : null)),
+    el("td", {}, giftStatus(batch, code)),
+    el("td", {}, copy));
+}
+
+function giftsSection() {
+  const rows = Array.isArray(state.gifts) ? state.gifts.flatMap((batch) => batch.codes.map((code) => giftRow(batch, code))) : [];
+  const body = !Array.isArray(state.gifts) ? notice("error", el("p", {}, errorText(state.gifts)))
+    : rows.length ? el("div", { class: "table-wrap table-wrap--tall" }, el("table", { class: "data-table" },
+      el("thead", {}, el("tr", {}, [t("col_gift_code"), t("col_gift_name"), t("col_gift_batch"), t("col_status"), t("col_actions")]
+        .map((h) => el("th", { scope: "col" }, h)))),
+      el("tbody", {}, rows)))
+      : el("p", { class: "muted" }, t("admin_no_gifts"));
+  return el("section", { class: "dash-section", "aria-labelledby": "h-gifts" },
+    el("h2", { id: "h-gifts" }, t("admin_gifts")), el("p", { class: "muted" }, t("admin_gifts_hint")), body);
+}
+
 function clientsSection() {
   const tbody = el("tbody", {}, clientRows());
   const search = el("input", { id: "clientSearch", type: "search", value: state.query, autocomplete: "off" });
@@ -202,6 +271,7 @@ function render() {
     stats(),
     status,
     requestsSection(),
+    giftsSection(),
     clientsSection());
 }
 

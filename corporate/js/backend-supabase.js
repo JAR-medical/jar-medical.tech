@@ -352,5 +352,18 @@ export function createBackend(CONFIG, PortalError) {
       } catch { /* ignore */ }
       await run(sb.rpc("admin_delete_user", { p_user_id: userId }));
     },
+
+    // Gift codes live in the tables of the transcription backend; these two
+    // functions check the admin role themselves (Supabase migration
+    // admin_gift_code_names).
+    async adminListGiftCodes() {
+      return await run(sb.rpc("admin_list_gift_codes")) ?? [];
+    },
+
+    async adminSetGiftCodeName(code, name) {
+      const value = clean(name).replace(/\s+/g, " ");
+      if (value.length > 40) throw new PortalError("invalid-input");
+      return await run(sb.rpc("admin_set_gift_code_name", { p_code: code, p_name: value }));
+    },
   };
 }

@@ -169,6 +169,16 @@ export function createBackend(CONFIG, PortalError) {
     return p;
   }
 
+  // Example gift codes; older saved demo states have none yet.
+  const giftsOf = (s) => s.gifts ?? [{
+    id: "demo-gifts", label: "Weihnachten 2026", minutes: 1000, max_redemptions: 1, expires_at: null, active: true, created_at: daysAgo(1),
+    codes: [
+      { code: "DEM02026XMA1", recipient: "Anna", redeemed_count: 0 },
+      { code: "DEM02026XMA2", recipient: null, redeemed_count: 0 },
+      { code: "DEM02026XMA3", recipient: "Familie Huber", redeemed_count: 1 },
+    ],
+  }];
+
   const userOf = (p) => (p ? { id: p.id, email: p.email } : null);
 
   function emit(s) {
@@ -495,6 +505,24 @@ export function createBackend(CONFIG, PortalError) {
       s.progress = s.progress.filter((p) => p.user_id !== userId);
       s.apiKeys = keysOf(s).filter((k) => k.user_id !== userId);
       save(s);
+    },
+
+    async adminListGiftCodes() {
+      const s = load();
+      admin(s);
+      return clone(giftsOf(s));
+    },
+
+    async adminSetGiftCodeName(code, name) {
+      const s = load();
+      admin(s);
+      const value = String(name ?? "").trim().replace(/\s+/g, " ") || null;
+      s.gifts = giftsOf(s);
+      const row = s.gifts.flatMap((g) => g.codes).find((c) => c.code === code);
+      if (!row || (value && value.length > 40)) throw new PortalError("invalid-input");
+      row.recipient = value;
+      save(s);
+      return value;
     },
   };
 }
