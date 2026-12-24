@@ -11,5 +11,5 @@ window.JAR_XMAS = {
   MODEL_URL: "",
   DASHBOARD: "https://dashboard.jar-medical.tech/",
   // Folder with the film; may also be a full address, e.g. https://jar-weihnachten.pages.dev/media/
-  MEDIA: "https://jar-weihnachten.pages.dev/media/",
+  MEDIA: "https://jar-weihnachten.pages.dev/v2/",
 };
