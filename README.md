@@ -27,10 +27,10 @@ therefore not in the sitemap.
 with the credits of a gift code. It opens with `/weihnachten/#c=<code>`, is
 `noindex`, is linked from nowhere and is not in the sitemap. The value and the
 name of a code come from the Supabase function `gift_code_value`; names are
-set in the Freicodes app in the team Nextcloud. The film itself (770 MB) is not in
+set in the Freicodes app in the team Nextcloud. The film itself (about 950 MB) is not in
 this repo but in the Cloudflare Pages project `jar-weihnachten`; if it cannot be
 loaded, the page skips to the credits. Settings (credits per euro, link
-to the speech model) are in `weihnachten/config.js`; `app.js` is a bundle whose
+to the transcription model) are in `weihnachten/config.js`; `app.js` is a bundle whose
 source is in the team Nextcloud under 04 Code/Lokal (ohne GitHub)/Weihnachten 2026.
 
 `/info/` introduces the project through photographs, with transcription as the
