@@ -78,6 +78,14 @@ input::placeholder{color:rgb(201 203 198/.55)}
 #fin-help{font-size:clamp(13.5px,calc(var(--fw)*.0106),17px);color:#e6e2d6;max-width:54ch;text-wrap:balance;text-shadow:0 0 .8em rgb(0 0 0/.7)}
 #model{font-size:clamp(16px,calc(var(--fw)*.0148),26px);font-weight:500;letter-spacing:-.02em;color:#f3dfb4;max-width:34em;text-wrap:balance;text-shadow:0 0 .9em rgb(0 0 0/.7)}
 #model a{color:#fff;text-underline-offset:.24em;text-decoration-thickness:1px}
+/* what the credit is good for */
+#uses{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);width:min(860px,calc(var(--fw)*.8));border-top:1px solid rgb(243 223 180/.34);border-bottom:1px solid rgb(243 223 180/.34);text-align:left}
+#uses li{display:grid;align-content:start;gap:2px;padding:12px 18px 13px}
+#uses li+li{border-left:1px solid rgb(243 223 180/.34)}
+#uses b{font-size:clamp(15px,calc(var(--fw)*.0128),21px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+#uses span{font-size:clamp(13px,calc(var(--fw)*.0098),16px);line-height:1.35;color:#e6e2d6;text-shadow:0 0 .8em rgb(0 0 0/.7)}
+.fin-go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn.ghost{background:rgb(4 3 2/.35);box-shadow:inset 0 0 0 1px rgb(244 244 238/.6)}.btn.ghost:hover{background:var(--paper);color:#0b0f0b}
 .fin-links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 26px}
 
 /* controls: only when the mouse moves */
@@ -99,12 +107,20 @@ body.awake[data-state=film] #controls{opacity:1;pointer-events:auto}
 .tall #minutes{font-size:clamp(21px,6vw,30px)}
 .tall #fin-help{font-size:15px}
 .tall #model{font-size:18px}
-.tall .fin-in{gap:16px}
+.tall .fin-in{gap:14px;width:100%}
+.tall #uses{grid-template-columns:1fr;width:min(420px,100%)}
+.tall #uses li{padding:8px 2px}.tall #uses li+li{border-left:0;border-top:1px solid rgb(243 223 180/.34)}
+.tall #uses b{font-size:16px}.tall #uses span{font-size:14px}
+.tall .fin-go{width:min(420px,100%);flex-direction:column;gap:10px}
+.tall .fin-go .btn{min-height:50px}
 .tall #gate{padding:calc(env(safe-area-inset-top) + 48px) 22px calc(env(safe-area-inset-bottom) + 20px)}
 .tall #controls{left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);justify-content:center}
 .tall .ctl{min-height:44px}
 .tall #lang{top:calc(env(safe-area-inset-top) + 8px)}
+/* upright, but not much height: leave the golden figures their room */
+@media (max-height:820px){.tall #uses span{display:none}.tall .fin-in{gap:12px}}
+@media (max-height:740px){.tall #fin-help,.tall #model{display:none}.tall .fin-go .btn{min-height:46px}}
 @media (max-width:560px){.row{flex-direction:column;gap:10px}input{border-right:1px solid rgb(244 244 238/.42);flex:none;width:100%}.fin-links{gap:0 22px}}
 /* phone held sideways: little height */
-@media (max-height:480px){#finale{padding-top:14px;padding-bottom:10px}#fin-help{display:none}.fin-in{gap:6px}.btn{min-height:44px}#crystal{width:84px}.gate-in{gap:10px}h1{font-size:30px}}
+@media (max-height:480px){#finale{padding-top:14px;padding-bottom:10px}#fin-help,#model,#uses span{display:none}#uses li{padding:5px 14px}.fin-go .btn{min-height:40px}.link{min-height:30px;padding:4px 2px}.fin-in{gap:6px}.btn{min-height:44px}#crystal{width:84px}.gate-in{gap:10px}h1{font-size:30px}}
 @media (prefers-reduced-motion:reduce){#crystal g.turn{animation:none}#crystal path{transition:none}}

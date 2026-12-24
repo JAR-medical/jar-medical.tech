@@ -32,6 +32,13 @@ this repo but in the Cloudflare Pages project `jar-weihnachten`; if it cannot be
 loaded, the page skips to the credits. Settings (credits per euro, link
 to the transcription model) are in `weihnachten/config.js`; `app.js` is a bundle whose
 source is in the team Nextcloud under 04 Code/Lokal (ohne GitHub)/Weihnachten 2026.
+The last picture also says what the credit is good for (hours of dictation, from
+`CENTS_PER_HOUR`) and links to `/auris/` (`AURIS_URL`).
+
+`/auris/` is the product page of JAR Auris, the dictation app for macOS, Windows, Linux
+and Android. The download buttons point to the latest release of JAR-medical/jar-compute;
+Android links to the instructions there, because no release contains an APK. The hours per
+euro use the price of JAR Hypo. The app pictures show the real app with sample data.
 
 `/info/` introduces the project through photographs, with transcription as the
 focus, early partner logos and live-demo links, and links to the sector pages.
