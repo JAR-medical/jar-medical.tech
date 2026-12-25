@@ -1,0 +1,31 @@
+--- a/js/pages/overview.js
++++ b/js/pages/overview.js
+@@ -15,6 +15,20 @@
+     el("span", { class: "portal__text" }, el("strong", {}, name), el("span", { class: "muted" }, text), status), icon("external"));
+ }
+ 
++function aurisAnnouncement() {
++  const url = `${CONFIG.MAIN_SITE_URL}/auris/`;
++  const link = { target: "_blank", rel: "noopener" };
++  return el("section", { class: "card", "aria-labelledby": "auris-title" },
++    el("div", { class: "row row--between" },
++      el("div", {},
++        el("div", { class: "row" }, el("h2", { id: "auris-title" }, "JAR Auris"), tag("ok", tr("Neu", "New"))),
++        el("p", { class: "muted" }, tr("Diktieren Sie direkt in das Textfeld, in dem Ihr Cursor steht.",
++          "Dictate directly into the text field where your cursor is."))),
++      el("div", { class: "row" },
++        el("a", { ...link, class: "btn btn--primary", href: `${url}#download` }, tr("App herunterladen", "Download app")),
++        el("a", { ...link, class: "btn", href: url }, tr("Über JAR Auris", "About JAR Auris")))));
++}
++
+ export function overviewPage({ state, go }) {
+   const node = el("div", { class: "stack" });
+   let request = 0;
+@@ -58,6 +72,7 @@
+     const corp = state.corporate;
+     const res = state.research;
+     fill(node,
++      aurisAnnouncement(),
+       hero,
+       el("div", { class: "grid grid--kpi" },
+         kpi("time", tr("Minuten", "Minutes"), failed ? "–" : num(current.seconds / 60), trend(change(current.seconds, previous.seconds), days)),
