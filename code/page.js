@@ -38,6 +38,7 @@
       "step.sign": "Anmelden", "step.sign.text": "Im J.A.R. Dashboard mit Google, GitHub oder E-\u2060Mail. Das Konto kostet nichts.",
       "step.redeem": "Einlösen", "step.redeem.text": "Ihr Code ist dort schon eingetragen. Ein Klick genügt.",
       "step.try": "Ausprobieren", "step.try.text": "Im Playground hineinsprechen oder eine Aufnahme hochladen.",
+      "step.try.models": "Im Playground ein Modell wählen, dann hineinsprechen oder eine Aufnahme hochladen.",
       "step.app": "Diktieren", "step.app.text": "JAR Auris herunterladen und mit demselben Konto anmelden.",
       "auris.too": "Das Guthaben gilt auch für JAR Auris, unsere Diktier-App. Sie speichert zurzeit jede Aufnahme mit dem Text.",
       "auris.only": "JAR Auris speichert zurzeit jede Aufnahme mit dem Text.", "auris.link": "JAR Auris ansehen",
@@ -78,6 +79,7 @@
       "step.sign": "Sign in", "step.sign.text": "To the J.A.R. dashboard with Google, GitHub or email. The account is free.",
       "step.redeem": "Redeem", "step.redeem.text": "Your code is already filled in there. One click is enough.",
       "step.try": "Try it", "step.try.text": "Speak in the playground or upload a recording.",
+      "step.try.models": "Choose a model in the playground, then speak or upload a recording.",
       "step.app": "Dictate", "step.app.text": "Download JAR Auris and sign in with the same account.",
       "auris.too": "The credit is also valid for JAR Auris, our dictation app. For now it stores every recording with its text.",
       "auris.only": "For now JAR Auris stores every recording with its text.", "auris.link": "See JAR Auris",
@@ -183,7 +185,7 @@
     $("worth").hidden = $("more").hidden = !ok;
     if (ok) {
       $("worth").replaceChildren(...worth());
-      $("steps").replaceChildren(...["sign", "redeem", gift.dashboard ? "try" : "app"].map((k) => pair("li", t(`step.${k}`), t(`step.${k}.text`))));
+      $("steps").replaceChildren(...["sign", "redeem", gift.dashboard ? "try" : "app"].map((k) => pair("li", t(`step.${k}`), t(k === "try" && C.MODELS.length ? "step.try.models" : `step.${k}.text`))));
       $("rules").replaceChildren(...["patients", "others", "read", "age"].map((k) => pair("li", t(`rule.${k}`), t(`rule.${k}.text`))));
       $("auris").hidden = !gift.auris;
       $("auris").firstElementChild.textContent = t(gift.dashboard ? "auris.too" : "auris.only");
