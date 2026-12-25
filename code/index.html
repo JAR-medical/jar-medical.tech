@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ihr Guthaben · J.A.R. Medical</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e1013">
+<meta name="description" content="Einen Gutscheincode von J.A.R. Medical ansehen und einlösen.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://kocfxyrqajrleihfbevq.supabase.co; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../assets/favicon.svg?v=0bb7a7c1" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png?v=b4c849a5" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=3d13811c">
+<link rel="stylesheet" href="../assets/site.css?v=ddd19802">
+<link rel="stylesheet" href="style.css?v=1c91de6e">
+</head>
+<body data-state="checking">
+<header class="top night">
+  <div class="wrap top__in">
+    <a class="top__logo" href="../" data-label="home" aria-label="JAR Medical: zur Startseite"><img src="../assets/logo/jar-logo-dark.svg" alt="" width="138" height="34"></a>
+    <button class="top__lang" id="lang" type="button"></button>
+  </div>
+</header>
+
+<canvas id="dots" class="dots" aria-hidden="true"></canvas>
+
+<main id="main">
+  <div class="wrap gift">
+    <div class="gift__text" id="status" aria-live="polite">
+      <p class="label" id="kicker"></p>
+      <h1 id="title"></h1>
+      <p class="lead" id="lead"></p>
+    </div>
+
+    <div class="gift__go" id="go" hidden>
+      <a class="btn btn--primary" id="cta" rel="noreferrer"><span></span><span class="btn__arrow" aria-hidden="true">→</span></a>
+      <button class="btn btn--ghost" id="again" type="button" data-t="again" hidden></button>
+      <button class="btn btn--ghost" id="copy" type="button" hidden></button>
+    </div>
+
+    <form id="form" class="gift__form" hidden>
+      <label for="code" id="form-label"></label>
+      <div class="gift__row">
+        <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="JAR-XXXX-XXXX-XXXX" maxlength="24" aria-describedby="hint">
+        <button class="btn btn--primary" id="open" type="submit" data-t="form.open"></button>
+      </div>
+      <p id="hint" class="gift__hint" role="alert"></p>
+    </form>
+
+    <dl class="worth" id="worth" hidden></dl>
+  </div>
+
+  <section class="more" id="more" aria-labelledby="h-steps" hidden>
+    <div class="wrap more__in">
+      <div>
+        <h2 id="h-steps" data-t="steps.title"></h2>
+        <ol class="steps" id="steps"></ol>
+        <p class="more__auris" id="auris" hidden><span></span> <a></a></p>
+      </div>
+      <div>
+        <h2 data-t="rules.title"></h2>
+        <ul class="rules" id="rules"></ul>
+      </div>
+    </div>
+  </section>
+
+  <noscript><div class="wrap gift"><h1>Für diese Seite brauchen Sie JavaScript.</h1><p class="lead">Ihr Code gilt auch ohne sie: Melden Sie sich im <a href="https://dashboard.jar-medical.tech/">J.A.R. Dashboard</a> an und geben Sie ihn dort unter „Guthaben“ ein.</p></div></noscript>
+</main>
+
+<footer class="wrap foot"><a href="../impressum.html" data-t="foot.imprint"></a><a href="../datenschutz.html" data-t="foot.privacy"></a><a href="../nutzungsbedingungen.html" data-t="foot.terms"></a></footer>
+
+<script src="config.js?v=e2190653"></script>
+<script src="logic.js?v=bd8360e2"></script>
+<script src="page.js?v=1073fc85"></script>
+</body>
+</html>

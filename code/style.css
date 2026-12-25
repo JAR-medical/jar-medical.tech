@@ -1,0 +1,60 @@
+/* The gift-code page. Colours, type and buttons come from assets/site.css. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+main{flex:1}
+[hidden]{display:none!important}
+
+.top{background:var(--night);color:var(--paper)}
+.top__in{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding-top:env(safe-area-inset-top)}
+.top__logo{display:block;padding:8px 0}
+.top__lang{min-height:44px;padding:0 0 0 16px;border:0;background:none;color:var(--hell-2);font:400 13px/1 var(--mono);cursor:pointer}
+.top__lang:hover{color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+
+.dots{width:100%;height:clamp(190px,36vh,360px);background:var(--night)}
+
+.gift{padding-top:clamp(28px,5vh,56px);padding-bottom:clamp(32px,6vh,64px)}
+.gift h1{margin:12px 0 0;max-width:18ch;font-size:clamp(2.1rem,5.6vw,4.2rem);line-height:1;letter-spacing:-.04em}
+.gift .lead{margin-top:16px;max-width:52ch}
+.gift__go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.gift__go .btn{justify-content:center}
+.gift__form{margin-top:28px;max-width:560px}
+.gift__form label{display:block;margin-bottom:8px;font-size:var(--t-text);color:var(--text-2)}
+.gift__row{display:flex;gap:12px}
+.gift__row input{flex:1;min-width:0;min-height:46px;padding:0 14px;border:1px solid var(--line-strong);border-radius:0;background:#fff;color:var(--ink);font:400 16px/1 var(--mono);letter-spacing:.02em}
+.gift__row input:focus{outline:2px solid var(--cobalt);outline-offset:0;border-color:var(--cobalt)}
+.gift__hint{margin:10px 0 0;font-size:var(--t-text);color:#a02c10}
+.gift__hint:empty{display:none}
+.gift__go:not([hidden]) + .gift__form{margin-top:40px}
+
+.worth{display:grid;margin:clamp(28px,5vh,48px) 0 0;border-top:1px solid var(--line)}
+.worth>div{padding:16px 0;border-bottom:1px solid var(--line)}
+.worth dt{font-size:var(--t-h3);font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.worth dd{margin:4px 0 0;font-size:var(--t-text);color:var(--text-2)}
+
+.more{background:var(--surface);border-top:1px solid var(--line);padding:clamp(40px,7vh,72px) 0}
+.more__in{display:grid;gap:48px}
+.more h2{font-size:var(--t-h2s);line-height:1.1}
+.steps,.rules{list-style:none;margin:20px 0 0;padding:0}
+.steps li,.rules li{padding:14px 0;border-top:1px solid var(--line-strong);font-size:var(--t-text);line-height:1.5}
+.steps li{counter-increment:step;position:relative;padding-left:40px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:14px;font-family:var(--mono);color:var(--cobalt)}
+.steps b,.rules b{display:block;font-weight:600}
+.steps span,.rules span{color:var(--text-2)}
+.more__auris{margin:0;padding-top:14px;border-top:1px solid var(--line-strong);font-size:var(--t-text);color:var(--text-2)}
+.more__auris a,.foot a{text-underline-offset:3px}
+
+.foot{display:flex;flex-wrap:wrap;gap:4px 24px;padding-top:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));font-size:var(--t-klein);color:var(--muted)}
+.foot a{padding:8px 0}
+
+@media (min-width:760px){
+  .worth{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;border-bottom:1px solid var(--line)}
+  .worth>div{padding:20px 24px;border-bottom:0;border-left:1px solid var(--line)}
+  .worth>div:first-child{padding-left:0;border-left:0}
+  .more__in{grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,96px)}
+}
+@media (max-width:520px){
+  .gift__go .btn,.gift__row .btn{width:100%}
+  .gift__row{flex-direction:column}
+  .gift__row .btn{justify-content:center}
+  .dots{height:clamp(150px,25vh,220px)}
+}
+@media (max-height:520px) and (orientation:landscape){.dots{height:140px}}

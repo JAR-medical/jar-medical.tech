@@ -32,8 +32,20 @@ this repo but in the Cloudflare Pages project `jar-weihnachten`; if it cannot be
 loaded, the page skips to the credits. Settings (credits per euro, link
 to the transcription model) are in `weihnachten/config.js`; `app.js` is a bundle whose
 source is in the team Nextcloud under 04 Code/Lokal (ohne GitHub)/Weihnachten 2026.
-The last picture also says what the credit is good for (hours of dictation, from
-`CENTS_PER_HOUR`) and links to `/auris/` (`AURIS_URL`).
+The last picture leads to the dashboard, where people sign in and redeem the code, and says
+what the credit is good for. A code that pays for the dashboard (service `eu`) shows the hours
+with the models in `MODELS`; `MODELS: []` names none. A code for the app only (service
+`compute`) shows hours of dictation, from `CENTS_PER_HOUR`. `/auris/` (`AURIS_URL`) comes second.
+To look at the last picture locally, open `/weihnachten/?euro=30#c=TESTK7QM4XPA` on localhost
+and run `__x.start(105)` in the console; `&status=used|expired|invalid` and `&services=compute`
+show the other cases.
+
+`/code/` is the gift-code page without Christmas, for the time after the film. It takes the
+same link (`/code/#c=<code>`), asks the same function and leads to the dashboard. It redeems
+nothing itself. It is `noindex`, is linked from nowhere and is not in the sitemap. Settings are
+in `code/config.js` and have to match `weihnachten/config.js` (`tests/code.test.mjs` compares
+them). The Freicodes app decides which page a card links to: `GREETING_PAGE` in
+`js/freicodes.js`.
 
 `/auris/` is the product page of JAR Auris, the dictation app for macOS, Windows, Linux
 and Android. The download buttons point to the latest release of JAR-medical/jar-compute;
