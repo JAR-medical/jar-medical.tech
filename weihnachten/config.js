@@ -11,7 +11,7 @@ window.JAR_XMAS = {
   MODEL_URL: "",
   // Product page of the app the credit pays for. Without an address, the last picture doesn't show what the credit is good for.
   AURIS_URL: "https://jar-medical.tech/auris/",
-  // What an hour of dictation costs there, in euro cents (JAR Hypo). Turns the value into hours.
+  // What an hour of dictation costs there, in euro cents. Turns the value into hours.
   CENTS_PER_HOUR: 19,
   DASHBOARD: "https://dashboard.jar-medical.tech/",
   // Folder with the film; may also be a full address, e.g. https://jar-weihnachten.pages.dev/media/

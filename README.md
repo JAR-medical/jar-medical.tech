@@ -38,7 +38,7 @@ The last picture also says what the credit is good for (hours of dictation, from
 `/auris/` is the product page of JAR Auris, the dictation app for macOS, Windows, Linux
 and Android. The download buttons point to the latest release of JAR-medical/jar-compute;
 Android links to the instructions there, because no release contains an APK. The hours per
-euro use the price of JAR Hypo. The app pictures show the real app with sample data.
+euro use the price of an hour of dictation, €0.19. The app pictures show the real app with sample data.
 
 `/info/` introduces the project through photographs, with transcription as the
 focus, early partner logos and live-demo links, and links to the sector pages.
