@@ -9,9 +9,16 @@ window.JAR_XMAS = {
   CREDITS_PER_EURO: 10,
   // Page of the speech model. As soon as an address stands here, the last picture links to it.
   MODEL_URL: "",
-  // Product page of the app the credit pays for. Without an address, the last picture doesn't show what the credit is good for.
+  // What a code pays for in the dashboard ("EU-DSGVO-API" in the Freicodes app): names and the price of an hour in euro
+  // cents, as in the dashboard. Empty ([]): the last picture names no model. Only name what can be used there.
+  MODELS: [
+    { name: "JAR hypo", cents: 19, de: "Unser kleines Modell, für Aufnahmen in guter Qualität.", en: "Our small model, for recordings of good quality." },
+    { name: "JAR hyper", cents: 39, de: "Unser größtes und genauestes Modell.", en: "Our largest and most accurate model." },
+  ],
+  // Product page of the dictation app. Shown if the code pays for it ("JAR Compute"): small next to the dashboard, or
+  // as the second button if the code is for the app only. Without an address there is no link.
   AURIS_URL: "https://jar-medical.tech/auris/",
-  // What an hour of dictation costs there, in euro cents. Turns the value into hours.
+  // What an hour costs where no model is named, in euro cents. Turns the value into hours.
   CENTS_PER_HOUR: 19,
   DASHBOARD: "https://dashboard.jar-medical.tech/",
   // Folder with the film; may also be a full address, e.g. https://jar-weihnachten.pages.dev/media/
