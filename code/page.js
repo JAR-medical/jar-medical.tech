@@ -13,7 +13,7 @@
       label: "Gutscheincode", for: "Für {name}",
       "checking.title": "Einen Moment.", "checking.lead": "Wir sehen nach, was Ihr Code wert ist.",
       "ok.title": "{euro} Guthaben, geschenkt.",
-      "ok.models": "Für unsere Spracherkennung auf Deutsch, mit {models}.", "ok.plain": "Für unsere Spracherkennung auf Deutsch.",
+      "ok.models": "Für unsere Spracherkennung auf Deutsch. Welche Modelle schon verfügbar sind, sehen Sie im Dashboard.", "ok.plain": "Für unsere Spracherkennung auf Deutsch.",
       "ok.auris": "Zum Diktieren mit JAR Auris, unserer App für Computer und Android-Handy.",
       "used.title": "Dieser Code ist aufgebraucht.",
       "used.lead": "Er wurde so oft eingelöst, wie es geht. Haben Sie ihn selbst eingelöst, liegt das Guthaben in Ihrem Konto. Sonst fragen Sie die Person, von der Sie ihn haben.",
@@ -33,12 +33,12 @@
       credits: "{n} Credits", "credits.text": "So steht das Guthaben im Dashboard.",
       with: "{t} mit {m}", or: "oder {t} mit {m}", audio: "{t} Aufnahme", "audio.text": "Nach den Freiminuten, die jedes Konto im Monat hat.",
       dictate: "{t} diktieren", "dictate.text": "Gezählt wird nur die Zeit, in der Sie sprechen.",
-      hours: "{n} Stunden", hour: "1 Stunde", minutes: "{n} Minuten", and: "und",
+      hours: "{n} Stunden", hour: "1 Stunde", minutes: "{n} Minuten",
       "steps.title": "So geht es weiter",
       "step.sign": "Anmelden", "step.sign.text": "Im J.A.R. Dashboard mit Google, GitHub oder E-\u2060Mail. Das Konto kostet nichts.",
       "step.redeem": "Einlösen", "step.redeem.text": "Ihr Code ist dort schon eingetragen. Ein Klick genügt.",
       "step.try": "Ausprobieren", "step.try.text": "Im Playground hineinsprechen oder eine Aufnahme hochladen.",
-      "step.try.models": "Im Playground ein Modell wählen, dann hineinsprechen oder eine Aufnahme hochladen.",
+      "step.try.models": "Im Playground ein verfügbares Modell wählen, dann hineinsprechen oder eine Aufnahme hochladen.",
       "step.app": "Diktieren", "step.app.text": "JAR Auris herunterladen und mit demselben Konto anmelden.",
       "auris.too": "Das Guthaben gilt auch für JAR Auris, unsere Diktier-App. Sie speichert zurzeit jede Aufnahme mit dem Text.",
       "auris.only": "JAR Auris speichert zurzeit jede Aufnahme mit dem Text.", "auris.link": "JAR Auris ansehen",
@@ -54,7 +54,7 @@
       label: "Gift code", for: "For {name}",
       "checking.title": "One moment.", "checking.lead": "We are looking up what your code is worth.",
       "ok.title": "{euro} of credit, a gift.",
-      "ok.models": "For our German speech recognition, with {models}.", "ok.plain": "For our German speech recognition.",
+      "ok.models": "For our German speech recognition. The dashboard shows which models are already available.", "ok.plain": "For our German speech recognition.",
       "ok.auris": "For dictating with JAR Auris, our app for computers and Android phones.",
       "used.title": "This code is used up.",
       "used.lead": "It has been redeemed as often as it can be. If you redeemed it yourself, the credit is in your account. If not, ask the person who gave it to you.",
@@ -74,12 +74,12 @@
       credits: "{n} credits", "credits.text": "This is how the dashboard shows your credit.",
       with: "{t} with {m}", or: "or {t} with {m}", audio: "{t} of audio", "audio.text": "On top of the free minutes every account has each month.",
       dictate: "{t} of dictation", "dictate.text": "Only the time you speak counts.",
-      hours: "{n} hours", hour: "1 hour", minutes: "{n} minutes", and: "and",
+      hours: "{n} hours", hour: "1 hour", minutes: "{n} minutes",
       "steps.title": "What happens next",
       "step.sign": "Sign in", "step.sign.text": "To the J.A.R. dashboard with Google, GitHub or email. The account is free.",
       "step.redeem": "Redeem", "step.redeem.text": "Your code is already filled in there. One click is enough.",
       "step.try": "Try it", "step.try.text": "Speak in the playground or upload a recording.",
-      "step.try.models": "Choose a model in the playground, then speak or upload a recording.",
+      "step.try.models": "Choose an available model in the playground, then speak or upload a recording.",
       "step.app": "Dictate", "step.app.text": "Download JAR Auris and sign in with the same account.",
       "auris.too": "The credit is also valid for JAR Auris, our dictation app. For now it stores every recording with its text.",
       "auris.only": "For now JAR Auris stores every recording with its text.", "auris.link": "See JAR Auris",
@@ -162,7 +162,7 @@
     $("kicker").textContent = ok && gift.name ? t("for", { name: gift.name }) : t("label");
     $("title").textContent = t(`${s}.title`, { euro: ok ? L.euro(gift.cents, lang).replace(" ", "\u00a0") : "" });
     $("lead").textContent = !ok ? t(`${s}.lead`) : !gift.dashboard ? t("ok.auris")
-      : C.MODELS.length ? t("ok.models", { models: C.MODELS.map((m) => m.name.replace(" ", "\u00a0")).join(` ${t("and")} `) }) : t("ok.plain");
+      : t(C.MODELS.length ? "ok.models" : "ok.plain");
 
     $("form").hidden = !["none", "broken", "invalid", "expired", "used"].includes(s);
     if (!$("form").hidden) {

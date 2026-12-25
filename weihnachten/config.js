@@ -10,7 +10,7 @@ window.JAR_XMAS = {
   // Page of the speech model. As soon as an address stands here, the last picture links to it.
   MODEL_URL: "",
   // What a code pays for in the dashboard ("EU-DSGVO-API" in the Freicodes app): names and the price of an hour in euro
-  // cents, as in the dashboard. Empty ([]): the last picture names no model. Only name what can be used there.
+  // cents, as in the dashboard. Empty ([]): the last picture names no model. It says that the dashboard shows which of them are available.
   MODELS: [
     { name: "JAR hypo", cents: 19, de: "Unser kleines Modell, für Aufnahmen in guter Qualität.", en: "Our small model, for recordings of good quality." },
     { name: "JAR hyper", cents: 39, de: "Unser größtes und genauestes Modell.", en: "Our largest and most accurate model." },
