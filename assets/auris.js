@@ -35,6 +35,20 @@
     }
   }
 
+  /* ---- Gutscheincode aus dem Link (#c=...) an das Dashboard weitergeben ----
+     Er bleibt nur in diesem Tab, auch wenn jemand die Sprache wechselt. */
+  if (window.location) {
+    var code = /^#c=([0-9A-Za-z-]{12,24})$/.exec(location.hash), CODE = 'jar.code';
+    try {
+      if (code) sessionStorage.setItem(CODE, code[1]);
+      code = sessionStorage.getItem(CODE);
+    } catch (e) { code = code && code[1]; }
+    if (/^#c=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    if (code) document.querySelectorAll('a[href="https://dashboard.jar-medical.tech/"]').forEach(function (a) {
+      a.href += '#c=' + code;
+    });
+  }
+
   /* ---- Film: spielt nur auf Knopfdruck ---- */
   var film = $('#film-video');
   if (film) {
