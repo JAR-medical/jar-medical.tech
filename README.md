@@ -47,6 +47,9 @@ in `code/config.js` and have to match `weihnachten/config.js` (`tests/code.test.
 them). The Freicodes app decides which page a card links to: `GREETING_PAGE` in
 `js/freicodes.js`.
 
+`/produkte.html` lists J.A.R. Medical's products (JAR Auris, speech recognition, the dashboard/API
+and the situation map) and is linked as **Produkte / Products** in the top navigation.
+
 `/auris/` is the product page of JAR Auris, the dictation app for macOS, Windows, Linux
 and Android. The download buttons point to the latest release of JAR-medical/jar-compute;
 Android links to the instructions there, because no release contains an APK. The hours per

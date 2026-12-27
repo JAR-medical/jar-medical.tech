@@ -90,7 +90,7 @@ test('all main public pages include the shared campaign assets', () => {
   // Unterseiten seit 07./08.12.2026, Presse seit 14.12.2026) tragen das
   // Kampagnen-Banner nicht: die Abstimmung endete am 09.11.2026 und wurde dort
   // nicht uebernommen.
-  const neuesDesign = ['index.html', 'sprachmodell.html', 'lagebild.html',
+  const neuesDesign = ['index.html', 'produkte.html', 'sprachmodell.html', 'lagebild.html',
     'team.html', 'katastrophenschutz.html', 'rettungsdienst.html',
     'krankenhaus.html', 'pflegedienst.html',
     'get-involved.html', 'presse.html'];
