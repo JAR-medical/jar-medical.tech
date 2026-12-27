@@ -13,7 +13,7 @@ test('the page offers macOS, Windows, Linux and Android', () => {
 });
 
 test('limits, storage of recordings and missing certificates stay on the page', () => {
-  for (const text of ['Diktieren Sie keine Patientendaten', 'kein Medizinprodukt', 'Wir speichern jede Aufnahme', 'noch kein Apple-Zertifikat', 'noch kein Microsoft-Zertifikat']) assert.ok(html.includes(text), text);
+  for (const text of ['Diktieren Sie keine Patientendaten', 'kein Medizinprodukt', 'Wir speichern sie mit dem Text', 'nutzungsbedingungen.html', 'noch kein Apple-Zertifikat', 'noch kein Microsoft-Zertifikat']) assert.ok(html.includes(text), text);
 });
 
 test('no id is used twice', () => {
