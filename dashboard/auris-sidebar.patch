@@ -1,0 +1,307 @@
+diff --git a/css/app.css b/css/app.css
+index 7077371..ab83fdf 100644
+--- a/css/app.css
++++ b/css/app.css
+@@ -218,6 +218,22 @@ code,pre{font-family:var(--mono);font-size:13.5px}
+ .facts dt{color:var(--muted)}
+ .facts dd{color:var(--ink);overflow-wrap:anywhere}
+ .links{display:grid;gap:10px}
++
++/* ── JAR Auris ── */
++.auris-hero{padding:26px 28px;background:var(--cobalt) url(../assets/dots-j.svg) right 24px center/140px no-repeat}
++.auris-hero__body{display:grid;gap:12px;max-width:62ch}
++.auris-hero__body h2{font-size:24px}
++.auris-hero__ghost{background:transparent;border-color:rgb(255 255 255/.55);color:var(--white);gap:8px}
++.auris-hero__ghost:hover{background:rgb(255 255 255/.12);border-color:var(--white)}
++.auris-hero__ghost .icon{width:15px;height:15px}
++.auris-os{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border:1px solid var(--line);background:var(--paper)}
++.auris-os.is-current{border-color:var(--cobalt);box-shadow:inset 0 3px var(--cobalt);background:var(--white)}
++.auris-os__tag{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
++.auris-os h3{font-size:19px}
++.auris-os__list{display:grid;gap:6px;padding-left:16px;list-style:square;color:var(--text);font-size:14.5px}
++.auris-os .actions{margin-top:4px}
++.auris-os .hint{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:13.5px}
++.auris-bar{padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+ .dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:22px 24px 24px;border:1px solid var(--ink);background:var(--white);color:var(--text)}
+ .dialog::backdrop{background:rgb(11 15 11/.5)}
+ .dialog header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+@@ -331,6 +347,7 @@ audio{width:100%;height:40px}
+   .hero{padding:18px 14px 10px}
+   .hero__head,.card__head{flex-wrap:wrap}
+   .hero__empty{background-position:right -30px bottom -20px;background-size:150px}
++  .auris-hero{padding:20px 16px;background-image:none}
+   .card{padding:16px}
+   .kpi{padding:14px}
+   .kpi__icon{margin-bottom:6px}
+diff --git a/js/app.js b/js/app.js
+index 6f02bde..0096dfa 100644
+--- a/js/app.js
++++ b/js/app.js
+@@ -6,6 +6,7 @@ import { tr, getLang, setLang, onLangChange } from "./i18n.js";
+ import { el, fill, button, errorText, icon, notice, segmented } from "./ui.js";
+ import { authPage } from "./pages/auth.js";
+ import { overviewPage } from "./pages/overview.js";
++import { aurisPage } from "./pages/auris.js";
+ import { usagePage } from "./pages/usage.js";
+ import { keysPage } from "./pages/keys.js";
+ import { playgroundPage } from "./pages/playground.js";
+@@ -18,6 +19,7 @@ import { MODELS } from "./catalog.js";
+ 
+ const ROUTES = {
+   overview: { icon: "overview", page: overviewPage, title: () => tr("Übersicht", "Overview"), sub: () => tr("Nutzung und Zugänge auf einen Blick", "Usage and access at a glance") },
++  auris: { icon: "auris", page: aurisPage, title: () => "JAR Auris", sub: () => tr("Diktier-App für Computer und Android installieren", "Install the dictation app for desktop and Android") },
+   usage: { icon: "usage", page: usagePage, title: () => tr("Nutzung", "Usage"), sub: () => tr("Minuten und Anfragen im Einzelnen", "Minutes and requests in detail") },
+   keys: { icon: "key", page: keysPage, title: () => tr("API-Schlüssel", "API keys"), sub: () => tr("Zugang für Ihre Software", "Access for your software") },
+   playground: { icon: "play", page: playgroundPage, title: () => "Playground", sub: () => tr("Spracherkennung im Browser testen", "Try speech recognition in the browser") },
+@@ -127,7 +129,7 @@ function sidebar() {
+   return el("aside", { class: "side", id: "side" },
+     el("a", { class: "side__logo", href: "#overview" }, el("img", { src: "assets/logo/jar-logo.svg", alt: "J.A.R. Medical", width: 143, height: 35 })),
+     el("nav", { "aria-label": tr("Hauptmenü", "Main menu") },
+-      ["overview", "usage", "keys", "playground", "models", "docs", "billing"].filter((name) => ROUTES[name]).map(navItem),
++      ["overview", "auris", "usage", "keys", "playground", "models", "docs", "billing"].filter((name) => ROUTES[name]).map(navItem),
+       el("hr"),
+       external(`${CONFIG.CORPORATE_URL}/`, "corporate", "Corporate"),
+       external(`${CONFIG.RESEARCH_URL}/`, "research", "Research"),
+diff --git a/js/pages/auris.js b/js/pages/auris.js
+new file mode 100644
+index 0000000..2e2ef2d
+--- /dev/null
++++ b/js/pages/auris.js
+@@ -0,0 +1,192 @@
++// JAR Auris installation and setup page inside the logged-in dashboard.
++
++import { tr } from "../i18n.js";
++import { el, button, card, icon, notice, tag } from "../ui.js";
++import { CONFIG } from "../config.js";
++import { credit, quota } from "./usage-parts.js";
++
++const RELEASE_BASE = "https://github.com/JAR-medical/jar-compute/releases/latest/download";
++const REPO_URL = "https://github.com/JAR-medical/jar-compute";
++const ANDROID_GUIDE_URL = `${REPO_URL}#iphone-and-android`;
++const EXT = { target: "_blank", rel: "noopener" };
++
++function detectOs() {
++  const ua = typeof navigator !== "undefined" ? navigator.userAgent || "" : "";
++  const touch = typeof navigator !== "undefined" ? navigator.maxTouchPoints || 0 : 0;
++  if (/Android/i.test(ua)) return "android";
++  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && touch > 1)) return null;
++  if (/Macintosh|Mac OS X/i.test(ua)) return "mac";
++  if (/Windows/i.test(ua)) return "win";
++  if (/Linux/i.test(ua)) return "linux";
++  return null;
++}
++
++function platformCard({ id, detected, badge, name, sub, notes, primary, secondary, hint }) {
++  const isCurrent = detected === id;
++  return el("article", { class: `auris-os${isCurrent ? " is-current" : ""}` },
++    el("div", { class: "row row--between" },
++      el("span", { class: "auris-os__tag" }, badge),
++      isCurrent ? tag("ok", tr("Ihr System", "Your system")) : null),
++    el("h3", {}, name),
++    el("p", { class: "muted" }, sub),
++    el("ul", { class: "auris-os__list" }, notes.map((item) => el("li", {}, item))),
++    el("div", { class: "actions" },
++      el("a", { ...EXT, class: `btn${isCurrent ? " btn--primary" : ""}`, href: primary.href }, primary.label),
++      secondary ? el("a", { ...EXT, class: "link", href: secondary.href }, secondary.label) : null),
++    el("p", { class: "hint" }, hint));
++}
++
++export function aurisPage({ state, go }) {
++  const os = detectOs();
++  const siteUrl = `${CONFIG.MAIN_SITE_URL}/auris/`;
++  const q = quota(state.billing);
++  const left = credit(state.billing);
++
++  const platforms = [
++    {
++      id: "mac",
++      badge: "macOS 13+",
++      name: "macOS",
++      sub: tr("Apple Silicon (ab M1) oder Intel · Installer (.dmg)", "Apple Silicon (M1+) or Intel · Installer (.dmg)"),
++      notes: [
++        tr("Läuft in der Menüleiste", "Runs in the menu bar"),
++        tr("Fragt nach Mikrofon und Bedienungshilfen, um Text einzufügen", "Asks for microphone and Accessibility access to insert text"),
++      ],
++      primary: {
++        label: tr("Für macOS laden (Apple Silicon)", "Download for macOS (Apple Silicon)"),
++        href: `${RELEASE_BASE}/JAR-Auris-macOS-arm64.dmg`,
++      },
++      secondary: {
++        label: tr("Intel-Macs (.dmg)", "Intel Macs (.dmg)"),
++        href: `${RELEASE_BASE}/JAR-Auris-macOS-x64.dmg`,
++      },
++      hint: tr(
++        "Noch kein Apple-Zertifikat: beim ersten Start über Systemeinstellungen → Datenschutz & Sicherheit → Dennoch öffnen.",
++        "Not Apple-notarized yet: on first launch open via System Settings → Privacy & Security → Open Anyway.",
++      ),
++    },
++    {
++      id: "win",
++      badge: "Windows 10 / 11",
++      name: "Windows",
++      sub: tr("64-Bit (x64) · Installer (.exe) ohne Admin-Rechte", "64-bit (x64) · Installer (.exe), no admin rights needed"),
++      notes: [
++        tr("Läuft im Infobereich der Taskleiste", "Runs in the taskbar notification area"),
++        tr("Startet auf Wunsch mit der Anmeldung", "Optionally starts at sign-in"),
++      ],
++      primary: {
++        label: tr("Für Windows laden (.exe)", "Download for Windows (.exe)"),
++        href: `${RELEASE_BASE}/JAR-Auris-Windows-x64.exe`,
++      },
++      hint: tr(
++        "Noch kein Microsoft-Zertifikat: bei Windows SmartScreen Weitere Informationen → Trotzdem ausführen wählen.",
++        "Not Microsoft-signed yet: if Windows SmartScreen warns, choose More info → Run anyway.",
++      ),
++    },
++    {
++      id: "linux",
++      badge: "Linux (x64 & ARM64)",
++      name: "Linux",
++      sub: tr("Ubuntu ab 22.04, Debian, Fedora · AppImage und .deb", "Ubuntu 22.04+, Debian, Fedora · AppImage and .deb"),
++      notes: [
++        tr("Für X11 und Wayland", "Works on X11 and Wayland"),
++        tr("Unter Wayland fragt der Desktop einmal nach Tastenkürzeln und Texteingabe", "On Wayland the desktop asks once for shortcuts and text input"),
++      ],
++      primary: {
++        label: tr("Für Linux laden (.AppImage)", "Download for Linux (.AppImage)"),
++        href: `${RELEASE_BASE}/JAR-Auris-Linux-x86_64.AppImage`,
++      },
++      secondary: {
++        label: tr("Debian / Ubuntu (.deb)", "Debian / Ubuntu (.deb)"),
++        href: `${RELEASE_BASE}/JAR-Auris-Linux-amd64.deb`,
++      },
++      hint: tr(
++        "AppImage mit chmod +x JAR-*.AppImage ausführbar machen und öffnen.",
++        "Make the AppImage executable with chmod +x JAR-*.AppImage before opening.",
++      ),
++    },
++    {
++      id: "android",
++      badge: "Android 13+",
++      name: "Android",
++      sub: tr("Installation von Hand (.apk), noch nicht im Play Store", "Manual install (.apk), not on the Play Store yet"),
++      notes: [
++        tr("Schwebender Knopf neben jedem Textfeld", "Floating button next to every text field"),
++        tr("Fragt nach Mikrofon und Bedienungshilfen, um Text einzufügen", "Asks for microphone and Accessibility access to insert text"),
++      ],
++      primary: {
++        label: tr("Anleitung für Android", "Android instructions"),
++        href: ANDROID_GUIDE_URL,
++      },
++      secondary: {
++        label: tr("Installationsseite ansehen", "View install page"),
++        href: `${siteUrl}#dl-android`,
++      },
++      hint: tr(
++        "Die Datei liegt auf GitHub; zum Laden ist dort ein kostenloses Konto nötig. Die Anleitung ist auf Englisch.",
++        "The package is hosted on GitHub and requires a free GitHub account to download.",
++      ),
++    },
++  ];
++
++  const matched = platforms.find((p) => p.id === os);
++  const accountSummary = left.cents
++    ? tr(`${q.label}. Zusätzlich ${left.euros} Guthaben (${left.hours} h bei 0,19 €/h).`, `${q.label}. Plus ${left.euros} credit (${left.hours} h at €0.19/h).`)
++    : tr(`${q.label}. Nach den Freiminuten kostet eine Stunde Diktat 0,19 € über JAR hypo.`, `${q.label}. After free minutes, dictation costs €0.19 per hour via JAR hypo.`);
++
++  const hero = el("section", { class: "hero auris-hero" },
++    el("div", { class: "auris-hero__body" },
++      el("div", { class: "row" },
++        el("h2", {}, "JAR Auris"),
++        tag("ok", "Version 1")),
++      el("p", {}, tr(
++        "Taste halten, sprechen, loslassen: Ihr Text steht dort, wo der Cursor ist – im Mailprogramm, im Browser oder in Notizen. Die App nutzt direkt dieses J.A.R.-Konto und Ihr Guthaben.",
++        "Hold a key, speak, release: your text appears right where your cursor is — in email, browser or notes. The app uses this exact J.A.R. account and your credit.",
++      )),
++      el("div", { class: "actions" },
++        matched
++          ? el("a", { ...EXT, class: "btn btn--light", href: matched.primary.href }, matched.primary.label)
++          : el("a", { ...EXT, class: "btn btn--light", href: `${siteUrl}#download` }, tr("App herunterladen", "Download app")),
++        el("a", { ...EXT, class: "btn auris-hero__ghost", href: siteUrl }, tr("Installationsseite öffnen", "Open install page"), icon("external")))));
++
++  const downloads = card({
++    title: tr("Installation und Downloads", "Installation and downloads"),
++    note: tr("Wählen Sie Ihr System. Alle Pakete und Prüfsummen liegen öffentlich auf GitHub.", "Choose your operating system. All packages and checksums are published on GitHub."),
++    action: el("a", { ...EXT, class: "btn btn--small", href: `${REPO_URL}/releases/latest` }, tr("Alle Pakete auf GitHub", "All packages on GitHub")),
++  },
++  el("div", { class: "grid grid--two" }, platforms.map((p) => platformCard({ ...p, detected: os }))),
++  el("div", { class: "row row--between auris-bar" },
++    el("span", { class: "muted" }, tr("Ausführliche Übersicht, Beispiele und häufige Fragen finden Sie auf der JAR-Auris-Seite.", "See the full overview, examples and FAQ on the JAR Auris page.")),
++    el("a", { ...EXT, class: "link", href: siteUrl }, "jar-medical.tech/auris/ →")));
++
++  const setup = card({
++    title: tr("In drei Schritten eingerichtet", "Set up in three steps"),
++    note: tr("Sie brauchen keinen API-Schlüssel – die App meldet sich mit Ihrem J.A.R.-Konto an.", "You do not need an API key — the app signs in with your J.A.R. account."),
++  },
++  el("ol", { class: "steps" },
++    el("li", {},
++      el("h3", {}, tr("App installieren", "Install the app")),
++      el("p", {}, tr("Laden Sie das passende Paket oben herunter und erlauben Sie Mikrofon sowie Bedienungshilfen, damit JAR Auris Text am Cursor einfügen kann.", "Download the package for your system above and allow microphone and Accessibility access so JAR Auris can insert text at your cursor."))),
++    el("li", {},
++      el("h3", {}, tr("Mit diesem Konto anmelden", "Sign in with this account")),
++      el("p", {}, tr(`Melden Sie sich in JAR Auris mit ${state.profile.email} an. Freiminuten und Guthaben gelten automatisch in App und Dashboard.`, `Sign in to JAR Auris with ${state.profile.email}. Free minutes and credit are shared automatically between the app and the dashboard.`)),
++      el("p", { class: "muted" }, accountSummary),
++      button(tr("Guthaben und Codes öffnen", "Open credit and codes"), { onclick: () => go("billing") })),
++    el("li", {},
++      el("h3", {}, tr("Taste halten und diktieren", "Hold the key and dictate")),
++      el("p", {}, tr("Halten Sie die Taste gedrückt, sprechen Sie und lassen Sie los. Zweimal antippen startet freihändiges Diktat.", "Hold the shortcut key, speak and release. Double-tap to dictate hands-free.")),
++      el("dl", { class: "facts" },
++        el("div", {}, el("dt", {}, "macOS"), el("dd", {}, el("code", {}, "fn"))),
++        el("div", {}, el("dt", {}, "Windows"), el("dd", {}, el("code", {}, tr("Strg + Win", "Ctrl + Win")))),
++        el("div", {}, el("dt", {}, "Linux (X11)"), el("dd", {}, el("code", {}, tr("Strg + Super", "Ctrl + Super")))),
++        el("div", {}, el("dt", {}, "Linux (Wayland)"), el("dd", {}, el("code", {}, tr("Strg + Super + Leertaste", "Ctrl + Super + Space"))))))));
++
++  const privacyNote = notice("warn",
++    tr(
++      "Kein Medizinprodukt: Diktieren Sie keine Patientendaten und nichts Vertrauliches. JAR Auris speichert zurzeit jede Aufnahme mit dem Text zur Verbesserung der Spracherkennung. ",
++      "Not a medical device: do not dictate patient data or anything confidential. JAR Auris currently stores each recording together with its transcript to improve speech recognition. ",
++    ),
++    el("a", { ...EXT, href: `${CONFIG.MAIN_SITE_URL}/datenschutz.html` }, tr("Datenschutzerklärung", "Privacy policy")));
++
++  return { node: el("div", { class: "stack" }, hero, downloads, setup, privacyNote) };
++}
+diff --git a/js/pages/overview.js b/js/pages/overview.js
+index 2dc1fc7..907af76 100644
+--- a/js/pages/overview.js
++++ b/js/pages/overview.js
+@@ -15,6 +15,20 @@ function portal(name, text, iconName, href, status) {
+     el("span", { class: "portal__text" }, el("strong", {}, name), el("span", { class: "muted" }, text), status), icon("external"));
+ }
+ 
++function aurisAnnouncement(go) {
++  const url = `${CONFIG.MAIN_SITE_URL}/auris/`;
++  const link = { target: "_blank", rel: "noopener" };
++  return el("section", { class: "card", "aria-labelledby": "auris-title" },
++    el("div", { class: "row row--between" },
++      el("div", {},
++        el("div", { class: "row" }, el("h2", { id: "auris-title" }, "JAR Auris"), tag("ok", tr("Neu", "New"))),
++        el("p", { class: "muted" }, tr("Diktieren Sie direkt in das Textfeld, in dem Ihr Cursor steht.",
++          "Dictate directly into the text field where your cursor is."))),
++      el("div", { class: "row" },
++        button(tr("App installieren", "Install app"), { kind: "primary", onclick: () => go("auris") }),
++        el("a", { ...link, class: "btn", href: url }, tr("Installationsseite", "Install page")))));
++}
++
+ export function overviewPage({ state, go }) {
+   const node = el("div", { class: "stack" });
+   let request = 0;
+@@ -58,6 +72,7 @@ export function overviewPage({ state, go }) {
+     const corp = state.corporate;
+     const res = state.research;
+     fill(node,
++      aurisAnnouncement(go),
+       hero,
+       el("div", { class: "grid grid--kpi" },
+         kpi("time", tr("Minuten", "Minutes"), failed ? "–" : num(current.seconds / 60), trend(change(current.seconds, previous.seconds), days)),
+diff --git a/js/ui.js b/js/ui.js
+index 90fd9be..2f77818 100644
+--- a/js/ui.js
++++ b/js/ui.js
+@@ -33,6 +33,7 @@ export const fill = (node, ...children) => {
+ // Icons: 20 px grid, square caps, drawn to sit beside Archivo at 15 px.
+ const PATHS = {
+   overview: "M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z",
++  auris: "M10 3a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-5 0v-4A2.5 2.5 0 0 1 10 3zM5.5 9.5a4.5 4.5 0 0 0 9 0M10 14v3M7.5 17h5",
+   usage: "M3 17h14M5 14V9M10 14V4M15 14v-3",
+   key: "M7.5 16a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zM10 10l7-7M14 6l2.5 2.5",
+   play: "M10 3v14M6 6v8M14 6v8M2.5 9v2M17.5 9v2",
