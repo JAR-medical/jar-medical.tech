@@ -174,7 +174,10 @@ function clientRows() {
     COURSES.map((course) => courseCell(c, course))));
 }
 
-const giftLink = (code) => new URL("../weihnachten/#c=" + encodeURIComponent(code), location.href).href;
+// Codes created from 29 December 2026 on open the New Year page. Older ones keep the Christmas page: that is where their cards lead.
+// The Freicodes app in the Nextcloud uses the same date (giftPage in js/freicodes.js).
+const NEW_YEAR_FROM = new Date("2026-12-29T00:00:00+01:00");
+const giftLink = (batch, code) => new URL((new Date(batch.created_at) >= NEW_YEAR_FROM ? "../silvester/#c=" : "../weihnachten/#c=") + encodeURIComponent(code), location.href).href;
 const giftCode = (code) => "JAR-" + code.replace(/(.{4})(?=.)/g, "$1-");
 
 function giftStatus(batch, code) {
@@ -213,11 +216,11 @@ function giftRow(batch, code) {
   const copy = el("button", { class: "btn btn-outline btn-small", type: "button" }, t("gift_link"));
   copy.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(giftLink(code.code));
+      await navigator.clipboard.writeText(giftLink(batch, code.code));
       copy.textContent = t("gift_link_copied");
       setTimeout(() => { copy.textContent = t("gift_link"); }, 2000);
     } catch {
-      showStatus("error", t("gift_link_failed", { link: giftLink(code.code) }));
+      showStatus("error", t("gift_link_failed", { link: giftLink(batch, code.code) }));
     }
   });
   return el("tr", {},

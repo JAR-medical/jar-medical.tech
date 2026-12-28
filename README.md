@@ -40,11 +40,19 @@ To look at the last picture locally, open `/weihnachten/?euro=30#c=TESTK7QM4XPA`
 and run `__x.start(105)` in the console; `&status=used|expired|invalid` and `&services=compute`
 show the other cases.
 
+`/silvester/` is the New Year gift page 2026, built like the Christmas page: `/silvester/#c=<code>`,
+`noindex`, linked from nowhere, not in the sitemap. It shows the same endings by service, but names
+the models without hours. The film (about 900 MB, a 3D film without people) is in the Cloudflare Pages
+project `jar-silvester`, folder `v1`. Settings are in `silvester/config.js`; the source of `app.js` is in the team
+Nextcloud under 04 Code/Lokal (ohne GitHub)/Silvester 2026. Codes created from 29 December 2026 on link to
+this page, older ones to `/weihnachten/`. The date is in two places: `NEW_YEAR_FROM` in
+`corporate/js/pages/admin.js` and `giftPage` in the Freicodes app.
+
 `/code/` is the gift-code page without Christmas, for the time after the film. It takes the
 same link (`/code/#c=<code>`), asks the same function and leads to the dashboard. It redeems
 nothing itself. It is `noindex`, is linked from nowhere and is not in the sitemap. Settings are
 in `code/config.js` and have to match `weihnachten/config.js` (`tests/code.test.mjs` compares
-them). The Freicodes app decides which page a card links to: `GREETING_PAGE` in
+them). The Freicodes app decides which page a card links to: `giftPage` in
 `js/freicodes.js`.
 
 `/produkte.html` lists J.A.R. Medical's products (JAR Auris, speech recognition, the dashboard/API
