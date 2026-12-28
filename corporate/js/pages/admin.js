@@ -174,10 +174,11 @@ function clientRows() {
     COURSES.map((course) => courseCell(c, course))));
 }
 
-// Codes created from 29 December 2026 on open the New Year page. Older ones keep the Christmas page: that is where their cards lead.
-// The Freicodes app in the Nextcloud uses the same date (giftPage in js/freicodes.js).
-const NEW_YEAR_FROM = new Date("2026-12-29T00:00:00+01:00");
-const giftLink = (batch, code) => new URL((new Date(batch.created_at) >= NEW_YEAR_FROM ? "../silvester/#c=" : "../weihnachten/#c=") + encodeURIComponent(code), location.href).href;
+// The day a code was created decides its page: Christmas, from 29 December 2026 New Year, from 8 January 2027 the page without a season.
+// A code never changes its page, because its card is already printed. The Freicodes app in the Nextcloud has the same dates (giftPage in js/freicodes.js).
+const NEW_YEAR_FROM = new Date("2026-12-29T00:00:00+01:00"), NEUTRAL_FROM = new Date("2027-01-08T00:00:00+01:00");
+const giftPage = (created) => created >= NEUTRAL_FROM ? "code" : created >= NEW_YEAR_FROM ? "silvester" : "weihnachten";
+const giftLink = (batch, code) => new URL(`../${giftPage(new Date(batch.created_at))}/#c=${encodeURIComponent(code)}`, location.href).href;
 const giftCode = (code) => "JAR-" + code.replace(/(.{4})(?=.)/g, "$1-");
 
 function giftStatus(batch, code) {

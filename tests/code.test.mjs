@@ -62,18 +62,22 @@ test('film page and gift page use the same database, prices and dashboard', () =
   }
 });
 
-test('the New Year page stays private, may load its film, and gets the codes created from 29 December on', () => {
+test('the New Year page stays private and may load its film', () => {
   const html = readText('silvester/index.html');
   assert.match(html, /<meta name="robots" content="noindex/);
   assert.match(html, /<meta name="referrer" content="no-referrer">/);
   assert.ok(!readText('sitemap.xml').includes('/silvester/'));
   const { origin } = new URL(settings('silvester/config.js', 'JAR_YEAR').MEDIA);
   for (const rule of ['media-src', 'connect-src']) assert.match(html, new RegExp(`${rule} [^;]*${origin.replaceAll('.', '\\.')}`), rule);
+});
+
+test('the day a code was created decides which gift page the admin page links to', () => {
   const admin = readText('corporate/js/pages/admin.js'), at = admin.indexOf('const NEW_YEAR_FROM');
-  const lines = admin.slice(at).split('\n').slice(0, 2).join('\n');
+  const lines = admin.slice(at).split('\n').slice(0, 3).join('\n');
   const link = vm.runInNewContext(`${lines}; giftLink`, { URL, Date, encodeURIComponent, location: { href: 'https://jar-medical.tech/corporate/admin.html' } });
-  assert.equal(link({ created_at: '2026-12-28T22:59:59+00:00' }, 'K7QM4XPA9TRW'), 'https://jar-medical.tech/weihnachten/#c=K7QM4XPA9TRW');
-  assert.equal(link({ created_at: '2026-12-28T23:00:00+00:00' }, 'K7QM4XPA9TRW'), 'https://jar-medical.tech/silvester/#c=K7QM4XPA9TRW');
+  for (const [created_at, page] of [['2026-12-28T22:59:59+00:00', 'weihnachten'], ['2026-12-28T23:00:00+00:00', 'silvester'], ['2027-01-07T22:59:59+00:00', 'silvester'], ['2027-01-07T23:00:00+00:00', 'code']]) {
+    assert.equal(link({ created_at }, 'K7QM4XPA9TRW'), `https://jar-medical.tech/${page}/#c=K7QM4XPA9TRW`, created_at);
+  }
 });
 
 test('every text exists in German and English', () => {

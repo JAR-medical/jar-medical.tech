@@ -44,9 +44,9 @@ show the other cases.
 `noindex`, linked from nowhere, not in the sitemap. It shows the same endings by service, but names
 the models without hours. The film (about 900 MB, a 3D film without people) is in the Cloudflare Pages
 project `jar-silvester`, folder `v1`. Settings are in `silvester/config.js`; the source of `app.js` is in the team
-Nextcloud under 04 Code/Lokal (ohne GitHub)/Silvester 2026. Codes created from 29 December 2026 on link to
-this page, older ones to `/weihnachten/`. The date is in two places: `NEW_YEAR_FROM` in
-`corporate/js/pages/admin.js` and `giftPage` in the Freicodes app.
+Nextcloud under 04 Code/Lokal (ohne GitHub)/Silvester 2026. Codes created from 29 December 2026 to
+7 January 2027 link to this page, older ones to `/weihnachten/`, newer ones to `/code/`. The dates are in two
+places: `giftPage` in `corporate/js/pages/admin.js` and `giftPage` in the Freicodes app.
 
 `/code/` is the gift-code page without Christmas, for the time after the film. It takes the
 same link (`/code/#c=<code>`), asks the same function and leads to the dashboard. It redeems
